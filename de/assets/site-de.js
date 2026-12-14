@@ -1,0 +1,46 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const button = document.querySelector(".sb-menu-button"), menu = document.getElementById("mobile-menu");
+  const open = state => { if (!button || !menu) return; button.setAttribute("aria-expanded", String(state)); button.setAttribute("aria-label", state ? "Menü schließen" : "Menü öffnen"); menu.hidden = !state; };
+  if(button && menu) {
+    button.addEventListener("click", () => open(button.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", e => { if(e.target.closest("a")) open(false); });
+    document.addEventListener("keydown", e => { if(e.key === "Escape") open(false); });
+    window.addEventListener("resize", () => { if(window.innerWidth > 1300) open(false); });
+  }
+  for(const form of document.querySelectorAll("form[data-sb-form]")){
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const status = form.querySelector(".sb-form-status"), submit = form.querySelector('button[type="submit"]');
+      if(!form.reportValidity()) return;
+      submit.disabled = true; status.textContent = "Ihre Nachricht wird gesendet …";
+      try {
+        const res = await fetch(form.action,{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"}});
+        if(!res.ok) throw new Error("Form error");
+        status.textContent = "Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet."; form.reset();
+      } catch(err) {status.textContent = "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut."; }
+      finally {submit.disabled = false;}
+    });
+  }
+  const data = document.querySelector("#de-search-data");
+  if(data) {
+    const results = document.querySelector("#search-results"), summary = document.querySelector("#search-summary"), input=document.querySelector("#query");
+    const q = new URLSearchParams(location.search).get("query") || "";
+    input.value = q;
+    const normalize = s => s.toLocaleLowerCase("de").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss");
+    const words = normalize(q.trim()).split(/\s+/).filter(Boolean);
+    const matches=JSON.parse(data.textContent).filter(t=>words.every(w=>normalize([t.name,t.category,t.description,t.search].join(" ")).includes(w)));
+    summary.textContent = matches.length + (matches.length===1?" Tool gefunden":" Tools gefunden") + (q?" für „"+q+"“":"") + ".";
+    if(!matches.length){const p=document.createElement("p");p.textContent="Versuchen Sie einen anderen Suchbegriff, etwa SEO oder CRM.";results.append(p);}
+    for(const t of matches){
+      const a=document.createElement("a");a.className="sb-tool-list-card";a.href=t.url;
+      const frame=document.createElement("span");frame.className="tool-logo-frame";
+      const img=document.createElement("img");img.src=t.logo;img.alt="Logo von "+t.name;img.width=48;img.height=48;img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>img.remove());
+      const fallback=document.createElement("span");fallback.className="tool-logo-fallback";fallback.textContent=t.name;
+      frame.append(img,fallback);
+      const copy=document.createElement("div");copy.className="sb-tool-list-card__copy";
+      const h=document.createElement("h3");h.textContent=t.name;
+      const d=document.createElement("span");d.className="sb-tool-list-card__description";d.textContent=t.category+" · "+t.description;
+      copy.append(h,d);const arrow=document.createElement("span");arrow.className="sb-tool-list-card__arrow";arrow.setAttribute("aria-hidden","true");arrow.textContent="→";a.append(frame,copy,arrow);results.append(a);
+    }
+  }
+});
