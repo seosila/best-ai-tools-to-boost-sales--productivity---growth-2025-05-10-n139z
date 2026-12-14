@@ -1,2 +1,65 @@
-.sb-desktop-nav>.de-switch,.sb-mobile-menu>.de-switch{font-size:.84rem;font-weight:700;letter-spacing:.03em;white-space:nowrap;border:1px solid #cbd5e1;border-radius:.5rem;padding:.38rem .55rem;text-align:center;align-self:center}
-@media(min-width:1151px) and (max-width:1300px){.sb-desktop-nav{gap:.65rem}.sb-desktop-nav>a:not(.sb-button){font-size:.86rem}}
+/* Independent language control: outside the desktop and mobile menus. */
+.sb-site-header .sb-language-bar {
+    background: #f7fafc;
+    border-bottom: 1px solid #e8eef4;
+}
+.sb-site-header .sb-language-bar__inner {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 34px;
+    padding-block: 3px;
+}
+.sb-language-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid #dce5ef;
+    border-radius: 7px;
+    background: #fff;
+    line-height: 1;
+    white-space: nowrap;
+}
+.sb-language-control > a,
+.sb-language-control > .sb-language-current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 24px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-size: .73rem !important;
+    font-weight: 700;
+    letter-spacing: .025em;
+    text-decoration: none !important;
+    color: #526579 !important;
+}
+.sb-language-control > .sb-language-current {
+    background: #e4efff;
+    color: #1056b0 !important;
+}
+.sb-language-control > a:hover {
+    background: #f0f5fb;
+    color: #1056b0 !important;
+}
+.sb-language-control > a:focus-visible {
+    outline: 2px solid #1264da;
+    outline-offset: 2px;
+}
+html { scroll-padding-top: 8rem; }
+.sb-site-header .sb-mobile-menu {max-height:calc(100dvh - 7rem);}
+.sb-featured-tools__all { margin-top: 1.25rem; text-align:center; }
+@media (min-width:1100px) {
+    .sb-featured-tools .sb-tool-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media (min-width:1151px) and (max-width:1300px) {
+    .sb-desktop-nav {gap:.8rem;}
+    .sb-desktop-nav > a:not(.sb-button) {font-size:.88rem;}
+}
+@media (max-width:680px) {
+    .sb-site-header .sb-language-bar__inner {min-height:32px;padding-block:2px;}
+    .sb-language-control > a,
+    .sb-language-control > .sb-language-current {min-width:34px;min-height:26px;}
+}

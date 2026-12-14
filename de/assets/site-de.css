@@ -1,4 +1,4 @@
-@import url("/de/assets/language-switch.css");
+@import url("/de/assets/language-switch.css?v=20261214-language-bar");
 .de-page{overflow-wrap:break-word}
 .de-page h1,.de-page h2,.de-page h3{line-height:1.24;overflow-wrap:anywhere;hyphens:auto}
 .de-main{padding-top:2rem;padding-bottom:3.5rem;max-width:880px}
