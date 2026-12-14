@@ -1,11 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Free Tools navigation: new pages already include a static copy.
+  const freeToolsURL = "/de/kostenlose-tools/";
+  for (const container of document.querySelectorAll('.sb-desktop-nav, .sb-mobile-menu, .sb-footer nav')) {
+    if (container.querySelector('a[href="' + freeToolsURL + '"]')) continue;
+    const reference = container.querySelector('a[href="/de/ratgeber/"]');
+    if (!reference && container.matches('.sb-footer nav')) continue;
+    const link = document.createElement('a');
+    link.href = freeToolsURL;
+    link.textContent = "Gratis-Tools";
+    link.dataset.freeToolsNav = 'true';
+    container.insertBefore(link, reference || container.querySelector('a.sb-button'));
+  }
+
   const button = document.querySelector(".sb-menu-button"), menu = document.getElementById("mobile-menu");
   const open = state => { if (!button || !menu) return; button.setAttribute("aria-expanded", String(state)); button.setAttribute("aria-label", state ? "Menü schließen" : "Menü öffnen"); menu.hidden = !state; };
   if(button && menu) {
     button.addEventListener("click", () => open(button.getAttribute("aria-expanded") !== "true"));
     menu.addEventListener("click", e => { if(e.target.closest("a")) open(false); });
     document.addEventListener("keydown", e => { if(e.key === "Escape") open(false); });
-    window.addEventListener("resize", () => { if(window.innerWidth > 1300) open(false); });
+    window.addEventListener("resize", () => { if(window.innerWidth > 1390) open(false); });
   }
   for(const form of document.querySelectorAll("form[data-sb-form]")){
     form.addEventListener("submit", async e => {
