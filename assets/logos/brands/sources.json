@@ -471,6 +471,126 @@
         32
       ],
       "bytes": 578
+    },
+    "omnisend": {
+      "name": "Omnisend",
+      "source": "https://www.omnisend.com/wp-content/uploads/2022/07/cropped-favi-180x180.png",
+      "method": "official favicon",
+      "size": [
+        180,
+        180
+      ],
+      "bytes": 5827
+    },
+    "brevo": {
+      "name": "Brevo",
+      "source": "https://www.brevo.com/favicon.ico",
+      "method": "official favicon",
+      "size": [
+        192,
+        192
+      ],
+      "bytes": 13407
+    },
+    "mailchimp": {
+      "name": "Mailchimp",
+      "source": "https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/mailchimp-favicons/apple-touch-icon.png",
+      "method": "official favicon",
+      "size": [
+        180,
+        180
+      ],
+      "bytes": 4672
+    },
+    "activecampaign": {
+      "name": "ActiveCampaign",
+      "source": "https://www.activecampaign.com/dist/favicon-180x180.png",
+      "method": "official favicon",
+      "size": [
+        180,
+        180
+      ],
+      "bytes": 4922
+    },
+    "sitebulb": {
+      "name": "Sitebulb",
+      "source": "https://sitebulb.com/images/icons/favicon.png",
+      "method": "official favicon",
+      "size": [
+        180,
+        180
+      ],
+      "bytes": 3791
+    },
+    "frase": {
+      "name": "Frase",
+      "source": "https://www.frase.io/apple-touch-icon.png",
+      "method": "official favicon",
+      "size": [
+        180,
+        180
+      ],
+      "bytes": 5327
+    },
+    "neuronwriter": {
+      "name": "NEURONwriter",
+      "source": "https://neuronwriter.com/wp-content/uploads/2025/01/pobrane.png",
+      "method": "official favicon",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 768
+    },
+    "common-room": {
+      "name": "Common Room",
+      "source": "https://www.commonroom.io/static/meta/apple-touch-icon.png",
+      "method": "official favicon",
+      "size": [
+        180,
+        180
+      ],
+      "bytes": 2675
+    },
+    "fullenrich": {
+      "name": "FullEnrich",
+      "source": "https://fullenrich.com/_app/immutable/assets/favicon.qhQ-VE9A.svg",
+      "method": "official favicon (SVG rendered to PNG)",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 7721
+    },
+    "saleshandy": {
+      "name": "Saleshandy",
+      "source": "https://www.saleshandy.com/favicon.ico",
+      "method": "official favicon",
+      "size": [
+        192,
+        192
+      ],
+      "bytes": 6809
+    },
+    "creatify": {
+      "name": "Creatify",
+      "source": "https://creatify.ai/favicon.ico",
+      "method": "official favicon",
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 2644
+    },
+    "heygen": {
+      "name": "HeyGen",
+      "source": "https://www.heygen.com/favicon.ico?favicon.2m321y0geyyfh.ico",
+      "method": "official favicon",
+      "size": [
+        48,
+        48
+      ],
+      "bytes": 3299
     }
   }
 }
