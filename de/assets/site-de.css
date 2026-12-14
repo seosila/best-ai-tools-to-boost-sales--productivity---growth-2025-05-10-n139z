@@ -1,0 +1,40 @@
+@import url("/de/assets/language-switch.css");
+.de-page{overflow-wrap:break-word}
+.de-page h1,.de-page h2,.de-page h3{line-height:1.24;overflow-wrap:anywhere;hyphens:auto}
+.de-main{padding-top:2rem;padding-bottom:3.5rem;max-width:880px}
+.de-main.de-wide{max-width:1160px}
+.de-breadcrumb{display:flex;flex-wrap:wrap;gap:.45rem;color:#506178;font-size:.88rem;margin-bottom:1.35rem}
+.de-breadcrumb a,.de-paper a:not(.sb-button),.de-block>a:not(.sb-button){color:#1264da;text-underline-offset:.2em}
+.de-intro{margin:0 0 1.65rem}
+.de-intro h1,.de-paper h1{font-size:clamp(1.9rem,4vw,3rem);color:#142d46;letter-spacing:-.03em;font-weight:800;margin:0 0 1rem}
+.de-intro p,.de-lead{font-size:1.1rem;line-height:1.65;color:#475569}
+.de-paper{padding:clamp(1.25rem,3vw,2.4rem);background:#fff;border:1px solid #dfe5ec;box-shadow:0 12px 32px rgb(21 45 70 / 5%);border-radius:1rem}
+.de-paper header{margin-bottom:1.5rem}
+.de-paper header p:not(.sb-eyebrow){font-size:1.1rem;line-height:1.65;color:#475569}
+.de-block{margin:1.85rem 0}
+.de-block h2,.de-main .sb-section-heading h2{color:#142d46;font-size:clamp(1.35rem,2.7vw,1.8rem);font-weight:750;margin:0 0 .85rem}
+.de-block p,.de-paper>p{color:#475569;line-height:1.75;margin:.75rem 0}
+.de-block ul{padding-inline-start:1.25rem;list-style:disc;color:#475569;line-height:1.7}
+.de-block li+li{margin-top:.45rem}
+.de-sources{overflow-wrap:anywhere;word-break:normal}
+.de-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:1.25rem 0}
+.de-secondary{border:1px solid #9db8d9;border-radius:.65rem;padding:.7rem 1rem;text-decoration:none}
+.de-note{font-size:.88rem!important;color:#526579;border-left:3px solid #9db8d9;padding:.7rem 1rem;background:#f3f7fb;line-height:1.6;margin:1.5rem 0}
+.de-page .sb-tool-list-card__copy{min-width:0}
+.de-page .sb-tool-list-card__description{overflow-wrap:anywhere}
+.de-page .sb-tool-list-card .tool-logo-frame{flex-shrink:0}
+.de-page .sb-footer nav h2{font-size:.92rem}
+.de-page .sb-hero h1{max-width:920px;margin-inline:auto}
+.de-page .sb-form-layout{align-items:start}
+.de-page .sb-category-card__title{hyphens:auto;overflow-wrap:anywhere}
+.de-page .sb-tool-list-card{min-height:0}
+#search-summary{margin:1rem 0;color:#475569}
+@media(max-width:1300px){.de-page .sb-desktop-nav{display:none}.de-page .sb-menu-button{display:inline-flex}}
+@media(max-width:680px){.de-main{padding-top:1.2rem;padding-bottom:2rem}.de-paper{padding:1.15rem}.de-page .sb-tool-list-card{display:grid;grid-template-columns:52px minmax(0,1fr) 16px;align-items:center;gap:.8rem;padding:.9rem}.de-page .sb-tool-list-card .tool-logo-frame{width:48px;height:48px}.de-page .sb-tool-list-card__copy{min-width:0}.de-page .sb-tool-list-card__copy h3{font-size:1rem;margin:0 0 .3rem}.de-page .sb-tool-list-card__description{font-size:.87rem;line-height:1.45}.de-page .sb-tool-list-card__arrow{align-self:center}.de-page .sb-hero__intro{font-size:1rem}.de-page .sb-footer nav h2{font-size:.86rem}}
+.de-page .sb-tool-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.de-page .sb-tool-list-card{display:grid;grid-template-columns:3.75rem minmax(0,1fr) 1rem;align-items:center;gap:.85rem;min-width:0;margin:0;padding:1rem;border:1px solid #dce5ef;border-radius:.85rem;background:#fff;color:#142e48;box-shadow:0 3px 14px rgb(22 53 89 / 4%);text-decoration:none;transition:border-color .18s ease,box-shadow .18s ease}
+.de-page .sb-tool-list-card:hover,.de-page .sb-tool-list-card:focus-visible{border-color:#8fbae9;box-shadow:0 6px 20px rgb(22 53 89 / 8%)}
+.de-page .sb-tool-list-card .tool-logo-frame{width:3.75rem;height:3.75rem;margin:0;padding:.42rem;background:white;border-color:#e1e9f1;box-shadow:none}
+.de-page .sb-tool-list-card__copy h3{display:block;font-size:1.04rem;line-height:1.3;font-weight:750;margin:0;color:#142e48;text-decoration:none}
+@media(max-width:760px){.de-page .sb-tool-list{grid-template-columns:minmax(0,1fr);gap:.7rem}.de-page .sb-tool-list-card{grid-template-columns:3.25rem minmax(0,1fr) .85rem;padding:.85rem;gap:.7rem}.de-page .sb-tool-list-card .tool-logo-frame{width:3.25rem;height:3.25rem;padding:.35rem}}
+@media(max-width:360px){.de-page .sb-tool-list-card{grid-template-columns:2.8rem minmax(0,1fr) .75rem;padding:.65rem;gap:.55rem}.de-page .sb-tool-list-card .tool-logo-frame{width:2.8rem;height:2.8rem;padding:.3rem}}
