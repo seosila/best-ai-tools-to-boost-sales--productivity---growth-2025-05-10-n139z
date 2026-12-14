@@ -1,0 +1,476 @@
+{
+  "note": "Brand marks and favicons are used for identification of the listed products. Trademarks belong to their respective owners; no endorsement is implied. Local PNG copies preserve original aspect ratio.",
+  "retrieved": "2026-12-14",
+  "assets": {
+    "semrush": {
+      "name": "Semrush",
+      "source": "https://www.semrush.com/__static__/favicon.d8fbaa3a030a.ico",
+      "method": "official favicon",
+      "size": [
+        48,
+        48
+      ],
+      "bytes": 499
+    },
+    "chatgpt": {
+      "name": "ChatGPT",
+      "source": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 11708
+    },
+    "avoma": {
+      "name": "Avoma",
+      "source": "https://cdn.prod.website-files.com/5de236b4d41434460ade73ac/5de60e45eee20578cc43a906_Avoma-Icon-Color-256.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 10744
+    },
+    "gong": {
+      "name": "Gong",
+      "source": "assets/logos/gong.svg",
+      "method": "existing repository brand asset",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 5027
+    },
+    "lusha": {
+      "name": "Lusha",
+      "source": "https://www.lusha.com/wp-content/uploads/2020/09/cropped-Favicon-180x180.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 13328
+    },
+    "hubspot-sales-hub": {
+      "name": "HubSpot",
+      "source": "assets/logos/hubspot.png",
+      "method": "existing repository brand asset",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 6377
+    },
+    "woodpecker": {
+      "name": "Woodpecker",
+      "source": "https://woodpecker.co/wp-content/uploads/2024/03/cropped-favicon-192x192.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 8955
+    },
+    "lemlist": {
+      "name": "lemlist",
+      "source": "https://www.lemlist.com/brand/lemlist-icon.svg",
+      "method": "official brand asset",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 7101
+    },
+    "shopify-sidekick": {
+      "name": "Shopify Sidekick",
+      "source": "https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/c97c60ca19c64a8b5378d9f9e971f7bd.png",
+      "method": "official favicon",
+      "size": [
+        120,
+        120
+      ],
+      "bytes": 3666
+    },
+    "klaviyo": {
+      "name": "Klaviyo",
+      "source": "assets/logos/klaviyo.png",
+      "method": "existing repository brand asset",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 4788
+    },
+    "clay": {
+      "name": "Clay",
+      "source": "assets/logos/clay.png",
+      "method": "existing repository brand asset",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 1685
+    },
+    "prisync": {
+      "name": "Prisync",
+      "source": "https://prisync.com/wp-content/uploads/2025/08/prisync-icon-512x512-png-300x300.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 12402
+    },
+    "hotjar": {
+      "name": "Hotjar",
+      "source": "https://www.hotjar.com/favicon.ico",
+      "method": "official favicon",
+      "size": [
+        125,
+        125
+      ],
+      "bytes": 2705
+    },
+    "adcreative-ai": {
+      "name": "AdCreative.ai",
+      "source": "assets/logos/adcreative.png",
+      "method": "existing repository brand asset",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 12335
+    },
+    "apollo": {
+      "name": "Apollo.io",
+      "source": "assets/logos/apollo.svg",
+      "method": "existing repository brand asset",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 7164
+    },
+    "clarity": {
+      "name": "Clarity",
+      "source": "https://www.google.com/s2/favicons?domain=clarity.microsoft.com&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 6495
+    },
+    "profound": {
+      "name": "Profound",
+      "source": "https://static.tryprofound.com/favicons/v1/production/apple-touch-icon.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 4118
+    },
+    "leadpages": {
+      "name": "Leadpages",
+      "source": "https://leadpages.com/apple-icon.png?apple-icon.0f2xvoyua9t7k.png?dpl=0a1f0ea",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 9415
+    },
+    "rebuy": {
+      "name": "Rebuy",
+      "source": "https://www.rebuyengine.com/hubfs/rebuy-favicon.png",
+      "method": "official favicon",
+      "size": [
+        96,
+        96
+      ],
+      "bytes": 3748
+    },
+    "buffer": {
+      "name": "Buffer",
+      "source": "https://buffer.com/icons/favicon-32x32.png",
+      "method": "official favicon",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 1301
+    },
+    "freshdesk": {
+      "name": "Freshdesk",
+      "source": "https://www.freshworks.com/beta/icons/template-2026/freshdesk-logo-icon.svg",
+      "method": "official product icon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 9036
+    },
+    "unbounce": {
+      "name": "Unbounce",
+      "source": "https://github.com/gilbarbara/logos/blob/main/logos/unbounce-icon.svg",
+      "method": "curated SVG brand mark",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 6154
+    },
+    "instapage": {
+      "name": "Instapage",
+      "source": "https://cdn.mrkhub.com/instapage-landings-frontend/244/images/favicons/apple-icon-152x152.png?v=2",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 2885
+    },
+    "lavender": {
+      "name": "Lavender",
+      "source": "https://cdn.prod.website-files.com/658433a0cbce340e298ba330/658433a0cbce340e298ba450_Favicon.jpg",
+      "method": "official favicon",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 1552
+    },
+    "intercom-fin": {
+      "name": "Intercom Fin",
+      "source": "https://www.google.com/s2/favicons?domain=fin.ai&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        96,
+        96
+      ],
+      "bytes": 2878
+    },
+    "amplitude": {
+      "name": "Amplitude",
+      "source": "https://github.com/gilbarbara/logos/blob/main/logos/amplitude-icon.svg",
+      "method": "curated SVG brand mark",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 5704
+    },
+    "tidio": {
+      "name": "Tidio",
+      "source": "https://www.tidio.com/images/favicon/web-app-manifest-512x512.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 5334
+    },
+    "salesforce-sales-cloud": {
+      "name": "Salesforce",
+      "source": "assets/logos/salesforce.ico",
+      "method": "existing repository brand asset",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 637
+    },
+    "vwo": {
+      "name": "VWO",
+      "source": "https://www.google.com/s2/favicons?domain=vwo.com&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        100,
+        100
+      ],
+      "bytes": 1763
+    },
+    "runway": {
+      "name": "Runway",
+      "source": "https://github.com/gilbarbara/logos/blob/main/logos/runway-icon.svg",
+      "method": "curated SVG brand mark",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 3055
+    },
+    "peec-ai": {
+      "name": "Peec AI",
+      "source": "https://peec.ai/media/PIKLIeC0t7S3kIO1ubB33bcu10.png",
+      "method": "official favicon",
+      "size": [
+        64,
+        64
+      ],
+      "bytes": 703
+    },
+    "instantly": {
+      "name": "Instantly",
+      "source": "assets/logos/instantly.svg",
+      "method": "existing repository brand asset",
+      "size": [
+        144,
+        33
+      ],
+      "bytes": 2496
+    },
+    "otterly-ai": {
+      "name": "OtterlyAI",
+      "source": "https://www.google.com/s2/favicons?domain=otterly.ai&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 15528
+    },
+    "mixpanel": {
+      "name": "Mixpanel",
+      "source": "https://mixpanel.com/favicon.ico",
+      "method": "official favicon",
+      "size": [
+        48,
+        48
+      ],
+      "bytes": 1071
+    },
+    "google-analytics-4": {
+      "name": "GA4",
+      "source": "https://github.com/gilbarbara/logos/blob/main/logos/google-analytics.svg",
+      "method": "curated SVG brand mark",
+      "size": [
+        130,
+        144
+      ],
+      "bytes": 4424
+    },
+    "jasper": {
+      "name": "Jasper",
+      "source": "https://www.google.com/s2/favicons?domain=www.jasper.ai&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 3488
+    },
+    "screaming-frog-seo-spider": {
+      "name": "Screaming Frog",
+      "source": "https://www.google.com/s2/favicons?domain=www.screamingfrog.co.uk&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 11263
+    },
+    "gorgias": {
+      "name": "Gorgias",
+      "source": "assets/logos/gorgias.svg",
+      "method": "existing repository brand asset",
+      "size": [
+        144,
+        38
+      ],
+      "bytes": 2443
+    },
+    "copy-ai": {
+      "name": "Copy.ai",
+      "source": "https://www.google.com/s2/favicons?domain=www.copy.ai&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 1994
+    },
+    "metricool": {
+      "name": "Metricool",
+      "source": "https://metricool.com/favicon.ico",
+      "method": "official favicon",
+      "size": [
+        48,
+        48
+      ],
+      "bytes": 1608
+    },
+    "smartlead": {
+      "name": "Smartlead",
+      "source": "https://www.google.com/s2/favicons?domain=www.smartlead.ai&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 2499
+    },
+    "competera": {
+      "name": "Competera",
+      "source": "https://46731584.fs1.hubspotusercontent-na1.net/hubfs/46731584/sign%20512-1.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 13674
+    },
+    "canva-magic-studio": {
+      "name": "Canva",
+      "source": "https://static.canva.com/static/images/favicon-1.ico",
+      "method": "official favicon",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 2503
+    },
+    "descript": {
+      "name": "Descript",
+      "source": "https://www.google.com/s2/favicons?domain=www.descript.com&sz=128",
+      "method": "cached official-domain favicon",
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 2008
+    },
+    "omnia-retail": {
+      "name": "Omnia Retail",
+      "source": "https://www.omniaretail.com/hubfs/favicon.ico",
+      "method": "official favicon",
+      "size": [
+        48,
+        48
+      ],
+      "bytes": 1088
+    },
+    "predis-ai": {
+      "name": "Predis.ai",
+      "source": "https://predis.ai/assets/img/favicon.png",
+      "method": "official favicon",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 14467
+    },
+    "surfer-seo": {
+      "name": "Surfer SEO",
+      "source": "https://surfer.ai/favicon.ico",
+      "method": "official favicon",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 578
+    }
+  }
+}
