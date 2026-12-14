@@ -12,12 +12,12 @@ REQUIRED_MARKUP = {
     "body shell": '<body class="sb-category-page">',
     "shared header": '<header class="sb-site-header">',
     "skip link": '<a class="sb-skip-link" href="#main-content">',
-    "main container": '<main id="main-content" class="container mx-auto px-4 py-10 sm:py-14 max-w-5xl">',
+    "main container": '<main id="main-content" class="sb-category-main container mx-auto px-4 py-10 sm:py-14 max-w-5xl">',
     "breadcrumb": '<nav aria-label="Breadcrumb" class="flex flex-wrap gap-2 text-sm mb-8">',
     "category H1 typography": '<h1 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">',
     "category header spacing": '<header class="mb-10">',
     "shared footer": '<footer class="sb-footer">',
-    "shared site CSS": '<link rel="stylesheet" href="/assets/css/site.css">',
+    "shared site CSS": '<link rel="stylesheet" href="/assets/css/site.css?v=20261214-ux">',
     "shared navigation script": '<script src="/assets/js/site-nav.js" defer>',
 }
 
@@ -47,7 +47,7 @@ for path in PAGES:
         ("breadcrumb", html.count('aria-label="Breadcrumb"')),
         ("shared footer", html.count('<footer class="sb-footer"')),
         ("skip link", html.count('class="sb-skip-link"')),
-        ("site stylesheet", html.count('href="/assets/css/site.css"')),
+        ("site stylesheet", html.count('href="/assets/css/site.css?v=20261214-ux"')),
         ("navigation script", html.count('src="/assets/js/site-nav.js"')),
     ):
         if count != 1:

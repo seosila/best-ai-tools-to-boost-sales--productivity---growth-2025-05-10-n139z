@@ -114,3 +114,13 @@ The directory and search index are maintained in HTML by hand rather than genera
 ## Category page layout rule
 
 Category pages should use one directory-first sequence: breadcrumb and concise introduction, tool listings, then workflow guidance, comparisons, buying advice, and related resources. Tool listings use consistent card surfaces and a responsive three-column desktop, two-column tablet, and one-column mobile grid. Keep category-specific editorial content and comparison tables where useful, but do not place long guidance sections before primary tool listings. Empty categories remain clearly marked as coming soon and do not gain fabricated listings. Preserve canonical URLs, titles, descriptions, robots directives, structured metadata, profile URLs, and sitemap behavior when updating layouts.
+
+### Shared UX rules
+
+All public HTML pages must use the exact header and footer in
+`scripts/shared-header.txt` and `scripts/shared-footer.txt`, and the shared
+`assets/css/site.css` design system. Preserve existing published URL paths.
+Run `python scripts/check_shared_shell.py` when adding or changing pages,
+alongside the category and profile consistency checks. Contact and tool
+submission pages share a dedicated Formspree endpoint; never publish the
+recipient's email address in page markup.

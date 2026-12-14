@@ -1,0 +1,12 @@
+<header class="sb-site-header">
+  <nav class="sb-nav sb-container" aria-label="Main navigation">
+    <a class="sb-brand" href="/" aria-label="SellBetterAI home">SellBetter<span>AI</span></a>
+    <div class="sb-desktop-nav">
+      <a href="/tools.html">AI Tools</a><a href="/tools.html#sales">Sales</a><a href="/tools.html#marketing">Marketing &amp; SEO</a><a href="/tools.html#ecommerce">Ecommerce</a><a href="/tools.html#cross-functional">Business AI</a><a href="/blog/">Guides</a><a href="/contact.html">Contact</a><a class="sb-button sb-button--small" href="/submit.html">Submit a tool</a>
+    </div>
+    <button class="sb-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu"><span class="sb-menu-icon" aria-hidden="true"></span></button>
+    <div class="sb-mobile-menu" id="mobile-menu" hidden>
+      <a href="/tools.html">AI Tools</a><a href="/tools.html#sales">Sales</a><a href="/tools.html#marketing">Marketing &amp; SEO</a><a href="/tools.html#ecommerce">Ecommerce</a><a href="/tools.html#cross-functional">Business AI</a><a href="/blog/">Guides</a><a href="/contact.html">Contact</a><a class="sb-button" href="/submit.html">Submit a tool</a>
+    </div>
+  </nav>
+</header>
