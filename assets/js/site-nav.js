@@ -1,4 +1,17 @@
 document.addEventListener('DOMContentLoaded', function () {
+  // Free Tools navigation: new pages already include a static copy.
+  const freeToolsURL = "/free-tools/";
+  for (const container of document.querySelectorAll('.sb-desktop-nav, .sb-mobile-menu, .sb-footer nav')) {
+    if (container.querySelector('a[href="' + freeToolsURL + '"]')) continue;
+    const reference = container.querySelector('a[href="/blog/"]');
+    if (!reference && container.matches('.sb-footer nav')) continue;
+    const link = document.createElement('a');
+    link.href = freeToolsURL;
+    link.textContent = "Free Tools";
+    link.dataset.freeToolsNav = 'true';
+    container.insertBefore(link, reference || container.querySelector('a.sb-button'));
+  }
+
     const menuButton = document.querySelector('.sb-menu-button');
     const mobileMenu = document.getElementById('mobile-menu');
 
@@ -23,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     window.addEventListener('resize', function () {
-        if (window.innerWidth > 1150) setMenuOpen(false);
+        if (window.innerWidth > 1270) setMenuOpen(false);
     });
 
 

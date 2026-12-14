@@ -1635,3 +1635,7 @@ body.sb-category-page main#main-content .overflow-x-auto { overflow-x:auto; min-
 @media (max-width:760px) {
   body.sb-category-page main#main-content { width:calc(100% - 1.5rem); padding-inline:0; }
 }
+
+/* Fit the Free Tools entry beside existing desktop navigation. */
+@media (min-width:1151px){.sb-desktop-nav{gap:clamp(.65rem,1.05vw,1.05rem)}.sb-desktop-nav>a{white-space:nowrap}.sb-nav .sb-brand{flex-shrink:0}}
+@media (min-width:1151px) and (max-width:1270px){body:not(.de-page) .sb-desktop-nav{display:none}body:not(.de-page) .sb-menu-button{display:inline-flex}}
