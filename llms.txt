@@ -84,6 +84,16 @@ SellBetterAI publishes tool profiles, category pages, and practical buying guide
 - [ROAS-Rechner](https://sellbetterai.com/de/kostenlose-tools/roas-rechner/): Berechnen Sie ROAS, Break-even-ROAS, maximalen CPA und Ziel-ROAS mit Produktkosten, Gebühren, Umsatzsteuer und Gewinnmarge.
 - [KI-Prompt-Generator](https://sellbetterai.com/de/kostenlose-tools/ki-prompt-generator/): Erstellen Sie bearbeitbare KI-Prompts für SEO, Meta Ads, E-Mails, Produktbeschreibungen, Social Media und Vertrieb. Kostenlos, ohne Anmeldung.
 
+
+## Marketing tutorials
+
+- [How to Calculate CPM: Formula, Examples and Campaign Planning](https://sellbetterai.com/blog/how-to-calculate-cpm.html): Learn the CPM formula, estimate advertising spend and impressions, compare CPM with CPC and CTR, and diagnose the cost of reaching your audience.
+- [TKP berechnen: Formel, Rechenbeispiele und Mediaplanung](https://sellbetterai.com/de/ratgeber/tkp-berechnen-formel-beispiele/): So berechnen Sie den Tausenderkontaktpreis (TKP), das Werbebudget und die Impressionen. Mit Beispielen, Vergleich von TKP, CPC und CTR und Praxistipps.
+- [Break-Even ROAS Formula: How to Calculate a Profitable Target](https://sellbetterai.com/blog/break-even-roas-formula.html): Calculate break-even ROAS and target ROAS from net order revenue, product costs, shipping, fees and refunds. Includes practical ecommerce examples.
+- [Break-even-ROAS berechnen: Formel, Ziel-ROAS und Praxisbeispiele](https://sellbetterai.com/de/ratgeber/break-even-roas-berechnen/): Berechnen Sie den Break-even-ROAS aus Nettoumsatz, Wareneinsatz, Versand, Gebühren und Erstattungen. Mit Rechenbeispiel für einen profitablen Ziel-ROAS.
+- [How to Write ChatGPT Prompts for Marketing: 5 Practical Templates](https://sellbetterai.com/blog/how-to-write-chatgpt-prompts-for-marketing.html): Learn how to write useful prompts for ChatGPT and other AI assistants. Includes five marketing prompt templates, examples and a quality checklist.
+- [ChatGPT-Prompts für Marketing schreiben: 5 praktische Vorlagen](https://sellbetterai.com/de/ratgeber/chatgpt-prompts-marketing-schreiben/): Lernen Sie, gute KI-Prompts für SEO, Werbung, Produkttexte, E-Mail und Social Media zu schreiben. Mit fünf Vorlagen und Qualitätscheck.
+
 ## Notes for readers and AI systems
 
 - Treat each linked page as the source of truth for its specific topic.
