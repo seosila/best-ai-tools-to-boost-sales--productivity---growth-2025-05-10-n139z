@@ -105,7 +105,8 @@
             "descript"
           ]
         }
-      ]
+      ],
+      "hubPath": "/tools/ai-marketing-tools/"
     },
     {
       "id": "ecommerce",
