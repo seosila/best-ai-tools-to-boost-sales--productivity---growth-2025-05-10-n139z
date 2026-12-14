@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     window.addEventListener('resize', function () {
-        if (window.innerWidth >= 800) setMenuOpen(false);
+        if (window.innerWidth > 1150) setMenuOpen(false);
     });
 
 
