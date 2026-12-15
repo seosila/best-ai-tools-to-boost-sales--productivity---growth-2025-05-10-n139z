@@ -30,6 +30,7 @@ jobs:
           node scripts/build-cloudflare.cjs
           node scripts/test-cloudflare.mjs
           node scripts/test-free-tools.js
+          node scripts/test-commercial.cjs
       - name: Publish the production Worker
         if: inputs.mode != 'audit'
         env:

@@ -1,4 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Legacy GitHub Pages fallback; Cloudflare builds static links into the HTML.
+  for(const container of document.querySelectorAll('.sb-desktop-nav,.sb-mobile-menu,.sb-footer nav')){
+    const ref=container.querySelector('a[href="/de/tool-einreichen/"]');if(!ref||container.querySelector('a[href="/de/werben/"]'))continue;
+    const a=document.createElement('a');a.href='/de/werben/';a.textContent='Werben';ref.before(a);
+  }
+  if(/^\/de\/[^/]+\/[^/]+\/$/.test(location.pathname)&&!/^\/de\/(ratgeber|kostenlose-tools)\//.test(location.pathname)){
+    for(const a of document.querySelectorAll('a[href^="http"]')){if(a.hostname!==location.hostname&&a.hostname!=='sellbetterai.com'&&!a.relList.contains('sponsored'))a.relList.add('nofollow');}
+  }
+
   // Keep the research resource available in legacy footers without duplicating static links.
   for (const nav of document.querySelectorAll('.sb-footer nav')) {
     const reference = nav.querySelector('a[href="/de/ratgeber/"]');

@@ -1639,3 +1639,8 @@ body.sb-category-page main#main-content .overflow-x-auto { overflow-x:auto; min-
 /* Fit the Free Tools entry beside existing desktop navigation. */
 @media (min-width:1151px){.sb-desktop-nav{gap:clamp(.65rem,1.05vw,1.05rem)}.sb-desktop-nav>a{white-space:nowrap}.sb-nav .sb-brand{flex-shrink:0}}
 @media (min-width:1151px) and (max-width:1270px){body:not(.de-page) .sb-desktop-nav{display:none}body:not(.de-page) .sb-menu-button{display:inline-flex}}
+
+/* Allow the additional Advertise item without changing the existing navigation layout. */
+.sb-nav:has(a[href="/advertise/"],a[href="/de/werben/"]){width:min(100% - 2rem,88rem)}
+.sb-desktop-nav:has(a[href="/advertise/"],a[href="/de/werben/"]){gap:clamp(.45rem,.8vw,.9rem)}
+@media(max-width:1390px){.sb-nav:has(a[href="/advertise/"],a[href="/de/werben/"]) .sb-desktop-nav{display:none}.sb-nav:has(a[href="/advertise/"],a[href="/de/werben/"]) .sb-menu-button{display:inline-flex}}
