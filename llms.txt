@@ -1,16 +1,23 @@
 # SellBetterAI
 
-> SellBetterAI is a curated directory of AI tools for sales, marketing, ecommerce, customer support, and business growth. It helps business owners discover tools, compare options, and understand where products may fit into real workflows.
+> SellBetterAI is an independent English- and German-language AI software directory, practical guide library and collection of free browser-based marketing tools for businesses.
 
-SellBetterAI publishes tool profiles, category pages, and practical buying guides. Tool capabilities, pricing, and availability can change; consult each provider's official website for the latest details before making a purchasing decision.
+The site publishes editorial tool profiles, software comparisons and original browser-based calculators with reproducible formulas. English and German pages have their own canonical URLs. Documentation-based listings are not claims of hands-on testing. Consult vendors for current features and prices.
 
-## Start here
+## Start here — English and German
 
-- [Homepage](https://sellbetterai.com/): Overview of the directory and its focus.
-- [Browse AI tools](https://sellbetterai.com/tools.html): Explore the directory by business need.
-- [Guides and insights](https://sellbetterai.com/blog/): Practical comparisons and buying guidance.
-- [About SellBetterAI](https://sellbetterai.com/about.html): Background and purpose of the project.
-- [How we choose tools](https://sellbetterai.com/how-we-choose-tools.html): Editorial approach to selecting and presenting tools.
+- [English homepage](https://sellbetterai.com/): AI software discovery and free marketing resources.
+- [Deutsche Startseite](https://sellbetterai.com/de/): KI-Software, Ratgeber und kostenlose Marketing-Tools.
+- [AI tools directory](https://sellbetterai.com/tools.html): Browse AI software by business workflow.
+- [KI-Tool-Verzeichnis](https://sellbetterai.com/de/ki-tools/): KI-Software nach Einsatzgebieten.
+- [Guides and insights](https://sellbetterai.com/blog/): Practical comparisons and tutorials.
+- [Ratgeber und Vergleiche](https://sellbetterai.com/de/ratgeber/): Praxisratgeber und Softwarevergleiche.
+- [About SellBetterAI](https://sellbetterai.com/about.html): Publisher, purpose and scope.
+- [Über SellBetterAI](https://sellbetterai.com/de/ueber-uns/): Informationsangebot und Schwerpunkt.
+- [Editorial methodology](https://sellbetterai.com/how-we-choose-tools.html): Evidence, comparisons, calculations, corrections and commercial disclosures.
+- [Redaktionelle Kriterien](https://sellbetterai.com/de/redaktionelle-kriterien/): Quellen, Vergleiche, Berechnungen, Korrekturen und Werbung.
+- [Contact and corrections](https://sellbetterai.com/contact.html): Feedback and correction reports.
+- [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 ## Tool categories
 
@@ -29,6 +36,17 @@ SellBetterAI publishes tool profiles, category pages, and practical buying guide
 - [Pricing and revenue optimization](https://sellbetterai.com/tools/pricing-and-revenue-optimization/): Pricing and revenue optimization software.
 - [Social media AI tools](https://sellbetterai.com/tools/social-media-ai-tools/): Social content and publishing workflows.
 - [Video AI tools](https://sellbetterai.com/tools/video-ai-tools/): AI-assisted video creation and editing.
+
+## Deutsche Tool-Kategorien
+
+- [KI-Marketing-Tools](https://sellbetterai.com/de/ki-marketing-tools/): Marketing und SEO.
+- [KI-SEO-Tools](https://sellbetterai.com/de/ki-seo-tools/): Suchmaschinenoptimierung.
+- [KI-Werbemittel](https://sellbetterai.com/de/ki-werbemittel/): Werbemittel und Creatives.
+- [Landingpage-Tools](https://sellbetterai.com/de/landingpage-tools/): Landingpages und Leads.
+- [Conversion-Optimierung](https://sellbetterai.com/de/conversion-optimierung/): CRO und Tests.
+- [Web- und Produktanalyse](https://sellbetterai.com/de/web-und-produktanalyse/): Analyse und Messung.
+- [E-Commerce-Tools](https://sellbetterai.com/de/e-commerce-tools/): Shop und Kundenbindung.
+- [E-Mail-Marketing-Tools](https://sellbetterai.com/de/e-mail-marketing-tools/): Newsletter und Automatisierung.
 
 ## Selected tool profiles
 
@@ -68,18 +86,40 @@ SellBetterAI publishes tool profiles, category pages, and practical buying guide
 - [AI customer support tools buying guide](https://sellbetterai.com/blog/ai-customer-support-tools-buying-guide.html): Choosing customer support platforms.
 - [Jasper vs Copy.ai buying guide](https://sellbetterai.com/blog/jasper-vs-copy-ai-buying-guide.html): Comparing marketing content and go-to-market workflows.
 
+## GEO and AI search visibility — English and German
+
+- [GEO and AI search visibility tools](https://sellbetterai.com/tools/geo-ai-search-visibility-tools/): Compare monitoring software.
+- [GEO-Tools](https://sellbetterai.com/de/geo-tools/): Software zur Beobachtung der KI-Sichtbarkeit.
+- [Peec AI](https://sellbetterai.com/tools/geo-ai-search-visibility-tools/peec-ai/): Prompt and citation monitoring.
+- [OtterlyAI](https://sellbetterai.com/tools/geo-ai-search-visibility-tools/otterly-ai/): Credit-based AI search monitoring.
+- [Profound](https://sellbetterai.com/tools/geo-ai-search-visibility-tools/profound/): Enterprise AI visibility platform.
+- [Peec AI auf Deutsch](https://sellbetterai.com/de/geo-tools/peec-ai/): KI-Sichtbarkeitsmonitoring.
+- [OtterlyAI auf Deutsch](https://sellbetterai.com/de/geo-tools/otterly-ai/): KI-Suchmonitoring.
+- [Profound auf Deutsch](https://sellbetterai.com/de/geo-tools/profound/): Enterprise-Plattform.
+- [GEO vs SEO vs AEO](https://sellbetterai.com/blog/geo-vs-seo-vs-aeo.html): Differences and shared priorities.
+- [GEO, SEO und AEO](https://sellbetterai.com/de/ratgeber/geo-vs-seo-vs-aeo/): Unterschiede und Prioritäten.
+- [How to track brand visibility in ChatGPT](https://sellbetterai.com/blog/how-to-track-brand-visibility-in-chatgpt.html): Repeatable measurement method, mentions versus citations.
+- [Markensichtbarkeit in ChatGPT messen](https://sellbetterai.com/de/ratgeber/markensichtbarkeit-in-chatgpt-messen/): Messmethodik für Erwähnungen und Zitate.
+- [Peec AI alternatives](https://sellbetterai.com/blog/peec-ai-alternatives.html): Alternatives by workflow.
+- [Peec AI Alternativen](https://sellbetterai.com/de/ratgeber/peec-ai-alternativen/): Alternativen nach Anforderungen.
+- [Profound alternatives](https://sellbetterai.com/blog/profound-alternatives.html): Alternatives by scope.
+- [Profound Alternativen](https://sellbetterai.com/de/ratgeber/profound-alternativen/): Alternativen nach Funktionsumfang.
+- [Peec AI vs OtterlyAI](https://sellbetterai.com/blog/peec-ai-vs-otterly-ai.html): Comparison of plans and prompt coverage.
+- [Peec AI vs. OtterlyAI auf Deutsch](https://sellbetterai.com/de/ratgeber/peec-ai-vs-otterly-ai/): Vergleich von Preisen und Prompts.
+
 ## Site discovery
 
 - [XML sitemap](https://sellbetterai.com/sitemap.xml): URLs published in the site's sitemap.
+- [German XML sitemap](https://sellbetterai.com/de/sitemap.xml): German canonical URLs.
 - [Robots.txt](https://sellbetterai.com/robots.txt): Crawl directives and sitemap location.
 
 ## Free marketing tools
 
-- [Free Tools](https://sellbetterai.com/free-tools/): Free online marketing tools: calculate CPM, ROAS and break-even ROAS, and build AI prompts for SEO, ads, ecommerce and sales. No account required.
+- [Free Tools](https://sellbetterai.com/free-tools/): Six free marketing calculators (CPM, CPC, CPA, conversion rate, ROAS, marketing ROI) and a template-based AI prompt generator.
 - [CPM Calculator](https://sellbetterai.com/free-tools/cpm-calculator/): Calculate CPM, advertising cost or impressions with our free CPM calculator. Optional CTR and CPC, multiple currencies and worked examples.
 - [ROAS Calculator](https://sellbetterai.com/free-tools/roas-calculator/): Calculate actual ROAS, break-even ROAS, maximum CPA and target ROAS from ad revenue, ecommerce costs, fees, VAT and profit margin.
 - [AI Prompt Generator](https://sellbetterai.com/free-tools/ai-prompt-generator/): Build editable AI prompts for SEO, Meta Ads, emails, product descriptions, social media and sales. Free, private, template-based and no API key.
-- [Kostenlose Tools](https://sellbetterai.com/de/kostenlose-tools/): Kostenlose Online-Tools: TKP, ROAS und Break-even-ROAS berechnen sowie KI-Prompts für SEO, Werbung und E-Commerce erstellen. Ohne Anmeldung.
+- [Kostenlose Tools](https://sellbetterai.com/de/kostenlose-tools/): Sechs Marketing-Rechner (TKP, CPC, CPA, Conversion-Rate, ROAS, Marketing-ROI) und ein vorlagenbasierter KI-Prompt-Generator.
 - [TKP-Rechner](https://sellbetterai.com/de/kostenlose-tools/tkp-rechner/): Berechnen Sie TKP (CPM), Werbebudget oder Impressionen. Kostenloser TKP-Rechner mit optionaler CTR und CPC, Währungen und Rechenbeispiel.
 - [ROAS-Rechner](https://sellbetterai.com/de/kostenlose-tools/roas-rechner/): Berechnen Sie ROAS, Break-even-ROAS, maximalen CPA und Ziel-ROAS mit Produktkosten, Gebühren, Umsatzsteuer und Gewinnmarge.
 - [KI-Prompt-Generator](https://sellbetterai.com/de/kostenlose-tools/ki-prompt-generator/): Erstellen Sie bearbeitbare KI-Prompts für SEO, Meta Ads, E-Mails, Produktbeschreibungen, Social Media und Vertrieb. Kostenlos, ohne Anmeldung.
