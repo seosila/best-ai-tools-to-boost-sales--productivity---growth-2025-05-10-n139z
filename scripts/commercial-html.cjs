@@ -8,7 +8,7 @@ function enrichHTML(file,html){
    return block.replace(/<a\b[^>]*>/g,a=>a.includes('href="'+submit+'"')?'<a href="'+advert+'">'+label+'</a>'+a:a);
  });
  // Refresh navigation JS on approved articles so a cached previous policy cannot re-add nofollow.
- if(Object.hasOwn(editorialExceptions,file))html=html.replace(/(\bsrc=["'])(\/(?:assets\/js\/site-nav\.js|de\/assets\/site-de\.js))(?:\?[^"']*)?(["'])/g,'$1$2?v=20261215-editorial-exceptions$3');
+ if(Object.hasOwn(editorialExceptions,file))html=html.replace(/(\bsrc=["'])(\/(?:assets\/js\/site-nav\.js|de\/assets\/site-de\.js))(?:\?[^"']*)?(["'])/g,'$1$2?v=20261215-intake$3');
  html=qualifyOutbound(html,file);
  return html;
 }

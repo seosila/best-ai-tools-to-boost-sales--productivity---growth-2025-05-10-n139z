@@ -19,7 +19,7 @@ REQUIRED_MARKUP = {
     "H1 typography": '<h1 class="text-3xl sm:text-4xl font-bold mb-4">',
     "section heading typography": '<h2 class="text-2xl font-semibold mb-3">',
     "shared footer": '<footer class="sb-footer">',
-    "shared site CSS": '<link rel="stylesheet" href="/assets/css/site.css?v=20261214-ux">',
+    "shared site CSS": '<link rel="stylesheet" href="/assets/css/site.css?v=',
     "shared navigation script": '<script src="/assets/js/site-nav.js" defer>',
 }
 
@@ -62,3 +62,4 @@ if errors:
     sys.exit(1)
 
 print(f"PASS: all {len(PROFILES)} tool profiles follow the shared layout and style rules.")
+
