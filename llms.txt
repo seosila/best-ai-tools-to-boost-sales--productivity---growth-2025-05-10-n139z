@@ -85,6 +85,15 @@ SellBetterAI publishes tool profiles, category pages, and practical buying guide
 - [KI-Prompt-Generator](https://sellbetterai.com/de/kostenlose-tools/ki-prompt-generator/): Erstellen Sie bearbeitbare KI-Prompts für SEO, Meta Ads, E-Mails, Produktbeschreibungen, Social Media und Vertrieb. Kostenlos, ohne Anmeldung.
 
 
+- [CPC Calculator](https://sellbetterai.com/free-tools/cpc-calculator/): Calculate cost per click, ad budget, estimated clicks and maximum CPC from target CPA and conversion rate.
+- [CPC-Rechner](https://sellbetterai.com/de/kostenlose-tools/cpc-rechner/): Berechnen Sie den Cost per Click, das Werbebudget, geschätzte Klicks und den maximalen CPC aus Ziel-CPA und Conversion-Rate.
+- [Conversion Rate Calculator](https://sellbetterai.com/free-tools/conversion-rate-calculator/): Calculate conversion rate, estimate conversions and required visitors, or compare two conversion rates and percentage-point changes.
+- [Conversion-Rate-Rechner](https://sellbetterai.com/de/kostenlose-tools/conversion-rate-rechner/): Berechnen Sie die Conversion-Rate, schätzen Sie Conversions und benötigte Besucher oder vergleichen Sie zwei Conversion-Raten.
+- [CPA Calculator](https://sellbetterai.com/free-tools/cpa-calculator/): Calculate cost per acquisition or action, required budget, estimated conversions and maximum CPA based on contribution.
+- [CPA-Rechner](https://sellbetterai.com/de/kostenlose-tools/cpa-rechner/): Berechnen Sie CPA (Cost per Acquisition oder Action), Werbebudget, geschätzte Conversions und maximalen CPA anhand des Deckungsbeitrags.
+- [Marketing ROI Calculator](https://sellbetterai.com/free-tools/marketing-roi-calculator/): Calculate marketing ROI, campaign contribution, break-even revenue and maximum marketing budget. Compare two budget scenarios beyond ROAS.
+- [Marketing-ROI-Rechner](https://sellbetterai.com/de/kostenlose-tools/marketing-roi-rechner/): Berechnen Sie Marketing-ROI, Deckungsbeitrag, Break-even-Umsatz und maximales Marketingbudget. Vergleichen Sie zwei Budgetszenarien.
+
 ## Marketing tutorials
 
 - [How to Calculate CPM: Formula, Examples and Campaign Planning](https://sellbetterai.com/blog/how-to-calculate-cpm.html): Learn the CPM formula, estimate advertising spend and impressions, compare CPM with CPC and CTR, and diagnose the cost of reaching your audience.
