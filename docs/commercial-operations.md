@@ -8,7 +8,7 @@ The homepage Featured section is now directly after the hero. Existing cards are
 
 ## Launch checklist
 
-- Verify all seven live checkout amounts and currency against the advertised options without making a payment.
+- Completed: all seven live checkout headings and product names match the advertised EUR amounts (15 December 2026); no payments were made. The custom field is labelled sellbetterai.com; customers are instructed to enter their order reference there. Verify the reference is retained in merchant records before processing orders.
 - Confirm Formspree submission delivery, including spam classification, and test the form with a controlled mock success/error response.
 - Owner reviews public business identity, invoicing, refunds/cancellation and other applicable legal disclosures before activating paid sales.
 - Verify both homepages, mobile menu, two Advertise pages and two Submit pages, 270 canonical sitemap URLs and link attributes.
