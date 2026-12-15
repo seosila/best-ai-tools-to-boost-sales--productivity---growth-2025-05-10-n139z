@@ -30,10 +30,10 @@ Repository snapshot: **15 December 2026**. Counts are based on the canonical URL
 
 | Component | English | German | Total |
 | --- | ---: | ---: | ---: |
-| AI and marketing software profiles | 59 | 59 | 118 |
+| AI and marketing software profiles | 69 | 69 | 138 |
 | Editorial guides, comparisons and research reports | 40 | 40 | 80 |
 | Original free tool pages | 7 | 7 | 14 |
-| URLs in XML sitemaps | 135 | 135 | 270 |
+| URLs in XML sitemaps | 145 | 145 | 290 |
 
 The English directory has 18 indexable category/hub URLs. The two language editions share a visual identity and reciprocal language navigation, while using localized copy and their own canonical URLs.
 
@@ -73,7 +73,7 @@ The dataset is a dated directory sample, not a representative market survey or l
 
 **GEO and AEO:** consistent publisher identity and editorial principles; static, product-specific quick-answer sections on all 118 product-profile pages; reproducible calculator formulas; source-linked research; Article, Dataset and DataDownload structured data on the research pages; a curated bilingual [llms.txt](https://sellbetterai.com/llms.txt). The llms.txt file is supplementary documentation, not a guaranteed ranking or citation mechanism.
 
-**Validation and outcomes:** 59 bilingual profile pairs, seven bilingual utility pairs, 80 editorial/research pages and 270 sitemap URLs. Calculation and static markup checks were performed during development. These are implementation deliverables, not claims of traffic growth, ranking improvement or AI citations. Search performance and AI visibility require ongoing measurement.
+**Validation and outcomes:** 69 bilingual profile pairs, seven bilingual utility pairs, 80 editorial/research pages and 290 sitemap URLs. Calculation and static markup checks were performed during development. These are implementation deliverables, not claims of traffic growth, ranking improvement or AI citations. Search performance and AI visibility require ongoing measurement.
 
 **Project ownership:** Maria / [SEO SILA](https://github.com/seosila), combining digital marketing, technical SEO, research, localization, product direction and AI-assisted implementation.
 
@@ -202,4 +202,5 @@ Category pages should use one directory-first sequence: breadcrumb and concise i
 
 ### Outbound link policy
 
-The Cloudflare static build qualifies external HTTP(S) hyperlinks with `rel="nofollow"` by default across all public HTML. The only approved editorial follow exceptions are 22 citations to eight exact official Google/OpenAI URLs across ten specific EN/DE articles, configured in `scripts/editorial-link-exceptions.json` with per-page occurrence limits. A matching link marked sponsored or UGC is never exempt. New pages, product listings and unapproved URLs remain nofollow. Existing `sponsored`, `ugc`, `noopener` and `noreferrer` tokens are retained; paid promotional or affiliate links must also be labelled `sponsored`. Internal URLs and navigation remain unchanged. The production pipeline independently audits the entire built HTML corpus before deployment and verifies link attributes on the public sitemap URLs after deployment. The GitHub Pages fallback applies the same policy in its shared navigation scripts.
+The Cloudflare static build qualifies external HTTP(S) hyperlinks with `rel="nofollow"` by default across all public HTML. The approved follow exceptions are 22 citations to eight exact official Google/OpenAI URLs across ten EN/DE articles, plus 20 specific unpaid editorial tool profile links (one per language for ten products); these are configured in `scripts/editorial-link-exceptions.json` with per-page occurrence limits. A matching link marked sponsored or UGC is never exempt. New pages, product listings and unapproved URLs remain nofollow unless explicitly approved and recorded in the page-and-URL allowlist. Existing `sponsored`, `ugc`, `noopener` and `noreferrer` tokens are retained; paid promotional or affiliate links must also be labelled `sponsored`. Internal URLs and navigation remain unchanged. The production pipeline independently audits the entire built HTML corpus before deployment and verifies link attributes on the public sitemap URLs after deployment. The GitHub Pages fallback applies the same policy in its shared navigation scripts.
+

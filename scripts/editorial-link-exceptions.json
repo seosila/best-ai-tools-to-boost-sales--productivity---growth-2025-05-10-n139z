@@ -38,5 +38,65 @@
   },
   "de/ratgeber/surfer-seo-alternativen/index.html": {
     "https://developers.google.com/search/docs/fundamentals/creating-helpful-content": 1
+  },
+  "tools/analytics-and-insights/notfair/index.html": {
+    "https://notfair.co/": 1
+  },
+  "de/web-und-produktanalyse/notfair/index.html": {
+    "https://notfair.co/": 1
+  },
+  "tools/seo-ai-tools/akii/index.html": {
+    "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer": 1
+  },
+  "de/ki-seo-tools/akii/index.html": {
+    "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer": 1
+  },
+  "tools/sales-ai-tools/revenue-scout/index.html": {
+    "https://revenuescout.ai/": 1
+  },
+  "de/ki-vertriebstools/revenue-scout/index.html": {
+    "https://revenuescout.ai/": 1
+  },
+  "tools/ad-copy-and-creatives-generators/admakeai/index.html": {
+    "https://admakeai.com/": 1
+  },
+  "de/ki-werbemittel/admakeai/index.html": {
+    "https://admakeai.com/": 1
+  },
+  "tools/video-ai-tools/imgai/index.html": {
+    "https://imgai.ai/": 1
+  },
+  "de/ki-video-tools/imgai/index.html": {
+    "https://imgai.ai/": 1
+  },
+  "tools/ai-crms-and-assistants/technovier-crm/index.html": {
+    "https://technovier.com/crm": 1
+  },
+  "de/crm-und-vertriebsautomatisierung/technovier-crm/index.html": {
+    "https://technovier.com/crm": 1
+  },
+  "tools/sales-ai-tools/questry-ai/index.html": {
+    "https://questry.ai/en/ai-sdr": 1
+  },
+  "de/ki-vertriebstools/questry-ai/index.html": {
+    "https://questry.ai/en/ai-sdr": 1
+  },
+  "tools/ecommerce-ai-tools/ironfeed/index.html": {
+    "https://ironfeed.app/": 1
+  },
+  "de/e-commerce-tools/ironfeed/index.html": {
+    "https://ironfeed.app/": 1
+  },
+  "tools/sales-ai-tools/revenuebase/index.html": {
+    "https://revenuebase.ai/companies/lookalikes": 1
+  },
+  "de/ki-vertriebstools/revenuebase/index.html": {
+    "https://revenuebase.ai/companies/lookalikes": 1
+  },
+  "tools/chatbots-and-virtual-agents/xiaolan-blue/index.html": {
+    "https://bluedoai.com/legal/product-overview-en/": 1
+  },
+  "de/ki-assistenten/xiaolan-blue/index.html": {
+    "https://bluedoai.com/legal/product-overview-en/": 1
   }
 }

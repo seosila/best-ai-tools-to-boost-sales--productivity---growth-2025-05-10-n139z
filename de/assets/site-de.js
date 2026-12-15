@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const a=document.createElement('a');a.href='/de/werben/';a.textContent='Werben';ref.before(a);
   }
   // Exact page/URL/count exceptions; synchronized with scripts/editorial-link-exceptions.json.
-  const editorialExceptions = {"/de/ratgeber/ga4-vs-mixpanel-vs-amplitude/":{"https://support.google.com/analytics/answer/10089681?hl=en":1},"/de/ratgeber/geo-vs-seo-vs-aeo/":{"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide":1,"https://developers.google.com/search/blog/2026/12/the-ai-search-conversation":1,"https://developers.google.com/search/docs/essentials":1,"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt":1},"/de/ratgeber/markensichtbarkeit-in-chatgpt-messen/":{"https://developers.openai.com/api/docs/bots":1,"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt":1,"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide":1},"/de/ratgeber/screaming-frog-alternativen/":{"https://support.google.com/webmasters/answer/9012289":1},"/de/ratgeber/surfer-seo-alternativen/":{"https://developers.google.com/search/docs/fundamentals/creating-helpful-content":1}};
+  const editorialExceptions = {"/de/ratgeber/ga4-vs-mixpanel-vs-amplitude/":{"https://support.google.com/analytics/answer/10089681?hl=en":1},"/de/ratgeber/geo-vs-seo-vs-aeo/":{"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide":1,"https://developers.google.com/search/blog/2026/12/the-ai-search-conversation":1,"https://developers.google.com/search/docs/essentials":1,"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt":1},"/de/ratgeber/markensichtbarkeit-in-chatgpt-messen/":{"https://developers.openai.com/api/docs/bots":1,"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt":1,"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide":1},"/de/ratgeber/screaming-frog-alternativen/":{"https://support.google.com/webmasters/answer/9012289":1},"/de/ratgeber/surfer-seo-alternativen/":{"https://developers.google.com/search/docs/fundamentals/creating-helpful-content":1},"/de/web-und-produktanalyse/notfair/":{"https://notfair.co/":1},"/de/ki-seo-tools/akii/":{"https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer":1},"/de/ki-vertriebstools/revenue-scout/":{"https://revenuescout.ai/":1},"/de/ki-werbemittel/admakeai/":{"https://admakeai.com/":1},"/de/ki-video-tools/imgai/":{"https://imgai.ai/":1},"/de/crm-und-vertriebsautomatisierung/technovier-crm/":{"https://technovier.com/crm":1},"/de/ki-vertriebstools/questry-ai/":{"https://questry.ai/en/ai-sdr":1},"/de/e-commerce-tools/ironfeed/":{"https://ironfeed.app/":1},"/de/ki-vertriebstools/revenuebase/":{"https://revenuebase.ai/companies/lookalikes":1},"/de/ki-assistenten/xiaolan-blue/":{"https://bluedoai.com/legal/product-overview-en/":1}};
   function qualifyOutboundLinks(){
     const remaining=new Map(Object.entries(Object.hasOwn(editorialExceptions,location.pathname)?editorialExceptions[location.pathname]:{}));
     for(const a of document.querySelectorAll('a[href],area[href]')){
@@ -80,9 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
     for(const t of matches){
       const a=document.createElement("a");a.className="sb-tool-list-card";a.href=t.url;
       const frame=document.createElement("span");frame.className="tool-logo-frame";
-      const img=document.createElement("img");img.src=t.logo;img.alt="Logo von "+t.name;img.width=48;img.height=48;img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>img.remove());
+      const img=document.createElement("img");if(t.logo)img.src=t.logo;img.alt="Logo von "+t.name;img.width=48;img.height=48;img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>img.remove());
       const fallback=document.createElement("span");fallback.className="tool-logo-fallback";fallback.textContent=t.name;
-      frame.append(img,fallback);
+      if(t.logo)frame.append(img);frame.append(fallback);
       const copy=document.createElement("div");copy.className="sb-tool-list-card__copy";
       const h=document.createElement("h3");h.textContent=t.name;
       const d=document.createElement("span");d.className="sb-tool-list-card__description";d.textContent=t.category+" · "+t.description;
@@ -90,3 +90,4 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+

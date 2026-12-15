@@ -17,7 +17,7 @@ REQUIRED_MARKUP = {
     "category H1 typography": '<h1 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">',
     "category header spacing": '<header class="mb-10">',
     "shared footer": '<footer class="sb-footer">',
-    "shared site CSS": '<link rel="stylesheet" href="/assets/css/site.css?v=20261214-ux">',
+    "shared site CSS": '<link rel="stylesheet" href="/assets/css/site.css?v=',
     "shared navigation script": '<script src="/assets/js/site-nav.js" defer>',
 }
 
@@ -47,7 +47,7 @@ for path in PAGES:
         ("breadcrumb", html.count('aria-label="Breadcrumb"')),
         ("shared footer", html.count('<footer class="sb-footer"')),
         ("skip link", html.count('class="sb-skip-link"')),
-        ("site stylesheet", html.count('href="/assets/css/site.css?v=20261214-ux"')),
+        ("site stylesheet", len(re.findall(r'href="/assets/css/site\.css(?:\?[^"]*)?"', html))),
         ("navigation script", html.count('src="/assets/js/site-nav.js"')),
     ):
         if count != 1:
@@ -70,3 +70,4 @@ if errors:
     sys.exit(1)
 
 print(f"PASS: all {len(PAGES)} category pages follow the shared layout and style rules.")
+
