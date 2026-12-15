@@ -1,0 +1,149 @@
+name: Publish SellBetterAI on Cloudflare
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'docs/**', '.github/workflows/cloudflare-staging.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Publish a Worker version, create the initial Worker, or audit the live domain
+        options: [publish, bootstrap, audit]
+        default: publish
+permissions:
+  contents: read
+concurrency:
+  group: sellbetterai-cloudflare-production
+  cancel-in-progress: false
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: sellbetterai-cloudflare-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify public files
+        run: |
+          node scripts/build-cloudflare.cjs
+          node scripts/test-cloudflare.mjs
+          node scripts/test-free-tools.js
+      - name: Publish the production Worker
+        if: inputs.mode != 'audit'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 94f86c75d0f67b96fa6408ee97426f93
+          PUBLISH_MODE: ${{ inputs.mode }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo 'Production deployment credential is missing.' >&2
+            exit 1
+          fi
+          if [ "$PUBLISH_MODE" = bootstrap ]; then
+            npx --yes wrangler@4.173.1 deploy --config wrangler.production.jsonc
+          else
+            export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
+            npx --yes wrangler@4.173.1 versions upload --config wrangler.production.jsonc
+            version=$(node -e 'const fs=require("node:fs"); const rows=fs.readFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH,"utf8").trim().split("\n").map(JSON.parse); const id=rows.find(row=>row.type==="version-upload")?.version_id; if(!id || !/^[a-f0-9-]{36}$/i.test(id)) process.exit(1); console.log(id)')
+            npx --yes wrangler@4.173.1 versions deploy "$version@100%" --config wrangler.production.jsonc --yes
+          fi
+      - name: Verify the public domain
+        if: inputs.mode != 'bootstrap'
+        run: |
+          python3 - <<'PY'
+          import time
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from concurrent.futures import ThreadPoolExecutor
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          apex = 'https://sellbetterai.com'
+          root = Path('.cloudflare-dist')
+          sitemap_files = ('sitemap.xml', 'de/sitemap.xml')
+          ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = [entry.text for file in sitemap_files
+                  for entry in ET.parse(root / file).findall('s:url/s:loc', ns)]
+          assert urls and len(urls) == len(set(urls)), 'Empty or duplicate sitemap URLs'
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          class SEO(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canonical, self.alternate, self.robots = [], [], []
+              def handle_starttag(self, tag, attributes):
+                  a = dict(attributes)
+                  rel = (a.get('rel') or '').lower().split()
+                  if tag == 'link' and 'canonical' in rel:
+                      self.canonical.append(a.get('href'))
+                  if tag == 'link' and 'alternate' in rel and 'hreflang' in a:
+                      self.alternate.append((a['hreflang'], a.get('href')))
+                  if tag == 'meta' and (a.get('name') or '').lower() in ('robots', 'googlebot', 'bingbot'):
+                      self.robots.append((a['name'].lower(), a.get('content') or ''))
+              def signals(self):
+                  return self.canonical, sorted(self.alternate), sorted(self.robots)
+
+          def get(url):
+              request = urllib.request.Request(url, headers={'User-Agent': 'SellBetterAI release QA'})
+              with urllib.request.build_opener(NoRedirect()).open(request, timeout=16) as response:
+                  return response.status, response.headers, response.read()
+
+          def check(url):
+              try:
+                  assert url.startswith(apex + '/'), 'Unexpected sitemap host'
+                  status, headers, body = get(url)
+                  assert status == 200 and headers.get('CF-Ray'), (status, 'Missing Cloudflare header')
+                  assert headers.get_content_type() == 'text/html', headers.get_content_type()
+                  assert 'noindex' not in headers.get('X-Robots-Tag', '').lower(), 'Unexpected noindex header'
+                  path = urlsplit(url).path.lstrip('/')
+                  path = path + 'index.html' if not path or path.endswith('/') else path
+                  deployed, expected = SEO(), SEO()
+                  deployed.feed(body.decode('utf-8-sig'))
+                  expected.feed((root / path).read_text(encoding='utf-8-sig'))
+                  assert deployed.canonical == [url], deployed.canonical
+                  assert deployed.signals() == expected.signals(), 'SEO differs from the deployed source'
+                  assert all('noindex' not in value.lower() for _, value in deployed.robots), deployed.robots
+                  return url, ''
+              except Exception as error:
+                  return url, str(error)
+
+          pending = urls
+          for delay in (0, 3, 8):
+              if delay:
+                  time.sleep(delay)
+              with ThreadPoolExecutor(max_workers=8) as pool:
+                  failed = [(url, reason) for url, reason in pool.map(check, pending) if reason]
+              if not failed:
+                  break
+              print(f'{len(failed)} URLs did not pass this attempt.', flush=True)
+              pending = [url for url, _ in failed]
+          for url, reason in failed:
+              print(f'FAIL {url}: {reason}')
+          print(f'{len(urls)-len(failed)}/{len(urls)} production URLs passed.')
+          assert not failed, 'Production URL audit failed'
+          for path in (*sitemap_files, 'llms.txt', 'robots.txt'):
+              status, headers, body = get(apex + '/' + path)
+              assert status == 200 and body == (root / path).read_bytes(), path
+              assert 'noindex' not in headers.get('X-Robots-Tag', '').lower(), path
+          for source in ('http://sellbetterai.com/de/?qa=1', 'https://www.sellbetterai.com/de/?qa=1'):
+              try:
+                  get(source)
+              except urllib.error.HTTPError as error:
+                  assert error.code in (301, 308) and error.headers.get('Location') == apex + '/de/?qa=1', (source, error.code, error.headers.get('Location'))
+              else:
+                  raise AssertionError(f'Expected permanent redirect for {source}')
+          try:
+              get(apex + '/__release-qa-missing__/')
+          except urllib.error.HTTPError as error:
+              assert error.code == 404, error.code
+          else:
+              raise AssertionError('Expected production 404')
+          print('Sitemaps, robots.txt, llms.txt, HTTPS redirects and 404 passed.')
+          PY
