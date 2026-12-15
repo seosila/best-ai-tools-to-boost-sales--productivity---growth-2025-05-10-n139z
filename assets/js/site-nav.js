@@ -4,9 +4,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const ref=container.querySelector('a[href="/submit.html"]');if(!ref||container.querySelector('a[href="/advertise/"]'))continue;
     const a=document.createElement('a');a.href='/advertise/';a.textContent='Advertise';ref.before(a);
   }
-  if(/^\/tools\/[^/]+\/[^/]+\/$/.test(location.pathname)){
-    for(const a of document.querySelectorAll('a[href^="http"]')){if(a.hostname!==location.hostname&&a.hostname!=='sellbetterai.com'&&!a.relList.contains('sponsored'))a.relList.add('nofollow');}
+  // Apply the same outbound policy to the GitHub Pages fallback and dynamic links.
+  function qualifyLink(a){
+    if(!a.matches?.('a[href],area[href]'))return;
+    try{const u=new URL(a.getAttribute('href'),document.baseURI);const host=u.hostname.toLowerCase().replace(/\.$/,'');
+      if(['http:','https:'].includes(u.protocol)&&!['sellbetterai.com','www.sellbetterai.com',location.hostname].includes(host)){
+        a.relList.remove('dofollow');a.relList.add('nofollow');
+      }
+    }catch{}
   }
+  function qualifyTree(node){if(node.nodeType!==1)return;qualifyLink(node);for(const a of node.querySelectorAll('a[href],area[href]'))qualifyLink(a);}
+  qualifyTree(document.documentElement);
+  new MutationObserver(records=>{for(const r of records){if(r.type==='attributes')qualifyLink(r.target);else for(const node of r.addedNodes)qualifyTree(node);}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+
 
   // Keep the research resource available in legacy footers without duplicating static links.
   for (const nav of document.querySelectorAll('.sb-footer nav')) {
