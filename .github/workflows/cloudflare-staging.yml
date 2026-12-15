@@ -77,7 +77,8 @@ jobs:
                   status, headers, staged_body = get(preview + url[len(origin):])
                   assert status == 200 and 'noindex' in headers.get('X-Robots-Tag', '').lower(), (status, 'preview noindex missing')
                   assert headers.get_content_type() == 'text/html', headers.get_content_type()
-                  live_status, _, live_body = get(url)
+                  live_status, live_headers, live_body = get(url)
+                  assert 'noindex' not in live_headers.get('X-Robots-Tag', '').lower(), 'live site sends noindex'
                   assert live_status == 200, live_status
                   staged, live = Signals(), Signals()
                   staged.feed(staged_body.decode('utf-8-sig'))
@@ -87,7 +88,7 @@ jobs:
                   assert all(target.startswith(origin + '/') for _, target in staged.alternates), staged.alternates
                   return url, ''
               except Exception as exc:
-                  return url, str(exc)
+                  return url, f"{getattr(exc, 'url', '')} {exc}".strip()
 
           for attempt in range(10):
               try:
@@ -101,6 +102,13 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
               results = list(pool.map(check, urls))
           failures = [(url, reason) for url, reason in results if reason]
+          for delay in (2, 5):
+              if not failures:
+                  break
+              print(f'Rechecking {len(failures)} URLs after initial differences: {failures}', flush=True)
+              time.sleep(delay)
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                  failures = [(url, reason) for url, reason in pool.map(check, [url for url, _ in failures]) if reason]
           for url, reason in failures:
               print(f'FAIL {url}: {reason}', flush=True)
           print(f'{len(results)-len(failures)}/{len(results)} sitemap URLs passed live HTTP, noindex and SEO checks.', flush=True)
