@@ -19,6 +19,41 @@ jobs:
         run: |
           node scripts/build-cloudflare.cjs
           node scripts/test-cloudflare.mjs
+      - name: Validate detached production configuration
+        run: |
+          npx --yes wrangler@4 deploy --dry-run --config wrangler.production.jsonc
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          import production from './cloudflare/production.mjs';
+          const roots = await Promise.all(['sitemap.xml', 'de/sitemap.xml'].map(file => readFile(file, 'utf8')));
+          const routes = roots.flatMap(xml => Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1])));
+          assert.equal(routes.length, 268);
+          const env = { ASSETS: { async fetch(request) {
+            try {
+              const content = await readFile('.cloudflare-dist' + new URL(request.url).pathname);
+              return new Response(request.method === 'HEAD' ? null : content);
+            } catch (error) {
+              if (error.code !== 'ENOENT' && error.code !== 'EISDIR') throw error;
+              return new Response(null, { status: 404 });
+            }
+          } } };
+          for (const url of routes) {
+            const response = await production.fetch(new Request(url), env);
+            assert.equal(response.status, 200, url.href);
+            assert.equal(response.headers.has('x-robots-tag'), false, url.href);
+            await response.arrayBuffer();
+          }
+          const wrongHost = await production.fetch(new Request('https://example.com/'), env);
+          assert.equal(wrongHost.status, 421);
+          assert.equal(wrongHost.headers.get('x-robots-tag'), 'noindex');
+          const slashRedirect = await production.fetch(new Request('https://sellbetterai.com/de?a=1'), env);
+          assert.equal(slashRedirect.status, 308);
+          assert.equal(slashRedirect.headers.get('location'), 'https://sellbetterai.com/de/?a=1');
+          const missing = await production.fetch(new Request('https://sellbetterai.com/missing-staging-qa-page/'), env);
+          assert.equal(missing.status, 404);
+          console.log('Production handler passed all 268 canonical paths and host/redirect checks.');
+          JS
       - name: Deploy isolated Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
