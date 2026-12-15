@@ -591,6 +591,105 @@
         48
       ],
       "bytes": 3299
+    },
+    "notfair": {
+      "name": "NotFair",
+      "source": "https://notfair.co/notfiar_logo/notfair-mark-light.svg?dpl=dpl_H51LiR2FMYWSo9vEG6JHZf2mmKtt",
+      "method": "official website brand mark",
+      "retrieved": "2026-12-15",
+      "size": [
+        144,
+        137
+      ],
+      "bytes": 4333
+    },
+    "akii": {
+      "name": "Akii SEO & AI Search Optimizer",
+      "source": "https://avatars.githubusercontent.com/u/221002371?s=60&v=4",
+      "method": "official Akii Technologies GitHub organization avatar",
+      "retrieved": "2026-12-15",
+      "size": [
+        60,
+        60
+      ],
+      "bytes": 953
+    },
+    "revenue-scout": {
+      "name": "Revenue Scout",
+      "source": "https://revenuescout.ai/_next/image?url=%2Fbrand%2Frevenue-scout-icon.webp&w=3840&q=75&dpl=b3a25e2b609dd9b37bbe353290e1e2e5d70eef45",
+      "method": "official product brand icon",
+      "retrieved": "2026-12-15",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 21268
+    },
+    "admakeai": {
+      "name": "AdMakeAI",
+      "source": "https://img.mesmer.tools/320/admakeai.com/apple-touch-icon.png",
+      "method": "official website brand icon served by its image CDN",
+      "retrieved": "2026-12-15",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 10615
+    },
+    "imgai": {
+      "name": "ImgAI",
+      "source": "https://imgai.ai/imgs/brand-mark.svg",
+      "method": "official website brand mark",
+      "retrieved": "2026-12-15",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 8090
+    },
+    "technovier-crm": {
+      "name": "Technovier CRM",
+      "source": "https://technovier.com/favicon.svg",
+      "method": "official light-background favicon, transparent padding trimmed",
+      "retrieved": "2026-12-15",
+      "size": [
+        144,
+        64
+      ],
+      "bytes": 10428
+    },
+    "questry-ai": {
+      "name": "Questry AI",
+      "source": "https://questry.ai/en/ai-sdr",
+      "method": "official inline header SVG brand mark; original geometry and computed color",
+      "retrieved": "2026-12-15",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 6295
+    },
+    "ironfeed": {
+      "name": "IronFeed",
+      "source": "https://ironfeed.app/apple-touch-icon.png?v=3",
+      "method": "official app icon",
+      "retrieved": "2026-12-15",
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 25041
+    },
+    "xiaolan-blue": {
+      "name": "Xiaolan Blue by BlueDoAI",
+      "source": "https://bluedoai.com/logo.png",
+      "method": "official BlueDoAI product overview brand mark",
+      "retrieved": "2026-12-15",
+      "size": [
+        100,
+        100
+      ],
+      "bytes": 13875
     }
   }
 }
