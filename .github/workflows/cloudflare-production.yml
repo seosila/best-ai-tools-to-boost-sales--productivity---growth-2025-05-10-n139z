@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   production:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CLOUDFLARE_PRODUCTION_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     environment: sellbetterai-cloudflare-production
