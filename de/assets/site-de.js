@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for(const t of matches){
       const a=document.createElement("a");a.className="sb-tool-list-card";a.href=t.url;
       const frame=document.createElement("span");frame.className="tool-logo-frame";
-      const img=document.createElement("img");if(t.logo)img.src=t.logo;img.alt="Logo von "+t.name;img.width=48;img.height=48;img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>img.remove());
+      const img=document.createElement("img");if(t.logo)img.src=t.logo;img.alt=t.logoAlt || "Logo von "+t.name;img.width=t.logoWidth || 48;img.height=t.logoHeight || 48;img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>img.remove());
       const fallback=document.createElement("span");fallback.className="tool-logo-fallback";fallback.textContent=t.name;
       if(t.logo)frame.append(img);frame.append(fallback);
       const copy=document.createElement("div");copy.className="sb-tool-list-card__copy";
