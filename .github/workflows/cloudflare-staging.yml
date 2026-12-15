@@ -1,0 +1,163 @@
+name: Deploy and audit Cloudflare staging
+on:
+  push:
+    branches: [feature/cloudflare-workers-preview]
+    paths: ['.github/workflows/cloudflare-staging.yml', 'wrangler.production.jsonc', 'cloudflare/production.mjs']
+permissions:
+  contents: read
+concurrency: sellbetterai-cloudflare-preview
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: sellbetterai-cloudflare-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify local routing
+        run: |
+          node scripts/build-cloudflare.cjs
+          node scripts/test-cloudflare.mjs
+      - name: Validate detached production configuration
+        run: |
+          npx --yes wrangler@4 deploy --dry-run --config wrangler.production.jsonc
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          import production from './cloudflare/production.mjs';
+          const roots = await Promise.all(['sitemap.xml', 'de/sitemap.xml'].map(file => readFile(file, 'utf8')));
+          const routes = roots.flatMap(xml => Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1])));
+          assert.equal(routes.length, 268);
+          const env = { ASSETS: { async fetch(request) {
+            try {
+              const content = await readFile('.cloudflare-dist' + new URL(request.url).pathname);
+              return new Response(request.method === 'HEAD' ? null : content);
+            } catch (error) {
+              if (error.code !== 'ENOENT' && error.code !== 'EISDIR') throw error;
+              return new Response(null, { status: 404 });
+            }
+          } } };
+          for (const url of routes) {
+            const response = await production.fetch(new Request(url), env);
+            assert.equal(response.status, 200, url.href);
+            assert.equal(response.headers.has('x-robots-tag'), false, url.href);
+            await response.arrayBuffer();
+          }
+          const wrongHost = await production.fetch(new Request('https://example.com/'), env);
+          assert.equal(wrongHost.status, 421);
+          assert.equal(wrongHost.headers.get('x-robots-tag'), 'noindex');
+          const slashRedirect = await production.fetch(new Request('https://sellbetterai.com/de?a=1'), env);
+          assert.equal(slashRedirect.status, 308);
+          assert.equal(slashRedirect.headers.get('location'), 'https://sellbetterai.com/de/?a=1');
+          const missing = await production.fetch(new Request('https://sellbetterai.com/missing-staging-qa-page/'), env);
+          assert.equal(missing.status, 404);
+          console.log('Production handler passed all 268 canonical paths and host/redirect checks.');
+          JS
+      - name: Deploy isolated Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 94f86c75d0f67b96fa6408ee97426f93
+        run: npx --yes wrangler@4 deploy --name sellbetterai-preview
+      - name: Audit live staging URLs and compare SEO signals
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          origin = 'https://sellbetterai.com'
+          preview = 'https://sellbetterai-preview.seosila8.workers.dev'
+          namespace = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = [el.text for file in ('sitemap.xml', 'de/sitemap.xml')
+                  for el in ET.parse(file).findall('s:url/s:loc', namespace)]
+          assert len(urls) == len(set(urls)) == 268, len(urls)
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          class Signals(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canonicals, self.alternates, self.robots = [], [], []
+                  self.lang = ''
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  rel = (values.get('rel') or '').lower().split()
+                  if tag == 'html':
+                      self.lang = values.get('lang', '')
+                  if tag == 'link' and 'canonical' in rel:
+                      self.canonicals.append(values.get('href', ''))
+                  if tag == 'link' and 'alternate' in rel and 'hreflang' in values:
+                      self.alternates.append((values['hreflang'], values.get('href', '')))
+                  if tag == 'meta' and (values.get('name') or '').lower() in ('robots', 'googlebot', 'bingbot'):
+                      self.robots.append((values['name'].lower(), values.get('content', '')))
+              def fields(self):
+                  return self.canonicals, sorted(self.alternates), sorted(self.robots), self.lang
+
+          def get(url):
+              request = urllib.request.Request(url, headers={'User-Agent': 'SellBetterAI staging QA'})
+              with urllib.request.build_opener(NoRedirect()).open(request, timeout=16) as response:
+                  return response.status, response.headers, response.read()
+
+          def check(url):
+              try:
+                  assert url.startswith(origin + '/'), url
+                  status, headers, staged_body = get(preview + url[len(origin):])
+                  assert status == 200 and 'noindex' in headers.get('X-Robots-Tag', '').lower(), (status, 'preview noindex missing')
+                  assert headers.get_content_type() == 'text/html', headers.get_content_type()
+                  live_status, live_headers, live_body = get(url)
+                  assert 'noindex' not in live_headers.get('X-Robots-Tag', '').lower(), 'live site sends noindex'
+                  assert live_status == 200, live_status
+                  staged, live = Signals(), Signals()
+                  staged.feed(staged_body.decode('utf-8-sig'))
+                  live.feed(live_body.decode('utf-8-sig'))
+                  assert staged.canonicals == [url], ('canonical', staged.canonicals)
+                  assert staged.fields() == live.fields(), ('SEO differs from live', staged.fields(), live.fields())
+                  assert all(target.startswith(origin + '/') for _, target in staged.alternates), staged.alternates
+                  return url, ''
+              except Exception as exc:
+                  return url, f"{getattr(exc, 'url', '')} {exc}".strip()
+
+          for attempt in range(10):
+              try:
+                  get(preview + '/')
+                  break
+              except (OSError, urllib.error.URLError):
+                  if attempt == 9:
+                      raise
+                  time.sleep(5)
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              results = list(pool.map(check, urls))
+          failures = [(url, reason) for url, reason in results if reason]
+          for delay in (2, 5):
+              if not failures:
+                  break
+              print(f'Rechecking {len(failures)} URLs after initial differences: {failures}', flush=True)
+              time.sleep(delay)
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                  failures = [(url, reason) for url, reason in pool.map(check, [url for url, _ in failures]) if reason]
+          for url, reason in failures:
+              print(f'FAIL {url}: {reason}', flush=True)
+          print(f'{len(results)-len(failures)}/{len(results)} sitemap URLs passed live HTTP, noindex and SEO checks.', flush=True)
+          for path in ('robots.txt', 'sitemap.xml', 'de/sitemap.xml', 'llms.txt'):
+              status, headers, body = get(preview + '/' + path)
+              assert status == 200 and body == Path(path).read_bytes(), path
+              assert 'noindex' in headers.get('X-Robots-Tag', '').lower(), path
+          for path in ('/missing-staging-qa-page/', '/cloudflare/worker.mjs'):
+              try:
+                  get(preview + path)
+              except urllib.error.HTTPError as error:
+                  assert error.code == 404 and 'noindex' in error.headers.get('X-Robots-Tag', '').lower(), (path, error.code)
+              else:
+                  raise AssertionError(f'Expected 404 for {path}')
+          print('robots.txt, both sitemap files, llms.txt, and two 404 checks passed.', flush=True)
+          assert not failures, f'{len(failures)} URL checks failed'
+          PY
