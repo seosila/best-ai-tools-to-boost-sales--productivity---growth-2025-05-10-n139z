@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Keep the research resource available in legacy footers without duplicating static links.
+  for (const nav of document.querySelectorAll('.sb-footer nav')) {
+    const reference = nav.querySelector('a[href="/de/ratgeber/"]');
+    if (!reference || nav.querySelector('a[href="/de/ratgeber/ki-tools-preisstudie-2026/"]')) continue;
+    const link = document.createElement('a');
+    link.href = "/de/ratgeber/ki-tools-preisstudie-2026/";
+    link.textContent = "KI-Tools Preisstudie 2026";
+    reference.insertAdjacentElement('afterend', link);
+  }
+
   // Free Tools navigation: new pages already include a static copy.
   const freeToolsURL = "/de/kostenlose-tools/";
   for (const container of document.querySelectorAll('.sb-desktop-nav, .sb-mobile-menu, .sb-footer nav')) {
