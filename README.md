@@ -8,6 +8,22 @@
 
 SellBetterAI helps sales, marketing, ecommerce and business teams compare software, understand pricing and limitations, and calculate campaign performance directly in their browser. The project combines technical SEO, international content architecture, AI-assisted web development, editorial research, and generative/answer engine optimization (GEO/AEO).
 
+## Screenshots
+
+Captured from the live site on 15 December 2026.
+
+### English homepage
+
+[![SellBetterAI English homepage with the AI tool search](assets/sellbetterai-home-en.jpg)](https://sellbetterai.com/)
+
+### German homepage
+
+[![SellBetterAI German homepage with localized AI tool search](assets/sellbetterai-home-de.jpg)](https://sellbetterai.com/de/)
+
+### ROAS calculator
+
+[![ROAS calculator showing example campaign inputs and break-even ROAS](assets/sellbetterai-roas-calculator.jpg)](https://sellbetterai.com/free-tools/roas-calculator/)
+
 ## Project at a glance
 
 Repository snapshot: **15 December 2026**. Counts are based on the canonical URLs in the two XML sitemaps; inclusion is not a claim of search engine indexation.
