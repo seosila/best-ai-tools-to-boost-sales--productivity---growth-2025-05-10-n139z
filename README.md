@@ -199,3 +199,7 @@ Category pages should use one directory-first sequence: breadcrumb and concise i
 ## Project links
 
 [SellBetterAI](https://sellbetterai.com/) · [Contact](https://sellbetterai.com/contact.html) · [Submit a tool](https://sellbetterai.com/submit.html) · [SEO SILA portfolio](https://github.com/seosila)
+
+### Outbound link policy
+
+All published external HTTP(S) hyperlinks are qualified with `rel="nofollow"` by the Cloudflare static build, across both languages and all public HTML pages. Existing `sponsored`, `ugc`, `noopener` and `noreferrer` tokens are retained; paid promotional or affiliate links must also be labelled `sponsored`. Internal URLs and navigation remain unchanged. The production pipeline independently audits the entire built HTML corpus before deployment and verifies link attributes on the public sitemap URLs after deployment. The GitHub Pages fallback applies the same policy in its shared navigation scripts.
