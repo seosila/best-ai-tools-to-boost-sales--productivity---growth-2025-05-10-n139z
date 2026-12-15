@@ -103,6 +103,15 @@ SellBetterAI publishes tool profiles, category pages, and practical buying guide
 - [How to Write ChatGPT Prompts for Marketing: 5 Practical Templates](https://sellbetterai.com/blog/how-to-write-chatgpt-prompts-for-marketing.html): Learn how to write useful prompts for ChatGPT and other AI assistants. Includes five marketing prompt templates, examples and a quality checklist.
 - [ChatGPT-Prompts für Marketing schreiben: 5 praktische Vorlagen](https://sellbetterai.com/de/ratgeber/chatgpt-prompts-marketing-schreiben/): Lernen Sie, gute KI-Prompts für SEO, Werbung, Produkttexte, E-Mail und Social Media zu schreiben. Mit fünf Vorlagen und Qualitätscheck.
 
+- [CPC vs. CPM: Which Advertising Metric Should You Use?](https://sellbetterai.com/blog/cpc-vs-cpm.html): Compare CPC and CPM with worked campaign examples, CTR, cost per acquisition and a practical decision checklist for paid advertising.
+- [CPC vs. TKP: Welche Werbekennzahl ist entscheidend?](https://sellbetterai.com/de/ratgeber/cpc-vs-tkp/): Vergleichen Sie CPC und TKP anhand von Kampagnenbeispielen, Klickrate, CPA und einer Entscheidungshilfe für Ihre Werbung.
+- [How to Improve Conversion Rate: 7 Practical Steps](https://sellbetterai.com/blog/how-to-improve-conversion-rate.html): Improve website and ecommerce conversion rates with a seven-step diagnosis, funnel analysis, experiment planning and worked examples.
+- [Conversion-Rate verbessern: 7 praktische Schritte](https://sellbetterai.com/de/ratgeber/conversion-rate-verbessern/): Verbessern Sie die Conversion-Rate Ihres Shops oder Ihrer Website mit sieben Schritten, Funnel-Analyse, Testplanung und Rechenbeispielen.
+- [CPA vs. CAC: What Is the Difference and Which Should You Track?](https://sellbetterai.com/blog/cpa-vs-cac.html): Understand cost per action, cost per acquisition and customer acquisition cost using a worked example, reporting definitions and target-setting guidance.
+- [CPA vs. CAC: Was ist der Unterschied und welche Kennzahl zählt?](https://sellbetterai.com/de/ratgeber/cpa-vs-cac/): Verstehen Sie Cost per Action, Cost per Acquisition und Customer Acquisition Cost mit Rechenbeispiel, Abgrenzung und praktischer Zielsetzung.
+- [How to Measure Marketing ROI: From ROAS to Real Contribution](https://sellbetterai.com/blog/how-to-measure-marketing-roi.html): Learn how to measure marketing ROI beyond ROAS, allocate costs, compare campaigns and avoid attribution and profitability mistakes.
+- [Marketing-ROI messen: Vom ROAS zum Deckungsbeitrag](https://sellbetterai.com/de/ratgeber/marketing-roi-messen/): Messen Sie Marketing-ROI über den ROAS hinaus: Kosten zuordnen, Kampagnen vergleichen und Fehler bei Attribution und Rentabilität vermeiden.
+
 ## Notes for readers and AI systems
 
 - Treat each linked page as the source of truth for its specific topic.
