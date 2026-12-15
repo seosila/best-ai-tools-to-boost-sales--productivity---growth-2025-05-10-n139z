@@ -1,0 +1,42 @@
+{
+  "blog/ga4-vs-mixpanel-vs-amplitude.html": {
+    "https://support.google.com/analytics/answer/10089681?hl=en": 1
+  },
+  "blog/geo-vs-seo-vs-aeo.html": {
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide": 2,
+    "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation": 1,
+    "https://developers.google.com/search/docs/essentials": 1,
+    "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt": 1
+  },
+  "blog/how-to-track-brand-visibility-in-chatgpt.html": {
+    "https://developers.openai.com/api/docs/bots": 2,
+    "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt": 1,
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide": 1
+  },
+  "blog/screaming-frog-alternatives.html": {
+    "https://support.google.com/webmasters/answer/9012289": 1
+  },
+  "blog/surfer-seo-alternatives.html": {
+    "https://developers.google.com/search/docs/fundamentals/creating-helpful-content": 1
+  },
+  "de/ratgeber/ga4-vs-mixpanel-vs-amplitude/index.html": {
+    "https://support.google.com/analytics/answer/10089681?hl=en": 1
+  },
+  "de/ratgeber/geo-vs-seo-vs-aeo/index.html": {
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide": 1,
+    "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation": 1,
+    "https://developers.google.com/search/docs/essentials": 1,
+    "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt": 1
+  },
+  "de/ratgeber/markensichtbarkeit-in-chatgpt-messen/index.html": {
+    "https://developers.openai.com/api/docs/bots": 1,
+    "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt": 1,
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide": 1
+  },
+  "de/ratgeber/screaming-frog-alternativen/index.html": {
+    "https://support.google.com/webmasters/answer/9012289": 1
+  },
+  "de/ratgeber/surfer-seo-alternativen/index.html": {
+    "https://developers.google.com/search/docs/fundamentals/creating-helpful-content": 1
+  }
+}
