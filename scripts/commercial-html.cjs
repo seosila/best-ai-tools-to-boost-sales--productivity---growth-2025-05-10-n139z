@@ -1,3 +1,4 @@
+const editorialExceptions=require('./editorial-link-exceptions.json');
 // Apply sitewide navigation and sitewide outbound link attributes to published HTML.
 function isProfile(file){return /^tools\/[^/]+\/[^/]+\/index\.html$/.test(file)||(/^de\/[^/]+\/[^/]+\/index\.html$/.test(file)&&!/^de\/(ratgeber|kostenlose-tools)\//.test(file));}
 function enrichHTML(file,html){
@@ -6,7 +7,9 @@ function enrichHTML(file,html){
    if(block.includes('href="'+advert+'"'))return block;
    return block.replace(/<a\b[^>]*>/g,a=>a.includes('href="'+submit+'"')?'<a href="'+advert+'">'+label+'</a>'+a:a);
  });
- html=qualifyOutbound(html);
+ // Refresh navigation JS on approved articles so a cached previous policy cannot re-add nofollow.
+ if(Object.hasOwn(editorialExceptions,file))html=html.replace(/(\bsrc=["'])(\/(?:assets\/js\/site-nav\.js|de\/assets\/site-de\.js))(?:\?[^"']*)?(["'])/g,'$1$2?v=20261215-editorial-exceptions$3');
+ html=qualifyOutbound(html,file);
  return html;
 }
 
@@ -26,12 +29,16 @@ function attrs(tag){
 function external(href){
  try{const u=new URL(decode(href),'https://sellbetterai.com/');return ['http:','https:'].includes(u.protocol)&&!['sellbetterai.com','www.sellbetterai.com'].includes(u.hostname.toLowerCase().replace(/\.$/,''));}catch{return false;}
 }
-function qualifyOutbound(html){
+function qualifyOutbound(html,file=''){
+ const remaining=new Map(Object.entries(Object.hasOwn(editorialExceptions,file)?editorialExceptions[file]:{}));
  return html.replace(linkTags,tag=>{
    if(!/^<(?:a|area)(?=[\s/>])/i.test(tag))return tag;
    const a=attrs(tag),href=a.find(x=>x.name==='href');if(!href||!external(href.value))return tag;
    const rel=a.find(x=>x.name==='rel'),tokens=new Set(decode(rel?.value||'').toLowerCase().split(/\s+/).filter(Boolean));
-   tokens.delete('dofollow');tokens.add('nofollow');
+   const approved=decode(href.value);const follow=(remaining.get(approved)||0)>0&&!tokens.has('sponsored')&&!tokens.has('ugc');
+   tokens.delete('dofollow');
+   if(follow){remaining.set(approved,remaining.get(approved)-1);tokens.delete('nofollow');}else tokens.add('nofollow');
+   if(!tokens.size){if(!rel)return tag;return tag.slice(0,rel.index)+tag.slice(rel.index+rel.length);}
    const value='rel="'+[...tokens].join(' ')+'"';
    if(rel)return tag.slice(0,rel.index)+value+tag.slice(rel.index+rel.length);
    return /(?:\s|["'])\/>$/.test(tag)?tag.slice(0,-2)+' '+value+'/>':tag.slice(0,-1)+' '+value+'>';
