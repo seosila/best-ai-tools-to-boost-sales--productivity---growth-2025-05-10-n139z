@@ -140,6 +140,12 @@ jobs:
               else:
                   raise AssertionError(f'Expected permanent redirect for {source}')
           try:
+              get(apex + '/de?qa=1')
+          except urllib.error.HTTPError as error:
+              assert error.code == 308 and error.headers.get('Location') == apex + '/de/?qa=1', (error.code, error.headers.get('Location'))
+          else:
+              raise AssertionError('Expected Worker slash normalization on the public domain')
+          try:
               get(apex + '/__release-qa-missing__/')
           except urllib.error.HTTPError as error:
               assert error.code == 404, error.code

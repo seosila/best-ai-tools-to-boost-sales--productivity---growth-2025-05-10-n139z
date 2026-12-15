@@ -2,7 +2,7 @@
 
 **Bilingual AI software directory, free marketing calculators and original research for business users.**
 
-[![Live site](https://img.shields.io/badge/Live-sellbetterai.com-635bce)](https://sellbetterai.com/) [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20DE-475569)](https://sellbetterai.com/de/) [![Hosting](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222)](https://sellbetterai.com/)
+[![Live site](https://img.shields.io/badge/Live-sellbetterai.com-635bce)](https://sellbetterai.com/) [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20DE-475569)](https://sellbetterai.com/de/) [![Hosting](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-f38020)](https://sellbetterai.com/)
 
 [English site](https://sellbetterai.com/) · [Deutsch](https://sellbetterai.com/de/) · [Free Tools](https://sellbetterai.com/free-tools/) · [Guides & Insights](https://sellbetterai.com/blog/) · [Pricing Research](https://sellbetterai.com/blog/ai-tools-pricing-report-2026.html)
 
@@ -81,10 +81,16 @@ The dataset is a dated directory sample, not a representative market survey or l
 
 - Static HTML, CSS and vanilla JavaScript; selected English pages use Tailwind CSS via CDN.
 - Shared design components, localized navigation and client-side directory search.
-- GitHub and GitHub Pages with the custom domain `sellbetterai.com`.
+- Cloudflare Workers Static Assets on the Free plan, deployed from GitHub Actions.
 - Formspree contact and tool submission workflows.
 - Python and Node.js validation scripts; no application build or package installation is required to serve the site.
 - Google Search Console and Bing Webmaster Tools for search monitoring; OpenSEO used for research.
+
+## Deployment
+
+GitHub Actions builds the public assets and publishes changes from `main` to the `sellbetterai` Worker. The production route `sellbetterai.com/*` serves the site and the Cloudflare redirect rule sends `www` to the apex while preserving the path and query string. Hostinger remains the domain registrar. GitHub Pages stays configured as the fail-open origin and rollback target.
+
+The [production workflow](.github/workflows/cloudflare-production.yml) verifies the canonical sitemap routes, HTML metadata, crawl directives, HTTPS redirects and a representative 404. See the [production cutover and rollback guide](docs/cloudflare-production-cutover.md).
 
 ## Repository structure
 
@@ -187,7 +193,7 @@ Category pages should use one directory-first sequence: breadcrumb and concise i
 - Use the established shared header/footer for each language. Legacy English reference snippets are in `scripts/shared-header.txt` and `scripts/shared-footer.txt`; account for localized navigation and newer resource links rather than overwriting them mechanically.
 - Keep claims, prices and source dates accurate. Never invent reviews, ratings, test results or authors.
 - Contact and submission forms use Formspree. Never expose the recipient email address or secret credentials in published markup.
-- Review changes on a branch, inspect diffs, and verify deployment before marking a release complete. GitHub Pages is the current host; any future Cloudflare migration should preserve canonicals, DNS and existing URL behavior.
+- Review changes on a branch, inspect diffs, and verify the production deployment before marking a release complete. Preserve canonical paths, redirects and search directives.
 - Brand and product marks identify their respective owners; inclusion does not imply affiliation or endorsement.
 
 ## Project links
