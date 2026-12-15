@@ -152,6 +152,12 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [How to Measure Marketing ROI: From ROAS to Real Contribution](https://sellbetterai.com/blog/how-to-measure-marketing-roi.html): Learn how to measure marketing ROI beyond ROAS, allocate costs, compare campaigns and avoid attribution and profitability mistakes.
 - [Marketing-ROI messen: Vom ROAS zum Deckungsbeitrag](https://sellbetterai.com/de/ratgeber/marketing-roi-messen/): Messen Sie Marketing-ROI über den ROAS hinaus: Kosten zuordnen, Kampagnen vergleichen und Fehler bei Attribution und Rentabilität vermeiden.
 
+## Original research
+
+- [AI Tools Pricing Report 2026: 59 Business Tools](https://sellbetterai.com/blog/ai-tools-pricing-report-2026.html): SellBetterAI analysis of 59 business AI and marketing tools: documented free access, trials, pricing units, selected price examples, sources and downloadable data. Evidence sample, not a live price feed.
+- [KI-Tools Preisstudie 2026: 59 Business-Tools im Vergleich](https://sellbetterai.com/de/ratgeber/ki-tools-preisstudie-2026/): SellBetterAI analysiert 59 KI- und Marketing-Tools: belegte Gratiszugänge, Testphasen, Abrechnungseinheiten, Preisbeispiele, Quellen und Datensatz.
+- [Pricing evidence CSV](https://sellbetterai.com/data/ai-tools-pricing-2026.csv): Downloadable 59-row dataset with source URLs and evidence dates.
+
 ## Notes for readers and AI systems
 
 - Treat each linked page as the source of truth for its specific topic.
