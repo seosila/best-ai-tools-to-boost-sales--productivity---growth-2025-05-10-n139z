@@ -2,7 +2,7 @@ name: Deploy and audit Cloudflare staging
 on:
   push:
     branches: [feature/cloudflare-workers-preview]
-    paths: ['.github/workflows/cloudflare-staging.yml']
+    paths: ['.github/workflows/cloudflare-staging.yml', 'wrangler.production.jsonc', 'cloudflare/production.mjs']
 permissions:
   contents: read
 concurrency: sellbetterai-cloudflare-preview
