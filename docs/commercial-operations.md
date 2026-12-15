@@ -1,6 +1,6 @@
 # Commercial operations
 
-The seven checkout URLs are fixed, unique Revolut Payment Links; a form receipt is not a payment confirmation. Match the checkout email to the submitted order reference and verify the actual amount in Revolut before fulfilling. No webhook or automatic activation exists. Review Formspree's spam inbox as well as email notifications. If checkout or delivery is not verified, keep the rollout on a review branch.
+The seven checkout URLs are fixed, unique Revolut Payment Links; a form receipt is not a payment confirmation. Match the checkout email to the submitted order reference and verify the actual amount in Revolut before fulfilling. No webhook or automatic activation exists. Review Formspree's spam inbox as well as email notifications. The owner confirmed order delivery and approved immediate paid checkout and full refunds for unsuitable submissions on 15 December 2026. A successful form response redirects to the matching Revolut URL; the reference is shown before submission and in the fallback panel.
 
 ## Featured campaigns
 
@@ -9,6 +9,6 @@ The homepage Featured section is now directly after the hero. Existing cards are
 ## Launch checklist
 
 - Completed: all seven live checkout headings and product names match the advertised EUR amounts (15 December 2026); no payments were made. The custom field is labelled sellbetterai.com; customers are instructed to enter their order reference there. Verify the reference is retained in merchant records before processing orders.
-- Confirm Formspree submission delivery, including spam classification, and test the form with a controlled mock success/error response.
-- Owner reviews public business identity, invoicing, refunds/cancellation and other applicable legal disclosures before activating paid sales.
+- Owner confirmed reliable Formspree delivery. Continue monitoring spam and verify each paid order manually. Mock submissions test both success and failure and redirect only on success.
+- Owner approved full refunds for declined paid submissions. Business identity, invoicing and applicable legal disclosures remain the owner's responsibility.
 - Verify both homepages, mobile menu, two Advertise pages and two Submit pages, 270 canonical sitemap URLs and link attributes.
