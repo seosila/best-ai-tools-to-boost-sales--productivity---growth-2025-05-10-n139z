@@ -1,25 +1,23 @@
-# SellBetterAI production cutover
+# Cloudflare production deployment and rollback
 
-## Current state
+## Active infrastructure
 
-- The public site is served by GitHub Pages. Hostinger still delegates to ns1.dns-parking.com and ns2.dns-parking.com.
-- Cloudflare Free has a pending sellbetterai.com zone. The GitHub Pages A, AAAA and www CNAME records are DNS-only, and the GitHub verification TXT record is present. The Hostinger apex ALIAS is represented by the equivalent GitHub Pages address records in Cloudflare.
-- Cloudflare SSL/TLS is set to Full (strict). Confirm the edge certificate for the apex and www once the zone is active. The staging HTTPS certificate does not establish production certificate readiness.
-- AI onboarding preserves access for Search, Agents and Training. Bot Preference Sync and site-insight sharing were disabled in the onboarding form. AI Crawl Control requires zone activation before live policies can be verified.
-- Staging remains isolated on sellbetterai-preview.seosila8.workers.dev. The production configuration disables workers.dev and Preview URLs, and deliberately contains no routes. The temporary GitHub environment secret was removed after testing.
+- Hostinger remains the domain registrar. Cloudflare Free is authoritative for DNS using fiona.ns.cloudflare.com and leif.ns.cloudflare.com. The previous registrar delegation was ns1.dns-parking.com and ns2.dns-parking.com. A Hostinger zone export was saved before the change, and the registry had no DS record at cutover.
+- Cloudflare Universal SSL covers the apex and first-level subdomains. The zone uses Full (strict) and Always Use HTTPS.
+- The Worker   sellbetterai serves   sellbetterai.com/* through a Cloudflare Worker Route. The GitHub Pages A and AAAA targets remain proxied as the fail-open origin. The proxied www CNAME has a permanent redirect to the apex which preserves path and query.
+- AI Crawl Control is available on the active zone. Search crawlers and user-facing agents are allowed. Bot Preference Sync is off so Cloudflare does not prepend rules to the site's robots.txt.
+- The staging Worker is isolated at https://sellbetterai-preview.seosila8.workers.dev/ and sends noindex.
 
-## Cutover order
+## Release and verification
 
-1. Export current Hostinger DNS and record the registrar delegation and DNSSEC/DS status. Compare the export with the pending Cloudflare zone, including any mail and verification records. Keep GitHub Pages and its custom-domain configuration available for rollback.
-2. At the planned cutover, update the registrar delegation to the two Cloudflare nameservers shown in the zone. They were fiona.ns.cloudflare.com and leif.ns.cloudflare.com when the zone was prepared. Keep the GitHub Pages records DNS-only while checking delegation, apex/www and HTTPS.
-3. Run the existing public asset build and deploy the production Worker with the separate configuration. Add the apex Custom Domain only after the zone and certificate are ready and after checking any conflicting DNS records. Keep the staging Worker and its configuration separate.
+A qualifying push to main runs the production GitHub Actions workflow. It builds the allowlisted static assets, validates routing and the original tools, uploads a Worker version and promotes only that version. It then audits each sitemap URL, crawl and indexability signals, redirect behavior and a missing page. The workflow never changes DNS or the Worker Route.
 
-      node scripts/build-cloudflare.cjs
-   npx --yes wrangler@4 deploy --config wrangler.production.jsonc
-   
-4. Preserve the existing HTTPS www-to-apex redirect, including path and query. Verify HTTP-to-HTTPS behavior and valid certificates on both names. Validate all 268 canonical URLs against the active production hostname, including both sitemaps, canonical/hreflang, robots.txt, llms.txt, response headers, missing URLs and representative interactive pages. Confirm no sitewide X-Robots-Tag noindex is present. Send live form tests only when authorized.
-5. Check AI Crawl Control on the active proxied zone and confirm that AI search and user-facing agents are allowed. Preserve the site's existing robots.txt and review crawler activity before changing training preferences.
+The repository variable CLOUDFLARE_PRODUCTION_ENABLED controls automatic releases. The deployment credential is an encrypted environment secret in sellbetterai-cloudflare-production, with deployment access restricted to main. The temporary staging credential was revoked after validation.
+
+Use the workflow's audit mode to recheck the live site without publishing. For a live smoke test, confirm the homepages, tool search, calculator, both forms, and www and HTTP redirects. Confirm separately that any authorized form test reached the intended inbox.
 
 ## Rollback
 
-If production checks fail, detach the Worker domain and restore the preserved DNS-only GitHub Pages records in Cloudflare. Verify apex, www, HTTPS and the affected URLs. Registrar rollback is separate and requires the original nameservers and compatible DNSSEC state. Keep the isolated preview available for investigation.
+For a code or asset regression, roll back the production Worker to the last good version in Cloudflare. Confirm the standard smoke checks and run audit mode against the corresponding source revision where available.
+
+If the Worker must be bypassed, remove or disable the apex Worker Route and keep the GitHub Pages origin records. Verify that HTTPS reaches GitHub Pages at the apex. If the Cloudflare proxy must also be bypassed, restore DNS-only for the preserved GitHub Pages records and verify the HTTPS www-to-apex redirect served by GitHub Pages. Restore the registrar nameservers only if Cloudflare DNS itself must be withdrawn, using the pre-cutover zone export and a compatible DNSSEC state.
