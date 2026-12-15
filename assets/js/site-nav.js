@@ -4,18 +4,22 @@ document.addEventListener('DOMContentLoaded', function () {
     const ref=container.querySelector('a[href="/submit.html"]');if(!ref||container.querySelector('a[href="/advertise/"]'))continue;
     const a=document.createElement('a');a.href='/advertise/';a.textContent='Advertise';ref.before(a);
   }
-  // Apply the same outbound policy to the GitHub Pages fallback and dynamic links.
-  function qualifyLink(a){
-    if(!a.matches?.('a[href],area[href]'))return;
-    try{const u=new URL(a.getAttribute('href'),document.baseURI);const host=u.hostname.toLowerCase().replace(/\.$/,'');
-      if(['http:','https:'].includes(u.protocol)&&!['sellbetterai.com','www.sellbetterai.com',location.hostname].includes(host)){
-        a.relList.remove('dofollow');a.relList.add('nofollow');
-      }
-    }catch{}
+  // Exact page/URL/count exceptions; synchronized with scripts/editorial-link-exceptions.json.
+  const editorialExceptions = {"/blog/ga4-vs-mixpanel-vs-amplitude.html":{"https://support.google.com/analytics/answer/10089681?hl=en":1},"/blog/geo-vs-seo-vs-aeo.html":{"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide":2,"https://developers.google.com/search/blog/2026/12/the-ai-search-conversation":1,"https://developers.google.com/search/docs/essentials":1,"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt":1},"/blog/how-to-track-brand-visibility-in-chatgpt.html":{"https://developers.openai.com/api/docs/bots":2,"https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt":1,"https://developers.google.com/search/docs/fundamentals/ai-optimization-guide":1},"/blog/screaming-frog-alternatives.html":{"https://support.google.com/webmasters/answer/9012289":1},"/blog/surfer-seo-alternatives.html":{"https://developers.google.com/search/docs/fundamentals/creating-helpful-content":1}};
+  function qualifyOutboundLinks(){
+    const remaining=new Map(Object.entries(Object.hasOwn(editorialExceptions,location.pathname)?editorialExceptions[location.pathname]:{}));
+    for(const a of document.querySelectorAll('a[href],area[href]')){
+      try{const href=a.getAttribute('href'),u=new URL(href,document.baseURI);const host=u.hostname.toLowerCase().replace(/\.$/,'');
+        if(!['http:','https:'].includes(u.protocol)||['sellbetterai.com','www.sellbetterai.com',location.hostname].includes(host))continue;
+        a.relList.remove('dofollow');
+        const follow=(remaining.get(href)||0)>0&&!a.relList.contains('sponsored')&&!a.relList.contains('ugc');
+        if(follow){remaining.set(href,remaining.get(href)-1);a.relList.remove('nofollow');}
+        else a.relList.add('nofollow');
+      }catch{}
+    }
   }
-  function qualifyTree(node){if(node.nodeType!==1)return;qualifyLink(node);for(const a of node.querySelectorAll('a[href],area[href]'))qualifyLink(a);}
-  qualifyTree(document.documentElement);
-  new MutationObserver(records=>{for(const r of records){if(r.type==='attributes')qualifyLink(r.target);else for(const node of r.addedNodes)qualifyTree(node);}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+  qualifyOutboundLinks();
+  new MutationObserver(qualifyOutboundLinks).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
 
 
   // Keep the research resource available in legacy footers without duplicating static links.

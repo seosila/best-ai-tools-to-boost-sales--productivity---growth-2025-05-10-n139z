@@ -16,3 +16,26 @@ const fixtures=[
 ];
 for(const [input,expected] of fixtures){const result=qualifyOutbound(input);assert.equal(result,expected,input);assert.equal(qualifyOutbound(result),result,'idempotence');}
 console.log('Outbound link fixtures passed: '+fixtures.length);
+
+const fs=require('node:fs'),path=require('node:path');
+const exceptions=require('./editorial-link-exceptions.json');
+const root=path.resolve(__dirname,'..');
+const approved='https://developers.google.com/search/docs/fundamentals/ai-optimization-guide';
+const page='blog/geo-vs-seo-vs-aeo.html';
+const link='<a href="'+approved+'">Editorial</a>';
+const sponsored='<a href="'+approved+'" rel="sponsored">Paid</a>';
+assert.equal(qualifyOutbound(link,page),link);
+assert.equal(qualifyOutbound(link+link+link,page),link+link+link.replace('>Editorial',' rel="nofollow">Editorial'));
+assert.match(qualifyOutbound(link,'tools/seo-ai-tools/semrush/index.html'),/rel="nofollow"/);
+assert.match(qualifyOutbound(sponsored,page),/rel="sponsored nofollow"/);
+assert.match(qualifyOutbound(link.replace('>Editorial',' rel="nofollow noopener">Editorial'),page),/rel="noopener"/);
+assert.match(qualifyOutbound(link.replace('>Editorial',' rel="ugc">Editorial'),page),/rel="ugc nofollow"/);
+assert.equal(Object.values(exceptions).flatMap(Object.values).reduce((a,b)=>a+b,0),22);
+assert.equal(new Set(Object.values(exceptions).flatMap(Object.keys)).size,8);
+for(const [file,de] of [['assets/js/site-nav.js',false],['de/assets/site-de.js',true]]){
+ const js=fs.readFileSync(path.join(root,file),'utf8');
+ const embedded=JSON.parse(js.match(/const editorialExceptions = (\{[^\n]+\});/)[1]);
+ const expected=Object.fromEntries(Object.entries(exceptions).filter(([k])=>k.startsWith('de/')===de).map(([k,v])=>['/'+k.replace(/index\.html$/,''),v]));
+ assert.deepEqual(embedded,expected,'Runtime policy mismatch: '+file);
+}
+console.log('Editorial exception tests passed: 22 approved instances, eight distinct URLs, ten editorial pages; paid/UGC remain nofollow.');
