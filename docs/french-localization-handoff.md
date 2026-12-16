@@ -19,13 +19,13 @@ All EN paths start with `/free-tools/`, DE paths with `/de/kostenlose-tools/`, a
 
 | EN slug | DE slug | FR slug (proposed until final review) | Status |
 |---|---|---|---|
-| cpm-calculator | tkp-rechner | calculateur-cpm | Next |
-| cpc-calculator | cpc-rechner | calculateur-cpc | Next |
-| conversion-rate-calculator | conversion-rate-rechner | calculateur-taux-conversion | Next |
-| cpa-calculator | cpa-rechner | calculateur-cpa | Next |
-| roas-calculator | roas-rechner | calculateur-roas | Next |
-| marketing-roi-calculator | marketing-roi-rechner | calculateur-roi-marketing | Next |
-| ai-prompt-generator | ki-prompt-generator | generateur-prompts-ia | Next |
+| cpm-calculator | tkp-rechner | calculateur-cpm | Branch draft |
+| cpc-calculator | cpc-rechner | calculateur-cpc | Branch draft |
+| conversion-rate-calculator | conversion-rate-rechner | calculateur-taux-conversion | Branch draft |
+| cpa-calculator | cpa-rechner | calculateur-cpa | Branch draft |
+| roas-calculator | roas-rechner | calculateur-roas | Branch draft |
+| marketing-roi-calculator | marketing-roi-rechner | calculateur-roi-marketing | Branch draft |
+| ai-prompt-generator | ki-prompt-generator | generateur-prompts-ia | Branch draft |
 | ctr-calculator | ctr-rechner | calculateur-ctr | Branch draft |
 | cost-per-lead-calculator | cpl-rechner | calculateur-cpl | Branch draft |
 | cac-calculator | cac-rechner | calculateur-cac | Branch draft |
@@ -43,7 +43,7 @@ French terminological distinction: **taux de marge** = gross product margin / pr
 
 ## Branch changes and checks
 
-- Five localized draft calculator pages and the French free-tools hub; French menu script; shared marketing-wave-one runtime FR messages and number formatting. Existing EN and DE formula paths preserved.
+- All twelve localized draft tool pages and the French free-tools hub; French menu script; all three shared calculator runtimes support FR messages and number formatting. Existing EN and DE formula paths preserved.
 - Local Node test `node scripts/test-french-tools.cjs` passed formula fixtures, zero/invalid inputs, UTM URL encoding and mocked French rendering (margin 42,00 €, CTR 1,5 %, CPL 5,00 €, CAC 100,00 €, UTM output). `node --check fr/assets/site-fr.js` passed. Internal HTML link targets in the six pages matched either an existing source sitemap or the draft route set.
 - Actual browser/mobile interaction, copy/reset, full repository production test suite, crawl and live staging are **not yet tested**.
 - Drafts intentionally use noindex/nofollow and are not in the live EN/DE hreflang, sitemaps or llms.txt; the current static build allowlist excludes `fr/`. Keep that deployment gate until the preview/release plan is approved. Temporary FR shell points to available EN/DE sections explicitly; no links to untranslated FR routes.
@@ -51,10 +51,14 @@ French terminological distinction: **taux de marge** = gross product margin / pr
 
 ## Next session — continue without rebuilding the work
 1. Retrieve GSC baseline through the user's working GSC integration, or connect the OpenSEO property when approved.
-2. Finish native French locale strings and content for the seven remaining tools; ensure correct logic, locale, accessibility, copy/reset; migrate FR shell to real FR routes as they become available.
+2. All twelve tool pages are drafted. Review native French copy; verify accessibility, copy/reset, real-browser locale and responsive layout; migrate FR shell to real FR routes as they become available.
 3. Build the full EN → DE → FR URL map by verifying existing hreflang pairs; localize FR home, directory/category pages, profiles, guides, search and filters, contact and commercial/legal pages. Preserve EN/DE.
 4. Validate FR SERPs and narrow keyword map first before approving any new standalone calculator.
 5. Update build/preview workflow for isolated FR QA; remove temporary noindex only for complete pages upon approval. Add reciprocal hreflang, FR sitemap, robots, llms, schema, internal links and localized metadata. Update CI/production audit to use FR sitemap too.
 6. Run all old tests + French tests, inspect browser desktop/mobile and preview, confirm all canonical URL responses, submit PR for approval and only then publish from main.
 
 **Do not merge this draft as-is.** It is an initial implementation, not a complete French edition.
+
+## Wave two completed
+
+Added seven remaining French tools (CPM, CPC, conversion rate, CPA, ROAS, marketing ROI, AI prompt generator) and all 12 cards in the French hub. Shared runtimes keep formulas unchanged, use fr-FR formatting and French status/copy labels. Prompt templates and tone/format values are in French. EUR is preselected and ROAS uses an illustrative, editable VAT input. `node scripts/test-french-tools-wave2.cjs` covers CPM/ROAS formula fixtures, all seven prompt templates, and all 15 performance calculator modes in mocked DOM. Real browser and full repository tests remain pending. No production or indexability changes.
