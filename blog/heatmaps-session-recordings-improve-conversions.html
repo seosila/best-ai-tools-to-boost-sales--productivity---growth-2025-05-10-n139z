@@ -29,6 +29,9 @@
 <link rel="alternate" hreflang="de" href="https://sellbetterai.com/de/ratgeber/heatmaps-session-recordings-conversion-optimierung/">
 <link rel="alternate" hreflang="fr" href="https://sellbetterai.com/fr/guides/comment-utiliser-les-heatmaps-et-les-enregistrements-de-sessions-pour-ameliorer-les-conversions/"><link rel="alternate" hreflang="x-default" href="https://sellbetterai.com/blog/heatmaps-session-recordings-improve-conversions.html">
 <link rel="stylesheet" href="/de/assets/language-switch.css?v=20261214-language-bar">
+    <link rel="stylesheet" href="/assets/css/guide-article-prototype.css?v=20261217-2">
+    <link rel="stylesheet" href="/assets/css/guide-article-rollout.css?v=20261217">
+    <script src="/assets/js/guide-article-prototype.js?v=20261217" defer></script>
 </head>
 <body class="bg-slate-50 text-white">
     <a class="sb-skip-link" href="#main-content">Skip to content</a>
@@ -44,21 +47,41 @@
     </div>
   </nav>
 </header>
-    <main id="main-content" class="container mx-auto px-4 py-12 max-w-4xl">
+    <main id="main-content" class="guide-prototype guide-prototype-rollout">
         <nav aria-label="Breadcrumb" class="flex flex-wrap gap-2 text-sm mb-8"><a href="/" class="text-blue-700 hover:underline">Home</a><span aria-hidden="true">/</span><a href="/blog/" class="text-blue-700 hover:underline">Guides &amp; Insights</a><span aria-hidden="true">/</span><span aria-current="page">How to Use Heatmaps and Session Recordings to Improve Conversions</span></nav>
-        <article class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-8">
+        <div class="guide-prototype-layout">
+        <aside class="guide-prototype-left" aria-label="Article navigation and sharing">
+          <div class="guide-prototype-left-inner">
+            <details class="guide-prototype-contents" open>
+              <summary>On this page <span aria-hidden="true">⌄</span></summary>
+              <nav aria-label="Table of contents"><a href="#guide-section-1">Start with a specific business question</a><a href="#guide-section-2">A six-step investigation workflow</a><a href="#guide-section-3">Match the tool to the job</a><a href="#guide-section-4">Turn observations into testable hypotheses</a><a href="#guide-section-5">Privacy and quality checks before collecting data</a><a href="#guide-section-6">A simple weekly CRO routine</a><a href="#guide-section-7">Continue exploring</a></nav>
+            </details>
+            <section class="guide-prototype-share" aria-labelledby="guide-prototype-share-title">
+              <h2 id="guide-prototype-share-title">Share this guide</h2>
+              <div class="guide-prototype-social">
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsellbetterai.com%2Fblog%2Fheatmaps-session-recordings-improve-conversions.html" target="_blank" rel="noopener noreferrer nofollow" aria-label="Share on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsellbetterai.com%2Fblog%2Fheatmaps-session-recordings-improve-conversions.html" target="_blank" rel="noopener noreferrer nofollow" aria-label="Share on Facebook"><span aria-hidden="true">f</span> Facebook</a>
+                <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsellbetterai.com%2Fblog%2Fheatmaps-session-recordings-improve-conversions.html&amp;text=How%20to%20Use%20Heatmaps%20and%20Session%20Recordings%20to%20Improve%20Conversions" target="_blank" rel="noopener noreferrer nofollow" aria-label="Share on X"><span aria-hidden="true">𝕏</span> X</a>
+              </div>
+              <a class="guide-prototype-google" href="https://www.google.com/preferences/favorites?q=sellbetterai.com" target="_blank" rel="noopener noreferrer nofollow"><span class="guide-prototype-google-g" aria-hidden="true">G</span><span>Add us as a preferred source on Google</span><span aria-hidden="true">↗</span></a>
+            </section>
+          </div>
+        </aside>
+        <div class="guide-prototype-center">
+          <div class="guide-prototype-meta"><span>Marketing · Tutorial</span><span><time datetime="2026-10-15">Oct 15, 2026</time> <span aria-hidden="true">·</span> 5 min read</span></div>
+          <article class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-8">
             <header>
                 <p class="text-sm text-blue-700 mb-2">Practical guide · October 15, 2026</p>
                 <h1 class="text-3xl sm:text-4xl font-bold mb-4">How to Use Heatmaps and Session Recordings to Improve Conversions</h1>
                 <p class="text-lg text-slate-700 leading-relaxed">Heatmaps and session recordings help you observe how people interact with a page, but they do not explain every reason behind a behavior or prove that a design change will increase conversions. The strongest workflow combines quantitative analytics, careful observation, visitor context, and a measurable test when testing is appropriate.</p>
             </header>
             <section>
-                <h2 class="text-2xl font-semibold mb-3">Start with a specific business question</h2>
+                <h2 class="text-2xl font-semibold mb-3" id="guide-section-1">Start with a specific business question</h2>
                 <p class="text-slate-700 leading-relaxed">Avoid opening a replay tool and watching sessions without a hypothesis. Choose one important journey—such as a product page to add-to-cart, a landing page to lead submission, or signup to activation—and define the outcome you want to understand. Examples include unusually high form abandonment, mobile visitors failing to reach a primary call to action, or a checkout step with more exits than expected.</p>
                 <p class="text-slate-700 leading-relaxed mt-3">Use analytics to establish the size and location of the problem before drawing conclusions from a small number of sessions. The <a class="text-blue-700 underline" href="ga4-vs-mixpanel-vs-amplitude.html">GA4 vs Mixpanel vs Amplitude guide</a> explains how website measurement and event-based product analytics can support different parts of that investigation.</p>
             </section>
             <section>
-                <h2 class="text-2xl font-semibold mb-3">A six-step investigation workflow</h2>
+                <h2 class="text-2xl font-semibold mb-3" id="guide-section-2">A six-step investigation workflow</h2>
                 <ol class="list-decimal pl-6 space-y-4 text-slate-700 leading-relaxed">
                     <li><strong>Define the metric and segment.</strong> Choose a primary outcome and the relevant page, device type, traffic source, or user cohort. Compare like with like; different audiences may have different intentions.</li>
                     <li><strong>Locate the drop-off.</strong> Use your analytics platform to identify the journey step, page, or event where behavior differs from expectation. Verify that tracking is implemented consistently before trusting the numbers.</li>
@@ -69,7 +92,7 @@
                 </ol>
             </section>
             <section>
-                <h2 class="text-2xl font-semibold mb-3">Match the tool to the job</h2>
+                <h2 class="text-2xl font-semibold mb-3" id="guide-section-3">Match the tool to the job</h2>
                 <div class="space-y-4 text-slate-700 leading-relaxed">
                     <p><strong><a class="text-blue-700 underline" href="../tools/conversion-optimization/clarity/">Microsoft Clarity</a></strong> is a starting point for behavioral observation through heatmaps and session recordings. Use it to find patterns worth investigating, not as a substitute for event analytics or a dedicated experimentation process.</p>
                     <p><strong><a class="text-blue-700 underline" href="../tools/conversion-optimization/hotjar/">Hotjar / Contentsquare</a></strong> is relevant when a team wants behavior analysis alongside visitor feedback or research workflows. Check the current Contentsquare product and plan structure because product naming, feature access, and limits may change.</p>
@@ -78,12 +101,12 @@
                 </div>
             </section>
             <section>
-                <h2 class="text-2xl font-semibold mb-3">Turn observations into testable hypotheses</h2>
+                <h2 class="text-2xl font-semibold mb-3" id="guide-section-4">Turn observations into testable hypotheses</h2>
                 <p class="text-slate-700 leading-relaxed">A useful hypothesis identifies the audience, the observed friction, the proposed change, and the expected measurable outcome. For example: “On mobile product pages, visitors often scroll past the delivery information and return upward before adding to cart. Making delivery details easier to find may increase add-to-cart rate without reducing checkout completion.” This is a hypothesis to evaluate, not a result you can assume in advance.</p>
                 <p class="text-slate-700 leading-relaxed mt-3">Set a primary metric and guardrails before a test begins. Check whether the tracking event works, avoid changing several unrelated elements at once, and do not stop early just because results temporarily look favorable. After the test, review the result alongside support feedback, page performance, and any changes in traffic mix.</p>
             </section>
             <section>
-                <h2 class="text-2xl font-semibold mb-3">Privacy and quality checks before collecting data</h2>
+                <h2 class="text-2xl font-semibold mb-3" id="guide-section-5">Privacy and quality checks before collecting data</h2>
                 <ul class="list-disc pl-6 space-y-3 text-slate-700 leading-relaxed">
                     <li>Review masking and exclusion controls for forms, account areas, payment details, and other sensitive content.</li>
                     <li>Configure consent and data collection according to the requirements that apply to your organization and visitors.</li>
@@ -93,15 +116,41 @@
                 </ul>
             </section>
             <section>
-                <h2 class="text-2xl font-semibold mb-3">A simple weekly CRO routine</h2>
+                <h2 class="text-2xl font-semibold mb-3" id="guide-section-6">A simple weekly CRO routine</h2>
                 <p class="text-slate-700 leading-relaxed">Choose one important journey each week. Review its key metric, identify one pattern in a heatmap or a focused sample of recordings, gather context where needed, and write down one prioritized hypothesis. Fix obvious defects promptly; test uncertain changes only when the design and measurement support a fair comparison. Record what you changed and what happened so the team learns across iterations instead of repeating the same investigation.</p>
                 <p class="text-slate-700 leading-relaxed mt-3">More recordings do not automatically mean better decisions. The goal is a traceable process from a real user problem to a measured outcome, with privacy and data quality built in from the beginning.</p>
             </section>
             <section>
-                <h2 class="text-2xl font-semibold mb-3">Continue exploring</h2>
+                <h2 class="text-2xl font-semibold mb-3" id="guide-section-7">Continue exploring</h2>
                 <p class="text-slate-700 leading-relaxed">Compare the <a class="text-blue-700 underline" href="../tools/conversion-optimization-cro/">CRO tools category</a> and individual profiles for <a class="text-blue-700 underline" href="../tools/conversion-optimization/clarity/">Microsoft Clarity</a>, <a class="text-blue-700 underline" href="../tools/conversion-optimization/hotjar/">Hotjar / Contentsquare</a>, and <a class="text-blue-700 underline" href="../tools/conversion-optimization/vwo/">VWO / Wingify</a>. For measurement foundations, return to the <a class="text-blue-700 underline" href="ga4-vs-mixpanel-vs-amplitude.html">analytics platform comparison</a>.</p>
             </section>
         </article>
+          
+    
+        </div>
+        <aside class="guide-prototype-right" aria-label="Related tools and resources">
+          <section class="guide-prototype-panel guide-prototype-featured">
+            <h2>Featured AI tools</h2>
+            <p>Editorial picks for this guide</p>
+            <div class="guide-prototype-tool-list"><a class="guide-prototype-tool" href="/tools/conversion-optimization/clarity/"><img src="/assets/logos/brands/clarity.png" width="44" height="44" alt="Microsoft Clarity logo" loading="lazy"><span><strong>Microsoft Clarity</strong><small>Heatmaps &amp; recordings</small></span><span aria-hidden="true">↗</span></a><a class="guide-prototype-tool" href="/tools/conversion-optimization/hotjar/"><img src="/assets/logos/brands/hotjar.png" width="44" height="44" alt="Hotjar and Contentsquare logo" loading="lazy"><span><strong>Hotjar and Contentsquare</strong><small>User behavior analytics</small></span><span aria-hidden="true">↗</span></a><a class="guide-prototype-tool" href="/tools/conversion-optimization/vwo/"><img src="/assets/logos/brands/vwo.png" width="44" height="44" alt="VWO / Wingify logo" loading="lazy"><span><strong>VWO / Wingify</strong><small>Experimentation &amp; testing</small></span><span aria-hidden="true">↗</span></a></div>
+            <a class="guide-prototype-primary" href="/tools.html">Explore related AI tools <span aria-hidden="true">→</span></a>
+          </section>
+          <section class="guide-prototype-panel">
+            <h2>Related guides</h2>
+            <a class="guide-prototype-related" href="/blog/how-to-improve-conversion-rate.html">How to Improve Conversion Rate: 7 Practical Steps<span aria-hidden="true">→</span></a><a class="guide-prototype-related" href="/blog/landing-page-builders-buying-guide.html">Unbounce vs Instapage vs Leadpages: Which Landing Page Builder Fits?<span aria-hidden="true">→</span></a>
+            <a class="guide-prototype-more" href="/blog/">All guides &amp; insights →</a>
+          </section>
+          <section class="guide-prototype-panel guide-prototype-calculators">
+            <h2>Free marketing tools</h2>
+            <a class="guide-prototype-related" href="/free-tools/conversion-rate-calculator/">Conversion rate calculator<span aria-hidden="true">→</span></a><a class="guide-prototype-related" href="/free-tools/cpa-calculator/">CPA calculator<span aria-hidden="true">→</span></a><a class="guide-prototype-related" href="/free-tools/ctr-calculator/">CTR calculator<span aria-hidden="true">→</span></a>
+            <a class="guide-prototype-primary" href="/free-tools/">Explore free tools <span aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+      <section class="guide-prototype-read-next" aria-labelledby="guide-prototype-read-next-title">
+          <div class="guide-prototype-next-heading"><h2 id="guide-prototype-read-next-title">Read next</h2><a href="/blog/">All guides &amp; insights →</a></div>
+          <div class="guide-prototype-next-grid"><a href="/blog/how-to-improve-conversion-rate.html" class="guide-prototype-next-card"><h3>How to Improve Conversion Rate: 7 Practical Steps</h3><p>Improve website and ecommerce conversion rates with a seven-step diagnosis, funnel analysis, experiment planning and worked examples.</p><span>Read article →</span></a><a href="/blog/landing-page-builders-buying-guide.html" class="guide-prototype-next-card"><h3>Unbounce vs Instapage vs Leadpages: Which Landing Page Builder Fits?</h3><p>Compare campaign page creation, AI generation, experimentation, visitor routing, publishing needs, and plan limits.</p><span>Read article →</span></a><a href="/blog/ga4-vs-mixpanel-vs-amplitude.html" class="guide-prototype-next-card"><h3>GA4 vs Mixpanel vs Amplitude: Which Analytics Tool Fits?</h3><p>Compare website and app measurement with product analytics, including event design, funnels, retention, privacy, and plan limits.</p><span>Read article →</span></a></div>
+        </section>
     </main>
     <footer class="sb-footer">
   <div class="sb-container">
