@@ -45,7 +45,7 @@ French terminological distinction: **taux de marge** = gross product margin / pr
 
 - All twelve localized draft tool pages and the French free-tools hub; French menu script; all three shared calculator runtimes support FR messages and number formatting. Existing EN and DE formula paths preserved.
 - Local Node test `node scripts/test-french-tools.cjs` passed formula fixtures, zero/invalid inputs, UTM URL encoding and mocked French rendering (margin 42,00 €, CTR 1,5 %, CPL 5,00 €, CAC 100,00 €, UTM output). `node --check fr/assets/site-fr.js` passed. Internal HTML link targets in the six pages matched either an existing source sitemap or the draft route set.
-- Actual browser/mobile interaction, copy/reset, full repository production test suite, crawl and live staging are **not yet tested**.
+- Chromium browser/mobile QA completed: 39/39 page/viewport checks passed (1440×900, 390×844, 320×700), including calculation, copy/reset, invalid input, mode changes, mobile menu, UTM CSV export, no horizontal overflow, no local resource or console JS errors. Full production test suite, visual screenshot review, crawl and live staging remain pending.
 - Drafts intentionally use noindex/nofollow and are not in the live EN/DE hreflang, sitemaps or llms.txt; the current static build allowlist excludes `fr/`. Keep that deployment gate until the preview/release plan is approved. Temporary FR shell points to available EN/DE sections explicitly; no links to untranslated FR routes.
 - GSC baseline could not be collected through OpenSEO: its SellBetterAI project returned not_connected. No metrics were fabricated.
 
@@ -61,4 +61,12 @@ French terminological distinction: **taux de marge** = gross product margin / pr
 
 ## Wave two completed
 
-Added seven remaining French tools (CPM, CPC, conversion rate, CPA, ROAS, marketing ROI, AI prompt generator) and all 12 cards in the French hub. Shared runtimes keep formulas unchanged, use fr-FR formatting and French status/copy labels. Prompt templates and tone/format values are in French. EUR is preselected and ROAS uses an illustrative, editable VAT input. `node scripts/test-french-tools-wave2.cjs` covers CPM/ROAS formula fixtures, all seven prompt templates, and all 15 performance calculator modes in mocked DOM. Real browser and full repository tests remain pending. No production or indexability changes.
+Added seven remaining French tools (CPM, CPC, conversion rate, CPA, ROAS, marketing ROI, AI prompt generator) and all 12 cards in the French hub. Shared runtimes keep formulas unchanged, use fr-FR formatting and French status/copy labels. Prompt templates and tone/format values are in French. EUR is preselected and ROAS uses an illustrative, editable VAT input. `node scripts/test-french-tools-wave2.cjs` covers CPM/ROAS formula fixtures, all seven prompt templates, and all 15 performance calculator modes in mocked DOM. Real Chromium tests passed as documented below; full repository tests remain pending. No production or indexability changes.
+
+## Real browser QA — 17 Dec 2026
+
+- Successful [GitHub Actions run #2](https://github.com/seosila/best-ai-tools-to-boost-sales--productivity---growth-2025-05-10-n139z/actions/runs/50034639088), tested commit `fb5685c2c3f6bf009035bc7865aaae6e6f3427b0`.
+- 13 pages × 3 viewport sizes = **39/39 passed**: desktop 1440×900, mobile 390×844, narrow mobile 320×700. Playwright drove actual headless Chromium on the runner, serving the branch over localhost. No production deployment or external network requests from test pages.
+- Examples verified: margin 42,00 €, CTR 1,5 %, CPL 5,00 €, CAC 100,00 €, CPM 5,00 €, CPC 0,50 €, conversion 3 %, CPA 20,00 €, break-even ROAS 2,03×, ROI 200 %, French prompt, UTM URL and downloadable CSV. Checked all mode controls, invalid inputs, reset, clipboard, mobile menu, hub links, French lang and one H1, no horizontal overflow or JavaScript/local-resource errors.
+- Screenshots and JSON report are available as the `french-browser-qa` artifact of run #2 through 24 Dec 2026. Individual screenshots not manually reviewed in this session; no physical-device/Safari/Firefox QA claimed.
+- Workflow only runs the French feature branch; main/Cloudflare unchanged. Next: French home/navigation, directory and content localization; then reciprocal hreflang, sitemap and release QA.
