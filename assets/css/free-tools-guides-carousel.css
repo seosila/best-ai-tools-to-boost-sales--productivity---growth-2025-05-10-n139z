@@ -1,0 +1,12 @@
+/* Free Tools landing pages only: horizontally scrollable editorial guides. */
+.ft-guides-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ft-guides-heading h2{margin-bottom:0}
+.ft-guide-controls{display:flex;gap:.5rem;flex-shrink:0}
+.ft-guide-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #dce5ef;border-radius:.75rem;background:#fff;color:#1264da;font:inherit;font-size:1.3rem;font-weight:700;cursor:pointer}
+.ft-guide-controls button:hover:not(:disabled){background:#e8f4fa;border-color:#8fbae9}
+.ft-guide-controls button:disabled{opacity:.42;cursor:default}
+.ft-guide-controls button:focus-visible{outline:2px solid #1264da;outline-offset:3px}
+.ft-guide-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2rem)/3);gap:1rem;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scroll-padding-inline:3px;margin:1.2rem 0 2.5rem;padding:3px 3px 1rem;scrollbar-color:#b8cddd transparent;scrollbar-width:thin}
+.ft-guide-track>.ft-tool-card{scroll-snap-align:start}
+@media(max-width:850px){.ft-guide-track{grid-auto-columns:calc((100% - 1rem)/2)}}
+@media(max-width:560px){.ft-guide-track{grid-auto-columns:100%}}
