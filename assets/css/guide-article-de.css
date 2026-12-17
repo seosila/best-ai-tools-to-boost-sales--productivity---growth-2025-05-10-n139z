@@ -1,0 +1,9 @@
+/* German article-only adjustments for the approved shared editorial layout. */
+html[lang="de"] main.guide-prototype-rollout > nav[aria-label="Brotkrumennavigation"] {
+  display:flex; flex-wrap:wrap; gap:.45rem; align-items:center;
+  margin:0 0 1.5rem; color:#40586e; font-size:.84rem; line-height:1.55;
+}
+html[lang="de"] main.guide-prototype-rollout .guide-prototype-center article .de-block {min-width:0;}
+@media (max-width:760px) {
+  html[lang="de"] main.guide-prototype-rollout > nav[aria-label="Brotkrumennavigation"] {margin-bottom:1rem;}
+}
