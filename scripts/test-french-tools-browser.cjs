@@ -11,6 +11,7 @@ const server=http.createServer((req,res)=>{
  if(!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);res.end('Not found');return;}
  res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(res);
 });
+const extraRoutes=["/fr/outils-ia/","/fr/outils-ia/outils-ia-vente/","/fr/outils-ia/crm-automatisation-vente/","/fr/outils-ia/prospection-email/","/fr/outils-ia/outils-ia-marketing/","/fr/outils-ia/redaction-ia/","/fr/outils-ia/creation-publicitaire-ia/","/fr/outils-ia/outils-reseaux-sociaux/","/fr/outils-ia/outils-seo-ia/","/fr/outils-ia/email-marketing-ia/","/fr/outils-ia/outils-geo/","/fr/outils-ia/creation-landing-pages/","/fr/outils-ia/outils-video-ia/","/fr/outils-ia/outils-ia-ecommerce/","/fr/outils-ia/optimisation-prix/","/fr/outils-ia/service-client-ia/","/fr/outils-ia/analyse-donnees/","/fr/outils-ia/optimisation-conversion/","/fr/outils-ia/assistants-ia/","/fr/","/fr/recherche/"];
 const cases={
  'calculateur-marge-ecommerce':['42,00','[data-result] .ft-big','price'],
  'calculateur-ctr':['1,5','[data-result] .ft-big','impressions'],
@@ -34,13 +35,19 @@ async function check(browser,width,height,tag,origin,slug){
  const errors=[],missing=[],failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(origin))missing.push(r.status()+' '+r.url());});page.on('requestfailed',r=>{if(r.url().startsWith(origin))failed.push(r.url());});
  // The calculator is fully local. Don't send test input or requests to third parties.
  await context.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
- const item={tag,slug:slug||'hub',checks:[],failures:[],results:[]};let url=origin+base+(slug?slug+'/':'');
+ const item={tag,slug:slug||'hub',checks:[],failures:[],results:[]};let url=origin+(slug.startsWith('/')?slug:base+(slug?slug+'/':''));
  async function test(name,fn){try{await fn();item.checks.push(name);}catch(e){item.failures.push(name+': '+e.message.slice(0,350));}}
  try{
   const resp=await page.goto(url,{waitUntil:'load',timeout:15000});assert.equal(resp.status(),200);
   await test('layout',async()=>{const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,main:document.querySelector('main').getBoundingClientRect().width,h1:document.querySelectorAll('h1').length,lang:document.documentElement.lang}));assert.equal(d.lang,'fr');assert.equal(d.h1,1);assert.ok(d.scroll<=d.w+2,JSON.stringify(d));});
   if(tag!=='desktop')await test('mobile menu',async()=>{const b=page.locator('.sb-menu-button');await b.click();assert.equal(await b.getAttribute('aria-expanded'),'true');assert.ok(await page.locator('#mobile-menu').isVisible());await b.click();assert.equal(await b.getAttribute('aria-expanded'),'false');});
-  if(!slug){
+  await test('French shell and local links',async()=>{assert.equal(await page.locator('.sb-site-header .sb-brand').getAttribute('href'),'/fr/');assert.equal(await page.locator('.sb-footer .sb-brand').getAttribute('href'),'/fr/');const targets=await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>new URL(a.getAttribute('href'),document.baseURI)).filter(u=>u.origin===location.origin).map(u=>u.pathname));for(const target of new Set(targets)){let p=path.join(root,target);if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');assert.ok(fs.existsSync(p),target);}});
+  if(slug.startsWith('/')){
+    if(slug==='/fr/')await test('home and submit search',async()=>{assert.equal(await page.locator('.sb-tool-list-card').count(),8);assert.equal(await page.locator('.ft-tool-card').count(),3);await page.locator('#query').fill('marge');await Promise.all([page.waitForURL('**/fr/recherche/?query=marge'),page.locator('form[role=search] button').click()]);assert.match(await page.locator('#fr-search-status').innerText(),/résultat/);assert.ok(await page.locator('a[data-search-entry]:visible').filter({hasText:'Calculateur de marge e-commerce'}).count());await page.goto(url);});
+    else if(slug==='/fr/outils-ia/')await test('18 categories',async()=>{assert.equal(await page.locator('a.sb-category-card').count(),18);for(const section of ['sales','marketing','ecommerce','cross-functional'])assert.ok(await page.locator('#'+section).count());});
+    else if(slug==='/fr/recherche/')await test('98 results and live French search',async()=>{assert.equal(await page.locator('[data-search-entry]').count(),98);const input=page.locator('#query');await input.fill('MARGE');assert.ok(await page.locator('a[data-search-entry]:visible').filter({hasText:'Calculateur de marge e-commerce'}).count());await input.fill('apollo');assert.equal(await page.locator('[data-search-entry]:visible').count(),1);await input.fill('xyznoresult123');assert.ok(await page.locator('#fr-search-empty').isVisible());await input.fill('referencement');assert.ok(await page.locator('[data-search-entry]:visible').count()>0);await input.fill('');assert.equal(await page.locator('[data-search-entry]:visible').count(),98);});
+    else await test('category profiles',async()=>{const links=page.locator('main a[hreflang=en]');assert.ok(await links.count()>0);for(const link of await links.all())assert.match(await link.innerText(),/\(EN\)/);});
+  }else if(!slug){
    await test('12 hub cards',async()=>{const paths=await page.locator('a.ft-tool-card').evaluateAll(a=>a.map(x=>new URL(x.href).pathname));assert.equal(paths.length,12);assert.equal(new Set(paths).size,12);for(const s of Object.keys(cases))assert.ok(paths.includes(base+s+'/'),s);});
   }else{
    const [expected,selector,invalidField]=cases[slug],loc=page.locator(selector),prompt=slug==='generateur-prompts-ia',utm=slug==='generateur-utm';
@@ -56,7 +63,7 @@ async function check(browser,width,height,tag,origin,slug){
    if(utm)await test('UTM invalid and reset',async()=>{const field=page.locator('form textarea').first();await field.fill('javascript:alert(1)');await page.waitForTimeout(100);assert.ok(await page.locator('[data-copy]').isDisabled());await page.locator('button[type=reset]').click();await page.waitForTimeout(100);assert.ok(await page.locator('[data-copy]').isEnabled());});
   }
   await test('no JS errors or local resource failures',()=>{assert.equal(errors.length,0,errors.join('; '));assert.equal(missing.length,0,missing.join('; '));assert.equal(failed.length,0,failed.join('; '));});
-  await page.screenshot({path:path.join(outDir,(slug||'hub')+'-'+tag+'.png'),fullPage:true});
+  await page.screenshot({path:path.join(outDir,(slug.startsWith('/')?slug.replace(/\//g,'-').replace(/^-|-$/g,''):(slug||'hub'))+'-'+tag+'.png'),fullPage:true});
  }catch(e){item.failures.push(e.message.slice(0,350));}
  results.push(item);console.log(tag,slug||'hub',item.failures.length?'FAIL '+item.failures.join(' | '):'PASS',item.results[0]||'');await context.close();
 }
@@ -64,7 +71,7 @@ async function check(browser,width,height,tag,origin,slug){
  const browser=await chromium.launch({headless:true});
  try {
   for(const [w,h,tag] of [[1440,900,'desktop'],[390,844,'mobile'],[320,700,'narrow']]){
-   const slugs=['',...Object.keys(cases)];
+   const slugs=['',...Object.keys(cases),...extraRoutes];
    // Sequential contexts prevent the clipboard test from racing across pages.
    for(const slug of slugs)await check(browser,w,h,tag,origin,slug);
   }

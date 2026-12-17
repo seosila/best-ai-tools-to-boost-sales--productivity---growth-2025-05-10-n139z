@@ -70,3 +70,11 @@ Added seven remaining French tools (CPM, CPC, conversion rate, CPA, ROAS, market
 - Examples verified: margin 42,00 €, CTR 1,5 %, CPL 5,00 €, CAC 100,00 €, CPM 5,00 €, CPC 0,50 €, conversion 3 %, CPA 20,00 €, break-even ROAS 2,03×, ROI 200 %, French prompt, UTM URL and downloadable CSV. Checked all mode controls, invalid inputs, reset, clipboard, mobile menu, hub links, French lang and one H1, no horizontal overflow or JavaScript/local-resource errors.
 - Screenshots and JSON report are available as the `french-browser-qa` artifact of run #2 through 24 Dec 2026. Individual screenshots not manually reviewed in this session; no physical-device/Safari/Firefox QA claimed.
 - Workflow only runs the French feature branch; main/Cloudflare unchanged. Next: French home/navigation, directory and content localization; then reciprocal hreflang, sitemap and release QA.
+
+## Wave three — French site shell and catalog
+
+- Added French home, AI directory, 18 French category pages and a static search page: 21 new HTML pages, 34 French HTML pages total. Updated all 13 existing French free-tool pages to link to the French home, catalog and categories.
+- Search contains 98 entries: 12 free tools, 18 categories, 68 profile links derived from EN sitemap. Profiles remain in English with explicit EN indication, and guides, contact, commercial and legal links explicitly point to available EN pages. These categories are a draft, not a fully localized catalog.
+- Shared CSS and original EN/DE files remain unchanged. All new pages use noindex/nofollow and future self-canonical. No release sitemap, reciprocal hreflang, or build allowlist changes.
+- Static comparison against EN/DE sitemaps and FR route list: no unresolved page links or duplicate H1s. Browser suite extended to 34 routes × 3 sizes (102 checks) including navigation, category links, search form/query, live search and no-result state. Actual run outcome to be recorded after execution.
+- Next: translate 68 actual profiles, guide hub and articles, commercial/legal/contact pages, replace fallbacks, preserve source data and link policy, then final SEO/GEO/AEO and release checks.
