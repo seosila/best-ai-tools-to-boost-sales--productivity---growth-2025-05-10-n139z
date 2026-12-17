@@ -68,7 +68,7 @@ def main():
     files=sorted(DIST.rglob('*.html'))
     assert files,'Build the site first'
     counts=Counter()
-    langs={'EN':Counter(),'DE':Counter()}
+    langs={'EN':Counter(),'DE':Counter(),'FR':Counter()}
     domains=Counter()
     for path in files:
         rel=path.relative_to(DIST)
@@ -77,13 +77,13 @@ def main():
         check(source,output,rel,rel)
         stats=Counter(pages=1,external_links=len(output.external),pages_with_external=bool(output.external),source_missing_nofollow=sum('nofollow' not in t for _,t,_ in source.external),sponsored_links=sum('sponsored' in t for _,t,_ in output.external),editorial_follow=sum('nofollow' not in t for _,t,_ in output.external),nofollow_links=sum('nofollow' in t for _,t,_ in output.external))
         counts.update(stats)
-        langs['DE' if str(rel).startswith('de/') else 'EN'].update(stats)
+        langs['DE' if str(rel).startswith('de/') else 'FR' if str(rel).startswith('fr/') else 'EN'].update(stats)
         domains.update(h for _,_,h in output.external)
     for lang,stats in langs.items(): print(f'{lang}: {dict(stats)}')
     print(f'TOTAL: {dict(counts)}; unique external domains: {len(domains)}; unapproved external follow links: 0',flush=True)
     if args.live:
         ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
-        urls=[e.text for p in (DIST/'sitemap.xml',DIST/'de/sitemap.xml') for e in ET.parse(p).findall('s:url/s:loc',ns)]
+        urls=[e.text for p in (DIST/'sitemap.xml',DIST/'de/sitemap.xml',DIST/'fr/sitemap.xml') for e in ET.parse(p).findall('s:url/s:loc',ns)]
         assert len(urls)==len(set(urls))
         def verify(url):
             try:

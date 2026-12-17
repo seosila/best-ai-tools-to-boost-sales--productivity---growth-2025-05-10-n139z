@@ -2,6 +2,8 @@ const editorialExceptions=require('./editorial-link-exceptions.json');
 // Apply sitewide navigation and sitewide outbound link attributes to published HTML.
 function isProfile(file){return /^tools\/[^/]+\/[^/]+\/index\.html$/.test(file)||(/^de\/[^/]+\/[^/]+\/index\.html$/.test(file)&&!/^de\/(ratgeber|kostenlose-tools)\//.test(file));}
 function enrichHTML(file,html){
+ // The French shell already has explicit, localized navigation and labeled EN fallbacks.
+ if(file.startsWith('fr/'))return qualifyOutbound(html,file);
  const de=file.startsWith('de/'), submit=de?'/de/tool-einreichen/':'/submit.html',advert=de?'/de/werben/':'/advertise/',label=de?'Werben':'Advertise';
  html=html.replace(/<header class="sb-site-header"[\s\S]*?<\/header>|<footer class="sb-footer"[\s\S]*?<\/footer>/g,block=>{
    if(block.includes('href="'+advert+'"'))return block;

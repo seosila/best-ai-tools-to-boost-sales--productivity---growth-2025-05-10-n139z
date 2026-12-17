@@ -9,11 +9,11 @@ function publicFile(path){
   if(path.split("/").some(part=>part.startsWith(".")))return false;
   if(!path.includes("/"))return /\.html$/.test(path)||["robots.txt","llms.txt","sitemap.xml","favicon.ico"].includes(path);
   if(path.startsWith("data/"))return ["data/ai-tools-pricing-2026.csv","data/category-taxonomy.json"].includes(path);
-  return /^(assets|tools|blog|de|free-tools|advertise)\//.test(path)&&/\.(html|css|js|mjs|json|xml|txt|svg|png|jpe?g|webp|gif|ico|avif|woff2?|ttf|csv|pdf)$/i.test(path);
+  return /^(assets|tools|blog|de|fr|free-tools|advertise)\//.test(path)&&/\.(html|css|js|mjs|json|xml|txt|svg|png|jpe?g|webp|gif|ico|avif|woff2?|ttf|csv|pdf)$/i.test(path);
 }
 const tracked = execFileSync("git",["ls-files","-z"],{cwd:root,encoding:"utf8"}).split("\0").filter(Boolean);
 const selected = tracked.filter(publicFile);
-if (!selected.includes("index.html") || !selected.includes("de/index.html")) throw Error("Missing homepage");
+if (!selected.includes("index.html") || !selected.includes("de/index.html") || !selected.includes("fr/index.html")) throw Error("Missing homepage");
 fs.rmSync(output,{recursive:true,force:true});
 fs.mkdirSync(output,{recursive:true});
 for (const rel of selected) {
@@ -25,7 +25,7 @@ for (const rel of selected) {
   if(rel.endsWith('.html'))fs.writeFileSync(dest,enrichHTML(rel,fs.readFileSync(source,'utf8')));else fs.copyFileSync(source,dest);
 }
 const seen = new Set();
-for (const name of ["sitemap.xml","de/sitemap.xml"]) {
+for (const name of ["sitemap.xml","de/sitemap.xml","fr/sitemap.xml"]) {
   const xml=fs.readFileSync(path.join(output,name),"utf8");
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
   if(!urls.length)throw Error("Empty sitemap "+name);

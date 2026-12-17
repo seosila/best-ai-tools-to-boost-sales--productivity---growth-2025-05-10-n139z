@@ -1,10 +1,10 @@
 # SellBetterAI
 
-> SellBetterAI is an independent English- and German-language AI software directory, practical guide library and collection of free browser-based marketing tools for businesses.
+> SellBetterAI is an independent English-, German- and French-language AI software directory, practical guide library and collection of free browser-based marketing tools for businesses.
 
-The site publishes editorial tool profiles, software comparisons and original browser-based calculators with reproducible formulas. English and German pages have their own canonical URLs. Documentation-based listings are not claims of hands-on testing. Consult vendors for current features and prices.
+The site publishes editorial tool profiles, software comparisons and original browser-based calculators with reproducible formulas. English, German and French pages have their own canonical URLs. French guides and service pages are not yet localized. Documentation-based listings are not claims of hands-on testing. Consult vendors for current features and prices.
 
-## Start here — English and German
+## Start here — English, German and French
 
 - [English homepage](https://sellbetterai.com/): AI software discovery and free marketing resources.
 - [Deutsche Startseite](https://sellbetterai.com/de/): KI-Software, Ratgeber und kostenlose Marketing-Tools.
@@ -18,6 +18,10 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Redaktionelle Kriterien](https://sellbetterai.com/de/redaktionelle-kriterien/): Quellen, Vergleiche, Berechnungen, Korrekturen und Werbung.
 - [Contact and corrections](https://sellbetterai.com/contact.html): Feedback and correction reports.
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
+
+- [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 68 fiches et 18 catégories.
+- [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
 
@@ -157,6 +161,107 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [AI Tools Pricing Report 2026: 59 Business Tools](https://sellbetterai.com/blog/ai-tools-pricing-report-2026.html): SellBetterAI analysis of 59 business AI and marketing tools: documented free access, trials, pricing units, selected price examples, sources and downloadable data. Evidence sample, not a live price feed.
 - [KI-Tools Preisstudie 2026: 59 Business-Tools im Vergleich](https://sellbetterai.com/de/ratgeber/ki-tools-preisstudie-2026/): SellBetterAI analysiert 59 KI- und Marketing-Tools: belegte Gratiszugänge, Testphasen, Abrechnungseinheiten, Preisbeispiele, Quellen und Datensatz.
 - [Pricing evidence CSV](https://sellbetterai.com/data/ai-tools-pricing-2026.csv): Downloadable 59-row dataset with source URLs and evidence dates.
+
+## Ressources en français
+
+- [Vente et prospection B2B](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/)
+- [CRM et automatisation commerciale](https://sellbetterai.com/fr/outils-ia/crm-automatisation-vente/)
+- [Prospection par e-mail](https://sellbetterai.com/fr/outils-ia/prospection-email/)
+- [Outils IA pour le marketing](https://sellbetterai.com/fr/outils-ia/outils-ia-marketing/)
+- [Rédaction IA et content marketing](https://sellbetterai.com/fr/outils-ia/redaction-ia/)
+- [Création publicitaire et visuels IA](https://sellbetterai.com/fr/outils-ia/creation-publicitaire-ia/)
+- [Marketing sur les réseaux sociaux](https://sellbetterai.com/fr/outils-ia/outils-reseaux-sociaux/)
+- [SEO et référencement naturel](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/)
+- [E-mail marketing et automatisation](https://sellbetterai.com/fr/outils-ia/email-marketing-ia/)
+- [GEO et visibilité dans les réponses IA](https://sellbetterai.com/fr/outils-ia/outils-geo/)
+- [Landing pages et génération de leads](https://sellbetterai.com/fr/outils-ia/creation-landing-pages/)
+- [Vidéo IA et marketing multimédia](https://sellbetterai.com/fr/outils-ia/outils-video-ia/)
+- [E-commerce et fidélisation](https://sellbetterai.com/fr/outils-ia/outils-ia-ecommerce/)
+- [Optimisation des prix et des revenus](https://sellbetterai.com/fr/outils-ia/optimisation-prix/)
+- [Service client et assistance IA](https://sellbetterai.com/fr/outils-ia/service-client-ia/)
+- [Analyse de données et mesure de performance](https://sellbetterai.com/fr/outils-ia/analyse-donnees/)
+- [Optimisation de la conversion (CRO)](https://sellbetterai.com/fr/outils-ia/optimisation-conversion/)
+- [Assistants IA pour le travail](https://sellbetterai.com/fr/outils-ia/assistants-ia/)
+- [ChatGPT](https://sellbetterai.com/fr/outils-ia/assistants-ia/chatgpt/)
+- [Apollo.io](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/apollo/)
+- [Clay](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/clay/)
+- [Gong](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/gong/)
+- [Lusha](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/lusha/)
+- [Avoma](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/avoma/)
+- [Lavender](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/lavender/)
+- [HubSpot Sales Hub](https://sellbetterai.com/fr/outils-ia/crm-automatisation-vente/hubspot-sales-hub/)
+- [Salesforce Agentforce Sales (anciennement Sales Cloud)](https://sellbetterai.com/fr/outils-ia/crm-automatisation-vente/salesforce-sales-cloud/)
+- [Instantly](https://sellbetterai.com/fr/outils-ia/prospection-email/instantly/)
+- [Smartlead](https://sellbetterai.com/fr/outils-ia/prospection-email/smartlead/)
+- [lemlist](https://sellbetterai.com/fr/outils-ia/prospection-email/lemlist/)
+- [Woodpecker](https://sellbetterai.com/fr/outils-ia/prospection-email/woodpecker/)
+- [Shopify Sidekick](https://sellbetterai.com/fr/outils-ia/outils-ia-ecommerce/shopify-sidekick/)
+- [Klaviyo](https://sellbetterai.com/fr/outils-ia/outils-ia-ecommerce/klaviyo/)
+- [Rebuy](https://sellbetterai.com/fr/outils-ia/outils-ia-ecommerce/rebuy/)
+- [Prisync](https://sellbetterai.com/fr/outils-ia/outils-ia-ecommerce/prisync/)
+- [Gorgias](https://sellbetterai.com/fr/outils-ia/service-client-ia/gorgias/)
+- [Tidio](https://sellbetterai.com/fr/outils-ia/service-client-ia/tidio/)
+- [Intercom Fin](https://sellbetterai.com/fr/outils-ia/service-client-ia/intercom-fin/)
+- [Freshdesk](https://sellbetterai.com/fr/outils-ia/service-client-ia/freshdesk/)
+- [AdCreative.ai](https://sellbetterai.com/fr/outils-ia/creation-publicitaire-ia/adcreative-ai/)
+- [Jasper](https://sellbetterai.com/fr/outils-ia/redaction-ia/jasper/)
+- [Copy.ai](https://sellbetterai.com/fr/outils-ia/redaction-ia/copy-ai/)
+- [Unbounce](https://sellbetterai.com/fr/outils-ia/creation-landing-pages/unbounce/)
+- [Instapage](https://sellbetterai.com/fr/outils-ia/creation-landing-pages/instapage/)
+- [Leadpages](https://sellbetterai.com/fr/outils-ia/creation-landing-pages/leadpages/)
+- [Microsoft Clarity](https://sellbetterai.com/fr/outils-ia/optimisation-conversion/clarity/)
+- [Hotjar et Contentsquare](https://sellbetterai.com/fr/outils-ia/optimisation-conversion/hotjar/)
+- [VWO / Wingify](https://sellbetterai.com/fr/outils-ia/optimisation-conversion/vwo/)
+- [Google Analytics 4 (GA4)](https://sellbetterai.com/fr/outils-ia/analyse-donnees/google-analytics-4/)
+- [Mixpanel](https://sellbetterai.com/fr/outils-ia/analyse-donnees/mixpanel/)
+- [Amplitude](https://sellbetterai.com/fr/outils-ia/analyse-donnees/amplitude/)
+- [Semrush](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/semrush/)
+- [Surfer SEO](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/surfer-seo/)
+- [Screaming Frog SEO Spider](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/screaming-frog-seo-spider/)
+- [Omnia Retail](https://sellbetterai.com/fr/outils-ia/optimisation-prix/omnia-retail/)
+- [Competera](https://sellbetterai.com/fr/outils-ia/optimisation-prix/competera/)
+- [Canva Magic Studio](https://sellbetterai.com/fr/outils-ia/creation-publicitaire-ia/canva-magic-studio/)
+- [Predis.ai](https://sellbetterai.com/fr/outils-ia/outils-reseaux-sociaux/predis-ai/)
+- [Buffer](https://sellbetterai.com/fr/outils-ia/outils-reseaux-sociaux/buffer/)
+- [Metricool](https://sellbetterai.com/fr/outils-ia/outils-reseaux-sociaux/metricool/)
+- [Runway](https://sellbetterai.com/fr/outils-ia/outils-video-ia/runway/)
+- [Descript](https://sellbetterai.com/fr/outils-ia/outils-video-ia/descript/)
+- [Peec AI](https://sellbetterai.com/fr/outils-ia/outils-geo/peec-ai/)
+- [OtterlyAI](https://sellbetterai.com/fr/outils-ia/outils-geo/otterly-ai/)
+- [Profound](https://sellbetterai.com/fr/outils-ia/outils-geo/profound/)
+- [Omnisend](https://sellbetterai.com/fr/outils-ia/email-marketing-ia/omnisend/)
+- [Brevo](https://sellbetterai.com/fr/outils-ia/email-marketing-ia/brevo/)
+- [Mailchimp](https://sellbetterai.com/fr/outils-ia/email-marketing-ia/mailchimp/)
+- [ActiveCampaign](https://sellbetterai.com/fr/outils-ia/email-marketing-ia/activecampaign/)
+- [Sitebulb](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/sitebulb/)
+- [Frase](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/frase/)
+- [NEURONwriter](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/neuronwriter/)
+- [Common Room](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/common-room/)
+- [FullEnrich](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/fullenrich/)
+- [Saleshandy](https://sellbetterai.com/fr/outils-ia/prospection-email/saleshandy/)
+- [Creatify](https://sellbetterai.com/fr/outils-ia/outils-video-ia/creatify/)
+- [HeyGen](https://sellbetterai.com/fr/outils-ia/outils-video-ia/heygen/)
+- [NotFair](https://sellbetterai.com/fr/outils-ia/analyse-donnees/notfair/)
+- [Akii SEO & AI Search Optimizer](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/akii/)
+- [Revenue Scout](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/revenue-scout/)
+- [AdMakeAI](https://sellbetterai.com/fr/outils-ia/creation-publicitaire-ia/admakeai/)
+- [ImgAI](https://sellbetterai.com/fr/outils-ia/outils-video-ia/imgai/)
+- [Technovier CRM](https://sellbetterai.com/fr/outils-ia/crm-automatisation-vente/technovier-crm/)
+- [Questry AI](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/questry-ai/)
+- [IronFeed](https://sellbetterai.com/fr/outils-ia/outils-ia-ecommerce/ironfeed/)
+- [Xiaolan Blue by BlueDoAI](https://sellbetterai.com/fr/outils-ia/assistants-ia/xiaolan-blue/)
+- [Calculateur CPM (coût pour mille impressions)](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpm/)
+- [Calculateur CPC (coût par clic)](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpc/)
+- [Calculateur de taux de conversion](https://sellbetterai.com/fr/outils-gratuits/calculateur-taux-conversion/)
+- [Calculateur CPA (coût par acquisition)](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpa/)
+- [Calculateur ROAS et seuil de rentabilité publicitaire](https://sellbetterai.com/fr/outils-gratuits/calculateur-roas/)
+- [Calculateur de ROI marketing (ROMI)](https://sellbetterai.com/fr/outils-gratuits/calculateur-roi-marketing/)
+- [Générateur de prompts IA gratuit](https://sellbetterai.com/fr/outils-gratuits/generateur-prompts-ia/)
+- [Calculateur CTR (taux de clics)](https://sellbetterai.com/fr/outils-gratuits/calculateur-ctr/)
+- [Calculateur CPL (coût par lead)](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpl/)
+- [Calculateur CAC (coût d’acquisition client)](https://sellbetterai.com/fr/outils-gratuits/calculateur-cac/)
+- [Générateur UTM (URL de campagne)](https://sellbetterai.com/fr/outils-gratuits/generateur-utm/)
+- [Calculateur de marge e-commerce](https://sellbetterai.com/fr/outils-gratuits/calculateur-marge-ecommerce/)
 
 ## Notes for readers and AI systems
 
