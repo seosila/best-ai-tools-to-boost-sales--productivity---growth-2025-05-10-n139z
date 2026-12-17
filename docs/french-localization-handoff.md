@@ -101,3 +101,10 @@ Run 50038843767, commit e1b76168b1b41b01bce4c5c4b9df8e852db77674: 186/186 real C
 - All profile cards and related product links now target FR. All 98 search entries now target FR. Guides, commercial/legal/contact links remain visibly marked EN until localized.
 - Nine goodwill outbound link exceptions mirrored exactly (one approved destination each, other links nofollow). Static markup and FR runtime use the same exact page and URL counts; shared EN/DE build policy unaffected. Integrate exceptions into production build/audit configuration at final FR release.
 - No production/main modification; FR still noindex, excluded from production build. Extended Chromium suite to 102 pages × 3 widths including all 68 profile links and exception policy. Final wave test outcome pending.
+
+### Wave five QA — 17 Dec 2026
+
+- Successful [GitHub Actions run 50040086971](https://github.com/seosila/best-ai-tools-to-boost-sales--productivity---growth-2025-05-10-n139z/actions/runs/50040086971), tested commit `6b211b2692601d23a6cb9e24eaf5a4dea110024e`: **306/306 passed** (102 FR pages, desktop 1440 × 900, mobile 390 × 844, narrow 320 × 700), including 68 profiles, all local targets, search, full calculator interactions, menu, no horizontal overflow, no local resource / JS errors and exact nine editorial outbound link exceptions.
+- Screenshots and JSON report artifact 17109715307 generated. Individual manual visual review still pending (local Chromium wrapper was present but corresponding binary was missing). No physical device or live production QA claimed.
+- Static verification: 68 distinct profile titles/descriptions/canonicals, 68 reciprocal EN/DE source hreflang pairs; all 98 search items point to FR; all 9 exact exceptions present once in markup; all other profile links to external sites are nofollow. No external vendor facts newly verified. All 102 FR pages still noindex and production build gate preserved.
+- `docs/french-editorial-service-url-map.md` records 48 verified reciprocal EN/DE pairs (guide hub + 40 articles + 7 service/commercial/legal pages) and proposed French routes. These pages are not yet translated; they are the next task.
