@@ -90,3 +90,14 @@ Added seven remaining French tools (CPM, CPC, conversion rate, CPA, ROAS, market
 - 28 localized profile pages added, based on repository EN/DE source profiles and vendor sources already documented there; 62 FR HTML pages total. Source EN/DE hreflang confirmed reciprocally for all 28 pairs. Original logos and official destinations retained, French metadata, semantic summary, usage, pricing, caveats, practical evaluation, sources, breadcrumbs and WebPage/Thing schema. Historical prices explicitly attributed to source checks, not re-verified or independent tests. All selected profiles use default static nofollow links as well as existing FR runtime policy. The 9 goodwill link exceptions are not part of this batch.
 - Homepage's 8 featured profiles now all link to French. Catalog/category/search cards updated to French routes for existing drafts and retain explicit EN fallback elsewhere. Search has 98 entries; 28 localized profiles, 40 pending.
 - No production/main modifications, no FR sitemap, reciprocal FR hreflang or publish gate change. Browser suite extended to 62 pages × 3 widths; result pending. Source URL map identifies completion status; remaining profiles and guides, service/legal pages, final editorial review, full SEO and live release checks still pending.
+
+### Wave four QA
+
+Run 50038843767, commit e1b76168b1b41b01bce4c5c4b9df8e852db77674: 186/186 real Chromium checks passed across 62 pages at three widths. Browser artifacts stored in GitHub Actions. No live deployment.
+
+## Wave five — all 68 profiles
+
+- Localized the remaining 40 product profiles, for **68/68** profile drafts and 102 FR pages total. Verified reciprocal EN/DE source hreflang for every actual pair; preserved source logo assets, source links, pricing context, editorial disclaimers, localized titles/meta, WebPage/Thing/breadcrumb schema. Pricing remains source-based, not newly checked.
+- All profile cards and related product links now target FR. All 98 search entries now target FR. Guides, commercial/legal/contact links remain visibly marked EN until localized.
+- Nine goodwill outbound link exceptions mirrored exactly (one approved destination each, other links nofollow). Static markup and FR runtime use the same exact page and URL counts; shared EN/DE build policy unaffected. Integrate exceptions into production build/audit configuration at final FR release.
+- No production/main modification; FR still noindex, excluded from production build. Extended Chromium suite to 102 pages × 3 widths including all 68 profile links and exception policy. Final wave test outcome pending.

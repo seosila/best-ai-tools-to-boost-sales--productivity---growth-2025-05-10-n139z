@@ -8,9 +8,20 @@ document.addEventListener('DOMContentLoaded',()=>{
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setOpen(false);button.focus();}});
     window.addEventListener('resize',()=>{if(window.innerWidth>1390)setOpen(false);});
   }
-  for(const anchor of document.querySelectorAll('a[href],area[href]')){
-    try{const u=new URL(anchor.getAttribute('href'),document.baseURI);if(['http:','https:'].includes(u.protocol)&&!['sellbetterai.com','www.sellbetterai.com',location.hostname].includes(u.hostname.toLowerCase().replace(/\.$/,''))){anchor.relList.remove('dofollow');anchor.relList.add('nofollow');}}catch{}
+  // Match the nine exact editorial exceptions of the EN/DE directory. One occurrence per approved page/URL.
+  const editorialExceptions={"/fr/outils-ia/analyse-donnees/notfair/":{"https://notfair.co/":1},"/fr/outils-ia/outils-seo-ia/akii/":{"https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer":1},"/fr/outils-ia/outils-ia-vente/revenue-scout/":{"https://revenuescout.ai/":1},"/fr/outils-ia/creation-publicitaire-ia/admakeai/":{"https://admakeai.com/":1},"/fr/outils-ia/outils-video-ia/imgai/":{"https://imgai.ai/":1},"/fr/outils-ia/crm-automatisation-vente/technovier-crm/":{"https://technovier.com/crm":1},"/fr/outils-ia/outils-ia-vente/questry-ai/":{"https://questry.ai/en/ai-sdr":1},"/fr/outils-ia/outils-ia-ecommerce/ironfeed/":{"https://ironfeed.app/":1},"/fr/outils-ia/assistants-ia/xiaolan-blue/":{"https://bluedoai.com/legal/product-overview-en/":1}};
+  function qualifyOutboundLinks(){
+    const remaining=new Map(Object.entries(Object.hasOwn(editorialExceptions,location.pathname)?editorialExceptions[location.pathname]:{}));
+    for(const anchor of document.querySelectorAll('a[href],area[href]')){
+      try{const href=anchor.getAttribute('href'),u=new URL(href,document.baseURI);if(!['http:','https:'].includes(u.protocol)||['sellbetterai.com','www.sellbetterai.com',location.hostname].includes(u.hostname.toLowerCase().replace(/\.$/,'')))continue;
+        anchor.relList.remove('dofollow');
+        const follow=(remaining.get(href)||0)>0&&!anchor.relList.contains('sponsored')&&!anchor.relList.contains('ugc');
+        if(follow){remaining.set(href,remaining.get(href)-1);anchor.relList.remove('nofollow');}else anchor.relList.add('nofollow');
+      }catch{}
+    }
   }
+  qualifyOutboundLinks();
+  new MutationObserver(qualifyOutboundLinks).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
 });
 
 // Search works on static HTML and never sends the query to a third party.
