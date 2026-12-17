@@ -32,6 +32,12 @@
 <link rel="alternate" hreflang="de" href="https://sellbetterai.com/de/">
 <link rel="alternate" hreflang="fr" href="https://sellbetterai.com/fr/">
 <link rel="alternate" hreflang="x-default" href="https://sellbetterai.com/">
+<style>
+/* Homepage parity: shared stylesheet recognizes only the EN/DE advertising URLs. */
+.sb-nav:has(a[href="/fr/publicite/"]){width:min(100% - 2rem,88rem)}
+.sb-desktop-nav:has(a[href="/fr/publicite/"]){gap:clamp(.45rem,.8vw,.9rem)}
+@media(max-width:1390px){.sb-nav:has(a[href="/fr/publicite/"]) .sb-desktop-nav{display:none}.sb-nav:has(a[href="/fr/publicite/"]) .sb-menu-button{display:inline-flex}}
+</style>
 </head>
 <body class="sb-page">
     <a class="sb-skip-link" href="/fr/#main-content">Aller au contenu</a>
