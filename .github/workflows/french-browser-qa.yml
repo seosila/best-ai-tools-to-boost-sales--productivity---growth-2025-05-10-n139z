@@ -1,7 +1,7 @@
 name: French draft browser QA
 on:
   push:
-    branches: [feature/french-localization-2026-12]
+    branches: [feature/french-localization-2026-12, feature/french-guides-and-service-pages]
     paths:
       - '.github/workflows/french-browser-qa.yml'
       - 'scripts/test-french-tools-browser.cjs'
@@ -16,9 +16,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser:
-    if: github.ref == 'refs/heads/feature/french-localization-2026-12'
+    if: github.ref == 'refs/heads/feature/french-localization-2026-12' || github.ref == 'refs/heads/feature/french-guides-and-service-pages'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
