@@ -14,7 +14,7 @@ const env={ASSETS:{async fetch(req){
 }}};
 const call=(p,method="GET")=>worker.fetch(new Request(origin+p,{method}),env);
 let count=0;
-for(const name of ["sitemap.xml","de/sitemap.xml"]){
+for(const name of ["sitemap.xml","de/sitemap.xml","fr/sitemap.xml"]){
   const xml=fs.readFileSync(path.join(root,name),"utf8");
   for(const m of xml.matchAll(/<loc>(.*?)<\/loc>/g)){
     const p=new URL(m[1]).pathname;
@@ -32,11 +32,13 @@ assert.equal(redirected.headers.get("location"),origin+"/de/?ref=qa");
 for(const p of ["/not-a-page-qa","/README.md","/CNAME","/cloudflare/worker.mjs","/scripts/check_shared_shell.py","/wrangler.jsonc","/contact"]){
   assert.equal((await call(p)).status,404,p);
 }
-for(const p of ["/robots.txt","/llms.txt","/sitemap.xml","/de/sitemap.xml","/data/ai-tools-pricing-2026.csv","/assets/css/site.css"]){
+for(const p of ["/robots.txt","/llms.txt","/sitemap.xml","/de/sitemap.xml","/fr/sitemap.xml","/data/ai-tools-pricing-2026.csv","/assets/css/site.css"]){
   const r=await call(p);
   assert.equal(r.status,200,p);
   assert.equal(r.headers.get("x-robots-tag"),"noindex",p);
 }
+const fr=await call("/fr/recherche/?query=seo");
+assert.equal(fr.status,200);assert.equal(fr.headers.get("x-asset-query"),"?query=seo");
 const q=await call("/search.html?query=seo");
 assert.equal(q.headers.get("x-asset-query"),"?query=seo");
 const h=await call("/de/","HEAD");

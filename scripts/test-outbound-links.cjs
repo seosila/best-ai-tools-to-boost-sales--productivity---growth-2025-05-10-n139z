@@ -30,13 +30,13 @@ assert.match(qualifyOutbound(link,'tools/seo-ai-tools/semrush/index.html'),/rel=
 assert.match(qualifyOutbound(sponsored,page),/rel="sponsored nofollow"/);
 assert.match(qualifyOutbound(link.replace('>Editorial',' rel="nofollow noopener">Editorial'),page),/rel="noopener"/);
 assert.match(qualifyOutbound(link.replace('>Editorial',' rel="ugc">Editorial'),page),/rel="ugc nofollow"/);
-assert.equal(Object.values(exceptions).flatMap(Object.values).reduce((a,b)=>a+b,0),40);
+assert.equal(Object.values(exceptions).flatMap(Object.values).reduce((a,b)=>a+b,0),49);
 assert.equal(new Set(Object.values(exceptions).flatMap(Object.keys)).size,17);
-for(const [file,de] of [['assets/js/site-nav.js',false],['de/assets/site-de.js',true]]){
+for(const [file,lang] of [['assets/js/site-nav.js','en'],['de/assets/site-de.js','de'],['fr/assets/site-fr.js','fr']]){
  const js=fs.readFileSync(path.join(root,file),'utf8');
- const embedded=JSON.parse(js.match(/const editorialExceptions = (\{[^\n]+\});/)[1]);
- const expected=Object.fromEntries(Object.entries(exceptions).filter(([k])=>k.startsWith('de/')===de).map(([k,v])=>['/'+k.replace(/index\.html$/,''),v]));
+ const embedded=JSON.parse(js.match(/const editorialExceptions\s*=\s*(\{[^\n]+\});/)[1]);
+ const expected=Object.fromEntries(Object.entries(exceptions).filter(([k])=>(k.startsWith('de/')?'de':k.startsWith('fr/')?'fr':'en')===lang).map(([k,v])=>['/'+k.replace(/index\.html$/,''),v]));
  assert.deepEqual(embedded,expected,'Runtime policy mismatch: '+file);
 }
-console.log('Editorial exception tests passed: 40 approved instances, 17 distinct URLs, 28 editorial and profile pages; paid/UGC remain nofollow.');
+console.log('Editorial exception tests passed: 49 approved instances, 17 distinct URLs; EN/DE/FR runtime policy matches; paid/UGC remain nofollow.');
 

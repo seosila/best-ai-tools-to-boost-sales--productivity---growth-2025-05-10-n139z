@@ -14,6 +14,9 @@ jobs:
       - run: |
           node scripts/build-cloudflare.cjs
           node scripts/test-cloudflare.mjs
+          node scripts/test-french-release.cjs
+          node scripts/test-french-tools.cjs
+          node scripts/test-french-tools-wave2.cjs
           node scripts/test-free-tools.js
           node scripts/test-commercial.cjs
           node scripts/test-outbound-links.cjs

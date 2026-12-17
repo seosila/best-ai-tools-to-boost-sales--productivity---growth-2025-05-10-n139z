@@ -1,0 +1,44 @@
+name: French draft browser QA
+on:
+  push:
+    branches: [feature/french-localization-2026-12]
+    paths:
+      - '.github/workflows/french-browser-qa.yml'
+      - 'scripts/test-french-tools-browser.cjs'
+      - 'fr/**'
+      - 'assets/js/**'
+      - 'assets/css/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: french-browser-qa
+  cancel-in-progress: true
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/feature/french-localization-2026-12'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/fr-qa" --no-save --ignore-scripts --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/fr-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test draft locally
+        env:
+          NODE_PATH: ${{ runner.temp }}/fr-qa/node_modules
+        run: node scripts/test-french-tools-browser.cjs
+      - name: Keep browser report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-browser-qa
+          path: browser-qa-results/
+          if-no-files-found: warn
+          retention-days: 7
