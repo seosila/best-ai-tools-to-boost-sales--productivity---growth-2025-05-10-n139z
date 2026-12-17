@@ -33,7 +33,7 @@ const mk=()=>({children:[],textContent:'',className:'',disabled:false,append(...
 const decode=s=>s.replace(/&quot;/g,'"').replace(/&amp;/g,'&');
 for(const [tool,slug,values,expected] of cases){
  const html=fs.readFileSync(path.join(__dirname,'../fr/outils-gratuits',slug,'index.html'),'utf8');
- assert.match(html,/<html lang="fr">/);assert.match(html,/<meta name="robots" content="noindex, nofollow">/);
+ assert.match(html,/<html lang="fr">/);assert.doesNotMatch(html,/<meta name="robots" content="[^"]*noindex/);assert.match(html,/<link rel="alternate" hreflang="fr"/);
  const attrs=html.match(/data-outputs="([^"]*)" data-target-outputs="([^"]*)"/);
  const result=mk(),status=mk(),copy=mk(),download=mk();
  const form={values,querySelector(){return null},querySelectorAll(){return []},addEventListener(){}};
