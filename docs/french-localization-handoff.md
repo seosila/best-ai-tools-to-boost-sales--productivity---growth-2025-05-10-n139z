@@ -78,3 +78,9 @@ Added seven remaining French tools (CPM, CPC, conversion rate, CPA, ROAS, market
 - Shared CSS and original EN/DE files remain unchanged. All new pages use noindex/nofollow and future self-canonical. No release sitemap, reciprocal hreflang, or build allowlist changes.
 - Static comparison against EN/DE sitemaps and FR route list: no unresolved page links or duplicate H1s. Browser suite extended to 34 routes × 3 sizes (102 checks) including navigation, category links, search form/query, live search and no-result state. Actual run outcome to be recorded after execution.
 - Next: translate 68 actual profiles, guide hub and articles, commercial/legal/contact pages, replace fallbacks, preserve source data and link policy, then final SEO/GEO/AEO and release checks.
+
+### Wave three browser QA result
+
+- Successful [GitHub Actions run](https://github.com/seosila/best-ai-tools-to-boost-sales--productivity---growth-2025-05-10-n139z/actions/runs/50036178426), tested commit `f93363270a687d4861fc02b19d5501d653b30052`: **102/102 passed** across 34 pages and three real Chromium viewport sizes. Regression-tested all existing calculators; tested home query submission, 98-entry live search (case/accent normalization, zero results), all 18 categories, consistent navigation, mobile menu, each local link's presence, one H1, FR language, no horizontal overflow or local resource/JS failures.
+- Screenshots and JSON report were uploaded. Local executor startup failed, so individual visual inspection was not performed. No live Cloudflare deployment, production regression suite or physical device/other browser checks were done.
+- `docs/french-profile-url-map.md` records 68 unique EN/DE sitemap slug matches and proposed FR profile routes; verify actual source reciprocal hreflang and each profile before localization. Draft remains gated from production.
