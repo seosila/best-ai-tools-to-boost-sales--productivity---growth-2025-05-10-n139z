@@ -94,3 +94,15 @@ body:not(.sb-page) main.guide-prototype .guide-prototype-center article p,body:n
   .guide-prototype-center article [id] {scroll-margin-top:7rem;}
 }
 @media (prefers-reduced-motion:reduce) {.guide-prototype *{scroll-behavior:auto!important;}}
+
+/* Keep both contextual columns useful throughout a long read. */
+@media (min-width:1101px) {
+  .guide-prototype-right {position:sticky; top:7.5rem; max-height:calc(100dvh - 8.25rem); overflow-y:auto; overscroll-behavior-y:contain; scrollbar-width:thin; scrollbar-color:#a7bed6 transparent;}
+}
+@media (min-width:761px) {
+  .guide-prototype-left {max-height:calc(100dvh - 8.25rem); overflow-y:auto; scrollbar-width:thin; border-radius:1rem;}
+}
+body:not(.sb-page) main.guide-prototype .guide-prototype-contents nav a:hover,body:not(.sb-page) main.guide-prototype .guide-prototype-contents nav a[aria-current="location"],body:not(.sb-page) main.guide-prototype .guide-prototype-social a:hover {color:#fff!important;}
+body:not(.sb-page) main.guide-prototype .guide-prototype-primary:hover {color:#fff!important;}
+/* Global site scroll-padding already offsets the sticky header. */
+.guide-prototype-center article [id] {scroll-margin-top:2rem;}
