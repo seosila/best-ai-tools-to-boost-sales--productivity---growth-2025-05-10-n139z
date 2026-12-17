@@ -1,0 +1,8 @@
+/* Only loaded on the French article pages. Keep the localized breadcrumb in the approved layout. */
+html[lang="fr"] main.guide-prototype-rollout > nav[aria-label="Fil d’Ariane"] {
+  display:flex; flex-wrap:wrap; gap:.45rem; align-items:center;
+  margin:0 0 1.5rem; color:#40586e; font-size:.84rem; line-height:1.55;
+}
+@media (max-width:760px) {
+  html[lang="fr"] main.guide-prototype-rollout > nav[aria-label="Fil d’Ariane"] {margin-bottom:1rem;}
+}
