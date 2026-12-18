@@ -1,0 +1,19 @@
+name: Category consistency QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [category-taxonomy-validation-v2]
+permissions:
+  contents: read
+jobs:
+  category-consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate EN, DE and FR category pages
+        run: |
+          node scripts/check-category-page-consistency.cjs
+          python3 scripts/check_category_page_consistency.py

@@ -27,6 +27,7 @@ jobs:
           persist-credentials: false
       - name: Build and verify public files
         run: |
+          node scripts/check-category-page-consistency.cjs
           node scripts/build-cloudflare.cjs
           node scripts/test-cloudflare.mjs
           node scripts/test-french-release.cjs
