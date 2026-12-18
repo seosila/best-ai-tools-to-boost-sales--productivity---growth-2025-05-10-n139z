@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "purpose": "Editorial source of truth for the public directory hierarchy. Keep parent groups, display labels, canonical category paths, and profile assignments aligned with homepage, tools.html, category breadcrumbs, and sitemap.",
+  "schemaVersion": 2,
+  "purpose": "Editorial source of truth for the public directory hierarchy. Keep parent groups, display labels, canonical category paths, and profile assignments aligned with homepage, tools.html, category breadcrumbs, and sitemap. Primary profiles are in display order; secondary profiles reference an existing primary URL with a one-based card position. Locale paths are canonical; profileBasePath preserves legacy profile URLs.",
   "urlPolicy": "Preserve existing published category and tool-profile URLs. Taxonomy labels may change without moving URLs. Do not promote empty or noindex categories.",
   "groups": [
     {
@@ -23,7 +23,12 @@
             "fullenrich",
             "revenue-scout",
             "questry-ai"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/sales-ai-tools/",
+            "de": "/de/ki-vertriebstools/",
+            "fr": "/fr/outils-ia/outils-ia-vente/"
+          }
         },
         {
           "id": "crm-sales-automation",
@@ -33,7 +38,12 @@
             "hubspot-sales-hub",
             "salesforce-sales-cloud",
             "technovier-crm"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/ai-crms-and-assistants/",
+            "de": "/de/crm-und-vertriebsautomatisierung/",
+            "fr": "/fr/outils-ia/crm-automatisation-vente/"
+          }
         },
         {
           "id": "email-outreach",
@@ -45,7 +55,12 @@
             "lemlist",
             "woodpecker",
             "saleshandy"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/email-outreach-ai/",
+            "de": "/de/e-mail-outreach/",
+            "fr": "/fr/outils-ia/prospection-email/"
+          }
         }
       ]
     },
@@ -61,7 +76,12 @@
           "primaryProfiles": [
             "jasper",
             "copy-ai"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/content-and-copywriting-ai/",
+            "de": "/de/ki-textgeneratoren/",
+            "fr": "/fr/outils-ia/redaction-ia/"
+          }
         },
         {
           "id": "advertising-creative",
@@ -71,7 +91,12 @@
             "adcreative-ai",
             "canva-magic-studio",
             "admakeai"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/ad-copy-and-creatives-generators/",
+            "de": "/de/ki-werbemittel/",
+            "fr": "/fr/outils-ia/creation-publicitaire-ia/"
+          }
         },
         {
           "id": "social-media",
@@ -81,7 +106,12 @@
             "predis-ai",
             "buffer",
             "metricool"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/social-media-ai-tools/",
+            "de": "/de/social-media-tools/",
+            "fr": "/fr/outils-ia/outils-reseaux-sociaux/"
+          }
         },
         {
           "id": "seo-organic-search",
@@ -95,6 +125,48 @@
             "frase",
             "neuronwriter",
             "akii"
+          ],
+          "localePaths": {
+            "en": "/tools/seo-ai-tools/",
+            "de": "/de/ki-seo-tools/",
+            "fr": "/fr/outils-ia/outils-seo-ia/"
+          }
+        },
+        {
+          "id": "email-marketing",
+          "label": "Email Marketing",
+          "path": "/tools/ai-email-marketing-tools/",
+          "localePaths": {
+            "en": "/tools/ai-email-marketing-tools/",
+            "de": "/de/e-mail-marketing-tools/",
+            "fr": "/fr/outils-ia/email-marketing-ia/"
+          },
+          "primaryProfiles": [
+            "omnisend",
+            "brevo",
+            "mailchimp",
+            "activecampaign"
+          ],
+          "secondaryProfiles": [
+            {
+              "path": "/tools/ecommerce-ai-tools/klaviyo/",
+              "position": 5
+            }
+          ]
+        },
+        {
+          "id": "geo-ai-search-visibility",
+          "label": "GEO & AI Search Visibility",
+          "path": "/tools/geo-ai-search-visibility-tools/",
+          "localePaths": {
+            "en": "/tools/geo-ai-search-visibility-tools/",
+            "de": "/de/geo-tools/",
+            "fr": "/fr/outils-ia/outils-geo/"
+          },
+          "primaryProfiles": [
+            "peec-ai",
+            "otterly-ai",
+            "profound"
           ]
         },
         {
@@ -105,7 +177,12 @@
             "unbounce",
             "instapage",
             "leadpages"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/landing-page-builders/",
+            "de": "/de/landingpage-tools/",
+            "fr": "/fr/outils-ia/creation-landing-pages/"
+          }
         },
         {
           "id": "video-multimedia",
@@ -117,7 +194,12 @@
             "creatify",
             "heygen",
             "imgai"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/video-ai-tools/",
+            "de": "/de/ki-video-tools/",
+            "fr": "/fr/outils-ia/outils-video-ia/"
+          }
         }
       ],
       "hubPath": "/tools/ai-marketing-tools/"
@@ -137,7 +219,12 @@
             "rebuy",
             "prisync",
             "ironfeed"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/ecommerce-ai-tools/",
+            "de": "/de/e-commerce-tools/",
+            "fr": "/fr/outils-ia/outils-ia-ecommerce/"
+          }
         },
         {
           "id": "pricing-revenue",
@@ -146,6 +233,17 @@
           "primaryProfiles": [
             "omnia-retail",
             "competera"
+          ],
+          "localePaths": {
+            "en": "/tools/pricing-and-revenue-optimization/",
+            "de": "/de/preisoptimierung/",
+            "fr": "/fr/outils-ia/optimisation-prix/"
+          },
+          "secondaryProfiles": [
+            {
+              "path": "/tools/ecommerce-ai-tools/prisync/",
+              "position": 1
+            }
           ]
         }
       ]
@@ -160,11 +258,16 @@
           "label": "Customer Support & Service",
           "path": "/tools/customer-support-ai/",
           "primaryProfiles": [
-            "gorgias",
             "tidio",
             "intercom-fin",
-            "freshdesk"
-          ]
+            "freshdesk",
+            "gorgias"
+          ],
+          "localePaths": {
+            "en": "/tools/customer-support-ai/",
+            "de": "/de/ki-kundenservice-tools/",
+            "fr": "/fr/outils-ia/service-client-ia/"
+          }
         },
         {
           "id": "analytics-bi",
@@ -175,7 +278,12 @@
             "mixpanel",
             "amplitude",
             "notfair"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/analytics-and-insights/",
+            "de": "/de/web-und-produktanalyse/",
+            "fr": "/fr/outils-ia/analyse-donnees/"
+          }
         },
         {
           "id": "cro-experimentation",
@@ -185,7 +293,13 @@
             "clarity",
             "hotjar",
             "vwo"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/conversion-optimization-cro/",
+            "de": "/de/conversion-optimierung/",
+            "fr": "/fr/outils-ia/optimisation-conversion/"
+          },
+          "profileBasePath": "/tools/conversion-optimization/"
         },
         {
           "id": "business-assistants",
@@ -194,7 +308,12 @@
           "primaryProfiles": [
             "chatgpt",
             "xiaolan-blue"
-          ]
+          ],
+          "localePaths": {
+            "en": "/tools/chatbots-and-virtual-agents/",
+            "de": "/de/ki-assistenten/",
+            "fr": "/fr/outils-ia/assistants-ia/"
+          }
         }
       ]
     }
