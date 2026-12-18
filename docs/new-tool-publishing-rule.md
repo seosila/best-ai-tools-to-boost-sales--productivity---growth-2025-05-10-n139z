@@ -9,6 +9,7 @@
 - Preserve established URLs. Do not silently add an empty category or move existing profiles. Update the category taxonomy, including primary and documented secondary assignments. When the taxonomy is stale, reconcile it with the live approved directory before relying on it.
 
 ## 2. Build all three localized product profiles
+- The approved mandatory shared design, sections, package and link treatment are defined in [the tool profile template rule](tool-profile-template-rule.md). Use the English ChatGPT page as the canonical reference and `assets/css/profile-redesign.css`. Check the owner-approved package, Featured status and exact link treatment before release.
 - Create EN, DE and FR profiles from the approved current profile template; identical layout, sections, imagery, editorial meaning and functionality. Localize copy, title, meta description, headings, accessible labels, breadcrumbs, schema, links and formatting, using existing localized routes.
 - Store the original logo locally; use meaningful alt text and validate the asset. Do not hotlink a logo or copy a competitor's editorial text.
 - Include substantiated product features, intended audience, limitations, pricing model, usage limits if known, source links and last-checked date. Documentation-based research is not hands-on testing.
@@ -25,7 +26,7 @@
 ## 4. Release gate
 - Stage as a single coordinated change. Verify all three product profiles return expected statuses and have correct titles, H1, canonical, reciprocal hreflang, schema, indexability, images, localized navigation and source links.
 - Compare affected categories across languages: same product IDs, order, logo, card structure and filter keys; correct localized visible copy, links, search, price and use-case filters, no-results/reset, sorting, counts and ItemList.
-- Test desktop and mobile layouts (including narrow screens); verify all added URLs and links in the relevant sitemaps, and regression-check the existing catalog. Run current repository/build QA; obsolete validators must be adapted to the approved current template before treating them as a release gate.
+- Test desktop and mobile layouts (including narrow screens); verify all added URLs and links in the relevant sitemaps, and regression-check the existing catalog. Run the category and profile template validators (`node scripts/check-category-page-consistency.cjs` and `node scripts/check-profile-template.cjs`) and current repository/build QA.
 - Show a concise draft/review summary to the owner (product, category, price model, listing package and affected pages). Never deploy an unapproved listing or a partial EN/DE/FR release.
 - Publish to Cloudflare only after owner's explicit publishing approval, then verify the production workflow, new live profiles and overall public URL audit. Report URLs and any exceptions or failures.
 

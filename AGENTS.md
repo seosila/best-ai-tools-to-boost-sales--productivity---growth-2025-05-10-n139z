@@ -11,3 +11,8 @@
 ## New AI tools and category release gate
 - Follow [the new tool publishing rule](docs/new-tool-publishing-rule.md). Maintain `data/category-taxonomy.json` schema v2 with primary assignments in display order, secondary canonical paths and their one-based placement positions, and the localized category base paths. Preserve established profile URLs.
 - Run `node scripts/check-category-page-consistency.cjs` before publication; the prior Python command remains a compatibility entrypoint. A failure blocks the release. This static validator complements, not replaces, desktop/mobile browser and profile QA.
+
+## Approved tool profile template (owner-approved)
+- Use [the mandatory tool profile template rule](docs/tool-profile-template-rule.md), canonical English ChatGPT profile and shared profile stylesheet for every new tool and every approved profile migration. EN/DE/FR must be built together; preserve existing URLs and verify identical component structure and equivalent meaning.
+- Obtain explicit owner decisions on package, Featured placement/duration and link treatment. Default nofollow; qualify compensated links as sponsored/nofollow; independent editorial follow only as an approved exact allowlist exception. Never assume a package alone grants a followed link.
+- Run `node scripts/check-profile-template.cjs`; only explicitly grandfathered existing legacy profiles may retain old markup, until migrated. Never add new listings to the legacy list.
