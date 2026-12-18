@@ -1,0 +1,39 @@
+name: Legal pages browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'privacy.html'
+      - 'de/datenschutz/**'
+      - 'fr/confidentialite/**'
+      - 'assets/css/legal.css'
+      - 'scripts/test-legal-browser.cjs'
+      - '.github/workflows/legal-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/legal-qa" --no-save --ignore-scripts --package-lock=false playwright@1.51.1
+          "$RUNNER_TEMP/legal-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check privacy page browser parity and navigation
+        env:
+          NODE_PATH: ${{ runner.temp }}/legal-qa/node_modules
+        run: node scripts/test-legal-browser.cjs
+      - name: Keep browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legal-browser-qa
+          path: legal-qa-results/
+          if-no-files-found: warn
