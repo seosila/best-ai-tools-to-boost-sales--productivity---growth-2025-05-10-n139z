@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [category-taxonomy-validation-v2]
+    branches: [category-taxonomy-validation-v2, chatgpt-profile-template-v1]
 permissions:
   contents: read
 jobs:
@@ -16,4 +16,5 @@ jobs:
       - name: Validate EN, DE and FR category pages
         run: |
           node scripts/check-category-page-consistency.cjs
+          node scripts/check-profile-template.cjs
           python3 scripts/check_category_page_consistency.py
