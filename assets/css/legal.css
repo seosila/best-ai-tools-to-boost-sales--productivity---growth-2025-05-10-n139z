@@ -31,3 +31,8 @@
 .legal-contact .sb-button{margin-top:1rem;white-space:normal}
 @media(max-width:900px){.legal-content{grid-template-columns:minmax(0,1fr)}.legal-toc{position:static;max-height:none;overflow:visible}.legal-toc ol{columns:2;column-gap:2rem}.legal-toc li{break-inside:avoid}.legal-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.legal-content,.legal-hero .sb-container{width:calc(100% - 1.5rem)}.legal-toc ol{columns:1}.legal-quick{gap:.65rem}.sb-legal-page .legal-quick-card{padding:.8rem}.legal-quick-card>span:not(.legal-arrow){font-size:.83rem}.legal-breadcrumb{margin-bottom:1.5rem}}
+
+/* Long localized words must not force horizontal scrolling on narrow screens. */
+.sb-legal-page .legal-main,.sb-legal-page .sb-footer{overflow-wrap:anywhere;hyphens:auto}
+.sb-legal-page .legal-quick-card>*{min-width:0;max-width:100%}
+@media(max-width:360px){.legal-hero h1{font-size:clamp(1.55rem,8vw,1.8rem)}.legal-quick{grid-template-columns:minmax(0,1fr)}}
