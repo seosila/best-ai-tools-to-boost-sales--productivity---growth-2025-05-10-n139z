@@ -77,6 +77,8 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [AllVideoAI](https://sellbetterai.com/tools/video-ai-tools/allvideoai/): Multi-model video generation from text, images and reference footage.
 
 ## Guides and comparisons
+- [KI-Produktvideo- und Werbevideo-Generatoren: Der Vergleich](https://sellbetterai.com/de/ratgeber/ki-produktvideo-generatoren/)
+- [AI Product Video and Video Ad Generators: A Buying Guide](https://sellbetterai.com/blog/ai-product-video-generators.html)
 - [4 Klaviyo-Alternativen für E-Mail-Marketing und Onlineshops](https://sellbetterai.com/de/ratgeber/klaviyo-alternativen/)
 - [4 Klaviyo Alternatives for Email Marketing and Ecommerce](https://sellbetterai.com/blog/klaviyo-alternatives.html)
 - [KI-UGC-Video-Generatoren: Creatify, HeyGen und echte Aufnahmen](https://sellbetterai.com/de/ratgeber/ki-ugc-video-generatoren/)
