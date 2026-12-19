@@ -10,6 +10,7 @@ rows.push(["/tools/landing-page-builders/zoer/","/de/landingpage-tools/zoer/","/
 rows.push(["/tools/chatbots-and-virtual-agents/tts-studio-ai/","/de/ki-assistenten/tts-studio-ai/","/fr/outils-ia/assistants-ia/tts-studio-ai/"]);
 rows.push(["/tools/ad-copy-and-creatives-generators/xdreality/","/de/ki-werbemittel/xdreality/","/fr/outils-ia/creation-publicitaire-ia/xdreality/"]);
 rows.push(["/tools/social-media-ai-tools/similartube/","/de/social-media-tools/similartube/","/fr/outils-ia/outils-reseaux-sociaux/similartube/"]);
+rows.push(["/tools/video-ai-tools/ai-genjutsu/","/de/ki-video-tools/ai-genjutsu/","/fr/outils-ia/outils-video-ia/ai-genjutsu/"]);
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const routes=p=>new Set([...read(p).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]));
 const sitemaps=['sitemap.xml','de/sitemap.xml','fr/sitemap.xml'].map(routes);

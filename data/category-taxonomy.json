@@ -198,7 +198,8 @@
             "creatify",
             "heygen",
             "imgai",
-            "allvideoai"
+            "allvideoai",
+            "ai-genjutsu"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",

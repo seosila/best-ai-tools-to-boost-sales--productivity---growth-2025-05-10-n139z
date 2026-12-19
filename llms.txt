@@ -20,7 +20,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 - [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
-- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 76 fiches et 17 catégories.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 77 fiches et 17 catégories.
 - [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
@@ -352,3 +352,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [SimilarTube (EN)](https://sellbetterai.com/tools/social-media-ai-tools/similartube/): Discover related YouTube channels, evaluate creator metrics and organize potential influencer partnerships.
 - [SimilarTube (DE)](https://sellbetterai.com/de/social-media-tools/similartube/): Ähnliche YouTube-Kanäle finden, Creator-Kennzahlen bewerten und Influencer-Partnerschaften organisieren.
 - [SimilarTube (FR)](https://sellbetterai.com/fr/outils-ia/outils-reseaux-sociaux/similartube/): Trouvez des chaînes YouTube similaires, évaluez les indicateurs des créateurs et organisez vos partenariats influenceurs.
+
+- [AI Genjutsu (EN)](https://sellbetterai.com/tools/video-ai-tools/ai-genjutsu/): Create short, template-based AI videos from authorized photos for creative social content.
+- [AI Genjutsu (DE)](https://sellbetterai.com/de/ki-video-tools/ai-genjutsu/): Kurze vorlagenbasierte KI-Videos aus autorisierten Fotos für kreative Social-Media-Inhalte erstellen.
+- [AI Genjutsu (FR)](https://sellbetterai.com/fr/outils-ia/outils-video-ia/ai-genjutsu/): Créez des clips IA courts à partir de photos autorisées et de modèles pour des contenus sociaux créatifs.

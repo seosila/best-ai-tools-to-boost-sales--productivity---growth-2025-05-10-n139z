@@ -16,3 +16,5 @@ Official product identity assets used in editorial listings. These entries do no
 - XDReality: https://assets.xdreality.ai/imgs/brand/logo.webp (official site icon; checked 2026-12-19). No submitted gallery or video.
 
 - SimilarTube: https://www.similartube.co/icon.png (official site icon; checked 2026-12-19). Submitted official video: https://youtu.be/hdn0Pa6ksg0 (verified official channel via YouTube oEmbed). No gallery provided.
+
+- AI Genjutsu: https://aigenjutsu.io/apple-touch-icon.png (official site icon; checked 2026-12-19). No submitted gallery or video.
