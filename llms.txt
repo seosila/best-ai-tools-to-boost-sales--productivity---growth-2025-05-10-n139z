@@ -155,8 +155,8 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Conversion-Rate verbessern: 7 praktische Schritte](https://sellbetterai.com/de/ratgeber/conversion-rate-verbessern/): Conversion-Rate in sieben praktischen CRO-Schritten verbessern: Conversions messen, Funnel-Verluste erkennen, UX-Probleme beheben, testen und Wirtschaftlichkeit prüfen.
 - [CPA vs. CAC: What Is the Difference and Which Should You Track?](https://sellbetterai.com/blog/cpa-vs-cac.html): Compare CPA and CAC, learn what costs and customers to count, calculate paid and blended CAC, and set acquisition targets with ecommerce, SaaS and B2B examples.
 - [CPA vs. CAC: Was ist der Unterschied und welche Kennzahl zählt?](https://sellbetterai.com/de/ratgeber/cpa-vs-cac/): CPA und CAC vergleichen, Kosten und Neukunden richtig zählen, bezahlten und kanalübergreifenden CAC berechnen und Akquisitionsziele mit E-Commerce-, SaaS- und B2B-Beispielen planen.
-- [How to Measure Marketing ROI: From ROAS to Real Contribution](https://sellbetterai.com/blog/how-to-measure-marketing-roi.html): Learn how to measure marketing ROI beyond ROAS, allocate costs, compare campaigns and avoid attribution and profitability mistakes.
-- [Marketing-ROI messen: Vom ROAS zum Deckungsbeitrag](https://sellbetterai.com/de/ratgeber/marketing-roi-messen/): Messen Sie Marketing-ROI über den ROAS hinaus: Kosten zuordnen, Kampagnen vergleichen und Fehler bei Attribution und Rentabilität vermeiden.
+- [How to Measure Marketing ROI: From ROAS to Real Contribution](https://sellbetterai.com/blog/how-to-measure-marketing-roi.html): Learn how to calculate marketing ROI with a contribution-based formula, worked examples, attribution checks and a free ROI calculator.
+- [Marketing-ROI messen: Vom ROAS zum Deckungsbeitrag](https://sellbetterai.com/de/ratgeber/marketing-roi-messen/): Marketing-ROI berechnen: Formel, praxisnahe Beispiele, Attribution, Rentabilität und ein kostenloser ROI-Rechner.
 
 ## Original research
 
@@ -312,7 +312,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [CPC vs CPM : quel indicateur publicitaire utiliser ?](https://sellbetterai.com/fr/guides/cpc-vs-cpm/): Comparez CPC et CPM, découvrez quand les utiliser, calculez les coûts à partir du CTR et le CPC maximal. Exemples de campagnes, cas réels et liste de contrôle.
 - [Comment améliorer le taux de conversion : 7 étapes pratiques](https://sellbetterai.com/fr/guides/comment-ameliorer-le-taux-de-conversion/): Améliorez le taux de conversion en sept étapes CRO : mesure des conversions, analyse du tunnel, correction des obstacles UX, tests et suivi de la rentabilité.
 - [CPA vs CAC : quelle différence entre acquisition et conversion ?](https://sellbetterai.com/fr/guides/cpa-vs-cac/): Comparez CPA et CAC, identifiez les coûts et nouveaux clients à comptabiliser, calculez le CAC global et payant, avec des exemples e-commerce, SaaS et B2B.
-- [Comment mesurer le ROI marketing : du ROAS à la contribution réelle](https://sellbetterai.com/fr/guides/comment-mesurer-le-roi-marketing/)
+- [Comment mesurer le ROI marketing : du ROAS à la contribution réelle](https://sellbetterai.com/fr/guides/comment-mesurer-le-roi-marketing/): Calculez le ROI marketing avec une formule fondée sur la contribution, des exemples pratiques, l’attribution et un calculateur gratuit.
 - [Étude des prix des outils IA 2026 : 59 logiciels pour entreprises](https://sellbetterai.com/fr/guides/etude-des-prix-des-outils-ia-2026/)
 - [Publicité](https://sellbetterai.com/fr/publicite/)
 
