@@ -307,7 +307,8 @@
           "path": "/tools/chatbots-and-virtual-agents/",
           "primaryProfiles": [
             "chatgpt",
-            "xiaolan-blue"
+            "xiaolan-blue",
+            "whisper-notes"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",

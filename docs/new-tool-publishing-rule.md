@@ -32,3 +32,6 @@
 
 ## Operational note
 Current static pages and search indexes need coordinated updates; the sitemap-backed counters alone do not add a card or a search entry. For future automation, use one validated tool record (locale copy, source evidence, category IDs, pricing/usage keys, logo, featured status and dates) as the source for generating product pages, category cards, search indexes, sitemap entries and recent listings. Introduce a release validator that rejects inconsistent locale or count data before deployment. Until implemented, perform the checklist manually for every tool.
+
+## Approved media handling
+- Preserve the original product identity: use a verified official logo and record its source. Use submitted product screenshots, gallery assets, or demonstration videos when available and authorized for republication or embedding. Do not copy third-party creative assets without permission. Prefer locally optimized WebP for suitable screenshots, meaningful localized alt text, lazy loading, and the same media and section order across EN/DE/FR. Embed public videos only when embedding is permitted; otherwise use the authorized source link. Never imply that illustrative images are product screenshots.

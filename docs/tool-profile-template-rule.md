@@ -31,3 +31,6 @@ For every new submission, record the package chosen, owner-approved listing stat
 Use `node scripts/check-profile-template.cjs` before deployment, in addition to category validation, outbound-link tests and desktop/mobile browser QA. The explicit legacy list `scripts/legacy-profile-template-paths.json` contains only the 67 existing unconverted tools at approval; never add a new tool to this list. Remove an entry when its three profiles are migrated. All new tools must use the new template on all three locales and be registered in the taxonomy, search, sitemaps and category grids per `docs/new-tool-publishing-rule.md`. Approved EN template and shared stylesheet remain the reference unless the owner approves changes. Do not mass-redesign old tools without approval.
 
 Google guidance: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+
+## Optional verified product media
+When the submitter provides an authorized product screenshot, gallery or video, incorporate it identically in all three localized profiles, with localized alt text, responsive media and lazy loading. Omit the optional media when rights or authenticity are unclear; link to official materials instead. Preserve the mandatory section order and nofollow policy.

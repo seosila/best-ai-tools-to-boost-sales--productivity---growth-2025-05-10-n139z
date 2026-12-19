@@ -20,7 +20,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 - [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
-- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 68 fiches et 18 catégories.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 69 fiches et 17 catégories.
 - [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
@@ -55,6 +55,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 ## Selected tool profiles
 
 - [ChatGPT](https://sellbetterai.com/tools/chatbots-and-virtual-agents/chatgpt/): General-purpose AI assistant.
+- [Whisper Notes](https://sellbetterai.com/tools/chatbots-and-virtual-agents/whisper-notes/): Offline transcription, voice typing and meeting notes for Apple devices.
 - [Apollo](https://sellbetterai.com/tools/sales-ai-tools/apollo/): B2B prospecting and sales intelligence.
 - [Clay](https://sellbetterai.com/tools/sales-ai-tools/clay/): Prospect research and data enrichment workflows.
 - [Gong](https://sellbetterai.com/tools/sales-ai-tools/gong/): Revenue intelligence and sales conversation analysis.
@@ -320,3 +321,6 @@ The site publishes editorial tool profiles, software comparisons and original br
 - Tool listings are editorial discovery resources, not guarantees of product quality or suitability.
 - Verify current features, integrations, pricing, and terms on the vendor's official website.
 - Do not infer endorsements, partnerships, or first-party relationships unless a page explicitly states them.
+
+- [Whisper Notes (DE)](https://sellbetterai.com/de/ki-assistenten/whisper-notes/): Offline-Transkription.
+- [Whisper Notes (FR)](https://sellbetterai.com/fr/outils-ia/assistants-ia/whisper-notes/): Transcription hors ligne.
