@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {execFileSync} = require("node:child_process");
 const {enrichHTML}=require("./commercial-html.cjs");
+const {integrateAnalytics}=require("./analytics-html.cjs");
 const root = path.resolve(__dirname,"..");
 const output = path.join(root,".cloudflare-dist");
 function publicFile(path){
@@ -22,7 +23,7 @@ for (const rel of selected) {
   if(!stat.isFile()||stat.size>25*1024*1024)throw Error("Unsupported public asset: "+rel);
   const dest=path.join(output,rel);
   fs.mkdirSync(path.dirname(dest),{recursive:true});
-  if(rel.endsWith('.html'))fs.writeFileSync(dest,enrichHTML(rel,fs.readFileSync(source,'utf8')));else fs.copyFileSync(source,dest);
+  if(rel.endsWith('.html'))fs.writeFileSync(dest,integrateAnalytics(rel,enrichHTML(rel,fs.readFileSync(source,'utf8'))));else fs.copyFileSync(source,dest);
 }
 const seen = new Set();
 for (const name of ["sitemap.xml","de/sitemap.xml","fr/sitemap.xml"]) {

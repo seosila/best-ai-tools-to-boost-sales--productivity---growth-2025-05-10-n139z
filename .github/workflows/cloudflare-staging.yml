@@ -18,6 +18,7 @@ jobs:
       - name: Build and verify local routing
         run: |
           node scripts/build-cloudflare.cjs
+          node scripts/test-analytics.cjs
           node scripts/test-cloudflare.mjs
       - name: Validate detached production configuration
         run: |

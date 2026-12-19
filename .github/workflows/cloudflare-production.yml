@@ -30,6 +30,7 @@ jobs:
           node scripts/check-category-page-consistency.cjs
           node scripts/check-profile-template.cjs
           node scripts/build-cloudflare.cjs
+          node scripts/test-analytics.cjs
           node scripts/test-cloudflare.mjs
           node scripts/test-french-release.cjs
           node scripts/test-french-tools.cjs
