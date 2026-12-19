@@ -1,55 +1,56 @@
 # SellBetterAI
 
-**Bilingual AI software directory, free marketing calculators and original research for business users.**
+**Multilingual AI software directory, free marketing calculators and original research for business users.**
 
-[![Live site](https://img.shields.io/badge/Live-sellbetterai.com-635bce)](https://sellbetterai.com/) [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20DE-475569)](https://sellbetterai.com/de/) [![Hosting](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-f38020)](https://sellbetterai.com/)
+[![Live site](https://img.shields.io/badge/Live-sellbetterai.com-635bce)](https://sellbetterai.com/) [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20DE%20%7C%20FR-475569)](https://sellbetterai.com/) [![Hosting](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-f38020)](https://sellbetterai.com/)
 
-[English site](https://sellbetterai.com/) · [Deutsch](https://sellbetterai.com/de/) · [Free Tools](https://sellbetterai.com/free-tools/) · [Guides & Insights](https://sellbetterai.com/blog/) · [Pricing Research](https://sellbetterai.com/blog/ai-tools-pricing-report-2026.html)
+[English](https://sellbetterai.com/) · [Deutsch](https://sellbetterai.com/de/) · [Français](https://sellbetterai.com/fr/)
 
-SellBetterAI helps sales, marketing, ecommerce and business teams compare software, understand pricing and limitations, and calculate campaign performance directly in their browser. The project combines technical SEO, international content architecture, AI-assisted web development, editorial research, and generative/answer engine optimization (GEO/AEO).
-
-## Screenshots
-
-Captured from the live site on 15 December 2026.
-
-### English homepage
-
-[![SellBetterAI English homepage with the AI tool search](assets/sellbetterai-home-en.jpg)](https://sellbetterai.com/)
-
-### German homepage
-
-[![SellBetterAI German homepage with localized AI tool search](assets/sellbetterai-home-de.jpg)](https://sellbetterai.com/de/)
-
-### ROAS calculator
-
-[![ROAS calculator showing example campaign inputs and break-even ROAS](assets/sellbetterai-roas-calculator.jpg)](https://sellbetterai.com/free-tools/roas-calculator/)
+SellBetterAI helps sales, marketing, SEO, ecommerce and business teams discover and compare AI software, understand pricing and product limitations, and calculate campaign performance directly in their browser. The independent directory combines practical business utilities, editorial research, international content architecture, technical SEO, generative engine optimization (GEO) and answer engine optimization (AEO).
 
 ## Project at a glance
 
-Repository snapshot: **15 December 2026**. Counts are based on the canonical URLs in the two XML sitemaps; inclusion is not a claim of search engine indexation.
+Repository snapshot: **19 December 2026**. Counts are based on the category taxonomy and the three XML sitemaps; inclusion is not a claim of search engine indexation.
 
-| Component | English | German | Total |
-| --- | ---: | ---: | ---: |
-| AI and marketing software profiles | 68 | 68 | 136 |
-| Editorial guides, comparisons and research reports | 40 | 40 | 80 |
-| Original free tool pages | 7 | 7 | 14 |
-| URLs in XML sitemaps | 144 | 144 | 288 |
+| Component | English | German | French | Total localized pages |
+| --- | ---: | ---: | ---: | ---: |
+| AI and marketing software profiles | 77 | 77 | 77 | 231 |
+| Directory categories | 17 | 17 | 17 | 51 |
+| Editorial guides, comparisons and research reports | 40 | 40 | 40 | 120 |
+| Free marketing tools | 12 | 12 | 12 | 36 |
+| URLs in XML sitemaps | 158 | 158 | 158 | 474 |
 
-The English directory has 18 indexable category/hub URLs. The two language editions share a visual identity and reciprocal language navigation, while using localized copy and their own canonical URLs.
+There are 77 unique software profiles and 12 distinct free utilities, each available in three languages. English is the canonical design and content template; German and French editions use equivalent page structures, functionality, imagery and localized content, with their own self-canonical URLs.
+
+## Explore the site
+
+| Area | English | German | French |
+| --- | --- | --- | --- |
+| AI tool directory | [Tools](https://sellbetterai.com/tools.html) | [KI-Tools](https://sellbetterai.com/de/ki-tools/) | [Outils IA](https://sellbetterai.com/fr/outils-ia/) |
+| Free tools | [Free Tools](https://sellbetterai.com/free-tools/) | [Kostenlose Tools](https://sellbetterai.com/de/kostenlose-tools/) | [Outils gratuits](https://sellbetterai.com/fr/outils-gratuits/) |
+| Editorial content | [Guides & Insights](https://sellbetterai.com/blog/) | [Ratgeber](https://sellbetterai.com/de/ratgeber/) | [Guides](https://sellbetterai.com/fr/guides/) |
+| Partnerships | [Advertise](https://sellbetterai.com/advertise/) | [Werben](https://sellbetterai.com/de/werben/) | [Publicité](https://sellbetterai.com/fr/publicite/) |
+
+The directory covers sales intelligence, CRM, email outreach, content creation, advertising, social media, SEO, email marketing, GEO, landing pages, video, ecommerce, pricing, customer support, analytics, conversion optimization and business AI assistants. Profiles use a shared editorial template with features, pricing, pros and cons, alternatives, FAQs and related resources where applicable.
 
 ## Free marketing tools
 
-All seven tools run in the browser without signup, an API key or a metered AI API. Currency selection changes display units, not exchange rates.
+All twelve utilities run in the browser without signup, an API key or a metered AI API. Currency selection, where offered, changes display units rather than exchange rates.
 
-| Tool | Function | German |
-| --- | --- | --- |
-| [CPM Calculator](https://sellbetterai.com/free-tools/cpm-calculator/) | Cost per thousand impressions, budget and impressions | [TKP-Rechner](https://sellbetterai.com/de/kostenlose-tools/tkp-rechner/) |
-| [CPC Calculator](https://sellbetterai.com/free-tools/cpc-calculator/) | Click cost, budget, forecast and maximum CPC | [CPC-Rechner](https://sellbetterai.com/de/kostenlose-tools/cpc-rechner/) |
-| [Conversion Rate Calculator](https://sellbetterai.com/free-tools/conversion-rate-calculator/) | Conversion rate, required traffic, forecasts and comparison | [Conversion-Rate-Rechner](https://sellbetterai.com/de/kostenlose-tools/conversion-rate-rechner/) |
-| [CPA Calculator](https://sellbetterai.com/free-tools/cpa-calculator/) | Acquisition/action cost, forecasts and maximum CPA | [CPA-Rechner](https://sellbetterai.com/de/kostenlose-tools/cpa-rechner/) |
-| [ROAS Calculator](https://sellbetterai.com/free-tools/roas-calculator/) | ROAS, break-even ROAS and campaign economics | [ROAS-Rechner](https://sellbetterai.com/de/kostenlose-tools/roas-rechner/) |
-| [Marketing ROI Calculator](https://sellbetterai.com/free-tools/marketing-roi-calculator/) | Contribution-based ROI and budget comparisons | [Marketing-ROI-Rechner](https://sellbetterai.com/de/kostenlose-tools/marketing-roi-rechner/) |
-| [AI Prompt Generator](https://sellbetterai.com/free-tools/ai-prompt-generator/) | Editable, template-based prompts for business workflows | [KI-Prompt-Generator](https://sellbetterai.com/de/kostenlose-tools/ki-prompt-generator/) |
+| Tool | Function | German | French |
+| --- | --- | --- | --- |
+| [CPM Calculator](https://sellbetterai.com/free-tools/cpm-calculator/) | Cost per thousand impressions | [DE](https://sellbetterai.com/de/kostenlose-tools/tkp-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpm/) |
+| [CPC Calculator](https://sellbetterai.com/free-tools/cpc-calculator/) | Cost per click and campaign forecasts | [DE](https://sellbetterai.com/de/kostenlose-tools/cpc-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpc/) |
+| [Conversion Rate Calculator](https://sellbetterai.com/free-tools/conversion-rate-calculator/) | Conversions, traffic and conversion rate | [DE](https://sellbetterai.com/de/kostenlose-tools/conversion-rate-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-taux-conversion/) |
+| [CPA Calculator](https://sellbetterai.com/free-tools/cpa-calculator/) | Cost per action or acquisition | [DE](https://sellbetterai.com/de/kostenlose-tools/cpa-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpa/) |
+| [ROAS Calculator](https://sellbetterai.com/free-tools/roas-calculator/) | Return on ad spend and break-even ROAS | [DE](https://sellbetterai.com/de/kostenlose-tools/roas-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-roas/) |
+| [Marketing ROI Calculator](https://sellbetterai.com/free-tools/marketing-roi-calculator/) | Contribution-based marketing ROI | [DE](https://sellbetterai.com/de/kostenlose-tools/marketing-roi-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-roi-marketing/) |
+| [AI Prompt Generator](https://sellbetterai.com/free-tools/ai-prompt-generator/) | Editable prompt templates for business workflows | [DE](https://sellbetterai.com/de/kostenlose-tools/ki-prompt-generator/) | [FR](https://sellbetterai.com/fr/outils-gratuits/generateur-prompts-ia/) |
+| [CTR Calculator](https://sellbetterai.com/free-tools/ctr-calculator/) | Click-through rate | [DE](https://sellbetterai.com/de/kostenlose-tools/ctr-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-ctr/) |
+| [Cost Per Lead Calculator](https://sellbetterai.com/free-tools/cost-per-lead-calculator/) | Cost per lead | [DE](https://sellbetterai.com/de/kostenlose-tools/cpl-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpl/) |
+| [CAC Calculator](https://sellbetterai.com/free-tools/cac-calculator/) | Customer acquisition cost | [DE](https://sellbetterai.com/de/kostenlose-tools/cac-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cac/) |
+| [UTM Builder](https://sellbetterai.com/free-tools/utm-builder/) | Campaign tracking URL parameters | [DE](https://sellbetterai.com/de/kostenlose-tools/utm-generator/) | [FR](https://sellbetterai.com/fr/outils-gratuits/generateur-utm/) |
+| [Ecommerce Profit Margin Calculator](https://sellbetterai.com/free-tools/ecommerce-profit-margin-calculator/) | Ecommerce margins and profitability | [DE](https://sellbetterai.com/de/kostenlose-tools/e-commerce-gewinnmargen-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-marge-ecommerce/) |
 
 The prompt generator assembles structured templates; it does not call a generative model. Calculators publish their formulas, assumptions, examples and limitations in HTML.
 
@@ -57,34 +58,32 @@ The prompt generator assembles structured templates; it does not call a generati
 
 The [AI Tools Pricing Report 2026](https://sellbetterai.com/blog/ai-tools-pricing-report-2026.html) analyzes the documented pricing evidence for 59 directory products, including recurring free access, trials, billing units and selected price examples.
 
-- [German research edition](https://sellbetterai.com/de/ratgeber/ki-tools-preisstudie-2026/)
+- [German research edition](https://sellbetterai.com/de/ratgeber/ki-tools-preisstudie-2026/) · [French research edition](https://sellbetterai.com/fr/guides/etude-des-prix-des-outils-ia-2026/)
 - [Download the CSV evidence dataset](https://sellbetterai.com/data/ai-tools-pricing-2026.csv) ([repository file](data/ai-tools-pricing-2026.csv))
 - [Editorial methodology](https://sellbetterai.com/how-we-choose-tools.html) · [Redaktionelle Kriterien](https://sellbetterai.com/de/redaktionelle-kriterien/)
 
 The dataset is a dated directory sample, not a representative market survey or live pricing feed. Missing evidence is not a negative finding. The report distinguishes previous profile research from additional provider-source checks.
 
-## Case study: building a discoverable bilingual web product
+## Business model and editorial independence
 
-**Objective:** turn a curated AI directory into a useful research and utility platform, with organic search and AI-assisted discovery as complementary acquisition channels.
+Tool developers can [submit a tool](https://sellbetterai.com/submit.html) for editorial review. The [advertising page](https://sellbetterai.com/advertise/) explains free standard listings, premium profiles, time-limited featured placement, sponsored articles and custom partnerships. Listing acceptance is subject to editorial suitability. Paid promotional links are qualified as sponsored/nofollow; independent editorial follow exceptions require explicit approval and an exact allowlist entry.
 
-**Research and implementation:** keyword and competitor research informed the category architecture, comparison content and calculator selection. The project was redesigned, localized for German-speaking users, and extended with seven original tools, topic clusters, internal links and a downloadable research dataset.
+## Case study: building a discoverable multilingual web product
 
-**Technical SEO:** distinct EN/DE canonicals, reciprocal hreflang, separate XML sitemaps, crawl rules, descriptive metadata, breadcrumbs, structured data and contextual internal linking. Published URL paths are preserved during editorial and layout updates.
-
-**GEO and AEO:** consistent publisher identity and editorial principles; static, product-specific quick-answer sections on all 118 product-profile pages; reproducible calculator formulas; source-linked research; Article, Dataset and DataDownload structured data on the research pages; a curated bilingual [llms.txt](https://sellbetterai.com/llms.txt). The llms.txt file is supplementary documentation, not a guaranteed ranking or citation mechanism.
-
-**Validation and outcomes:** 68 bilingual profile pairs, seven bilingual utility pairs, 80 editorial/research pages and 288 sitemap URLs. Calculation and static markup checks were performed during development. These are implementation deliverables, not claims of traffic growth, ranking improvement or AI citations. Search performance and AI visibility require ongoing measurement.
-
-**Project ownership:** Maria / [SEO SILA](https://github.com/seosila), combining digital marketing, technical SEO, research, localization, product direction and AI-assisted implementation.
+- **Research and product design:** keyword and competitor research informs directory architecture, comparison content, calculator selection and internal linking.
+- **Technical SEO:** stable URL paths, localized metadata, self-canonicals, reciprocal hreflang, three XML sitemaps, breadcrumbs, structured data and contextual internal linking.
+- **GEO and AEO:** consistent publisher identity, product-specific quick answers, source-linked research, reproducible calculator formulas, structured research datasets and a curated [llms.txt](https://sellbetterai.com/llms.txt). These practices do not guarantee AI citations or ranking improvements.
+- **Internationalization:** shared visual and editorial templates across EN, DE and FR for category pages, profiles, guides, calculators and company pages.
+- **Measurement:** Google Search Console and Bing Webmaster Tools for search monitoring, and Google Analytics 4 via Google Tag Manager for consent-based website measurement in production. No analytics collection should begin before analytics consent.
+- **Outcomes:** the counts above describe shipped directory and content inventory, not traffic, revenue, search rankings or AI citations.
 
 ## Technology
 
-- Static HTML, CSS and vanilla JavaScript; selected English pages use Tailwind CSS via CDN.
+- Static HTML, CSS and vanilla JavaScript; selected pages use Tailwind CSS via CDN.
 - Shared design components, localized navigation and client-side directory search.
 - Cloudflare Workers Static Assets on the Free plan, deployed from GitHub Actions.
-- Formspree contact and tool submission workflows; bilingual Advertise pages and one-time Revolut checkout links after form submission. Payment confirmation is manual.
-- Python and Node.js validation scripts; no application build or package installation is required to serve the site.
-- Google Search Console and Bing Webmaster Tools for search monitoring; OpenSEO used for research.
+- Formspree contact and tool submission workflows; localized advertising pages and one-time Revolut checkout links. Payment confirmation is manual.
+- Node.js and Python validation scripts; no application package installation is required to serve the source site.
 
 ## Deployment
 
@@ -98,27 +97,24 @@ The [production workflow](.github/workflows/cloudflare-production.yml) verifies 
 .
 ├── index.html                    # English homepage
 ├── tools.html / search.html      # Directory and client-side search
-├── tools/<category>/<tool>/      # English profiles and category hubs
-├── blog/                         # English guides and original research
-├── free-tools/                   # Seven English utility pages
-├── de/                           # German homepage, categories and profiles
-│   ├── ratgeber/                 # German editorial content
-│   ├── kostenlose-tools/         # German utilities
-│   ├── assets/                   # German shared styles and scripts
+├── tools/                        # English category pages and profiles
+├── blog/                         # English guides and research
+├── free-tools/                   # English utilities
+├── de/                           # German edition
+│   ├── ratgeber/
+│   ├── kostenlose-tools/
 │   └── sitemap.xml
-├── assets/
-│   ├── css/                      # Site, tool logo and free-tool styles
-│   ├── js/                       # Navigation and calculation logic
-│   └── logos/                    # Local logo assets and provenance
-├── data/
-│   ├── category-taxonomy.json
-│   └── ai-tools-pricing-2026.csv
-├── scripts/                      # Validation scripts and legacy shell references
-├── about.html / how-we-choose-tools.html
-├── contact.html / submit.html
-├── privacy.html / terms.html
-├── robots.txt / sitemap.xml / llms.txt
-└── CNAME
+├── fr/                           # French edition
+│   ├── outils-ia/
+│   ├── guides/
+│   ├── outils-gratuits/
+│   └── sitemap.xml
+├── assets/                       # Shared CSS, JS and local imagery
+├── data/                         # Directory taxonomy and research evidence
+├── scripts/                      # Build, tests and validation
+├── docs/                         # Publishing, templates and deployment rules
+├── AGENTS.md                     # Owner-approved development rules
+└── robots.txt / sitemap.xml / llms.txt
 ```
 
 ## Run locally
@@ -129,78 +125,68 @@ From the repository root:
 python -m http.server 8000
 ```
 
-Open [http://localhost:8000/](http://localhost:8000/) and [http://localhost:8000/de/](http://localhost:8000/de/). Normal internet access may be required for CDN styling. Do not send live form submissions as part of routine local testing.
+Open [English](http://localhost:8000/), [German](http://localhost:8000/de/) or [French](http://localhost:8000/fr/). Normal internet access may be required for CDN styling. Do not send live form submissions or enable analytics as part of routine local testing. The production analytics integration is applied by the Cloudflare build.
 
 ## Validation
 
-Available repository checks:
+The [production workflow](.github/workflows/cloudflare-production.yml) defines the release gate, including:
 
 ```sh
+node scripts/check-category-page-consistency.cjs
+node scripts/check-profile-template.cjs
+node scripts/build-cloudflare.cjs
+node scripts/test-analytics.cjs
+node scripts/test-cloudflare.mjs
+node scripts/test-french-release.cjs
+node scripts/test-french-tools.cjs
+node scripts/test-french-tools-wave2.cjs
 node scripts/test-free-tools.js
-python scripts/check_tool_profile_consistency.py
-python scripts/check_category_page_consistency.py
-python scripts/check_shared_shell.py
+node scripts/test-commercial.cjs
+node scripts/test-outbound-links.cjs
+python3 scripts/audit-outbound-links.py
 git diff --check
 ```
 
-The Node test covers the original CPM, ROAS and prompt-generator logic. The four newer calculators use `assets/js/performance-calculators.js`; their formula and simulated interface checks were performed during development and are not included in that original test script. The Python layout checks and shared-shell templates originated with the English site; review their scope against the current bilingual layout before treating them as comprehensive coverage. Also verify the actual rendered EN/DE pages, links, language switcher, small-screen layout, input errors, reset and copy behavior. A documentation edit does not establish that the full suite has passed.
+Also verify rendered desktop and mobile layouts, equivalent locale navigation, metadata, calculator behavior, form behavior and consent handling. Automated checks complement rather than replace browser QA. A documentation update is not evidence that the full suite has run.
 
 ## Add or update a tool
 
-1. Verify the vendor's official product and pricing sources. Distinguish documented facts from evaluation guidance and actual hands-on tests.
-2. Maintain paired English and German profiles, unique titles/descriptions, one H1, source links, localized quick answers, reciprocal hreflang and self-canonicals.
-3. Add relevant category cards and update client-side search data, taxonomy and any manually maintained counts. Preserve the shared visual identity.
-4. Include useful indexable pages in the appropriate sitemap; do not promote unfinished categories or query-dependent search results.
-5. Where appropriate, update related guides and llms.txt. Use local logo assets with documented provenance or the existing text fallback.
+Follow [AGENTS.md](AGENTS.md), the [new tool publishing rule](docs/new-tool-publishing-rule.md), and the [mandatory tool profile template](docs/tool-profile-template-rule.md).
 
-## Tool profile layout rule
+1. Verify official product information and monthly/annual pricing when available; distinguish documented facts from editorial commentary and hands-on tests.
+2. Confirm listing type, featured placement and outbound link treatment with the owner.
+3. Build all three locale profiles together from the canonical English template. Preserve paths, self-canonicals, reciprocal hreflang, localized metadata and equivalent content.
+4. Use appropriate local logo and product imagery, descriptive alt text and source attribution.
+5. Update [the category taxonomy](data/category-taxonomy.json), directory cards, search data, internal links and all three sitemaps consistently.
+6. Run the required release checks and browser QA before publication.
 
-**Required for every file at `tools/<category>/<tool>/index.html`: all tool profiles must use the same shared visual template.** Tool-specific facts and section copy may differ, but the page shell, spacing, card treatment, typography, breadcrumb, logo frame, and brand palette must not drift between profiles.
+## SEO, editorial and implementation guardrails
 
-- Use `body.sb-page`, the shared `sb-site-header` and `sb-footer`, the skip link, and the shared navigation script.
-- Use the same main container: `container mx-auto px-4 py-10 sm:py-14 max-w-4xl`.
-- Use the same profile card: `bg-white rounded-xl shadow-sm p-6 sm:p-8 space-y-8`.
-- Keep one H1 with `text-3xl sm:text-4xl font-bold mb-4`, the shared breadcrumb styling, and the `tool-logo-frame tool-logo-frame--profile mb-4` logo/fallback component.
-- Use the established purple/gray palette and shared button styles. Do not introduce per-tool color themes, alternate card shadows, one-off spacing, inline styles, or page-specific CSS.
-- A change to shared profile layout or styling must be applied consistently to all profiles in the same change. Preserve each profile's URL, canonical, robots/indexation, title, description, breadcrumb destinations, substantive copy, and vendor logo/assets unless a separate approved task explicitly calls for a change.
-- Before opening a PR that adds or changes profiles, run `python scripts/check_tool_profile_consistency.py`. The check is intended to catch layout drift early.
-
-## Category page layout rule
-
-**Required for every file at `tools/<category>/index.html`: all category pages must use the same shared visual shell and component styling.** Category-specific information, comparison tables, tool counts, and editorial sections may differ, but the header, page width and spacing, breadcrumb, title/intro typography, cards, borders, shadows, buttons, and brand palette must remain consistent.
-
-- Use `body.sb-category-page`, the shared `sb-site-header` and `sb-footer`, the skip link, shared site CSS, and the shared navigation script.
-- Use the same main container: `container mx-auto px-4 py-10 sm:py-14 max-w-5xl`.
-- Use the same breadcrumb class: `flex flex-wrap gap-2 text-sm mb-8`; use one H1 with `text-3xl sm:text-4xl font-bold mt-2 mb-4` and a consistent category header spacing of `mb-10`.
-- Use neutral gray borders and surfaces for cards and callouts, the shared purple accent for links and actions, and the shared `.sb-button` style for primary actions. Avoid category-specific color themes, one-off widths, spacing, shadows, or button treatments.
-- Coming-soon categories use the same shell and breadcrumb/header layout, but remain clearly marked as coming soon and keep their existing `noindex, follow` directive until useful listings are added.
-- Preserve each category's URL, canonical, title, description, Open Graph/Twitter metadata, robots/indexation directive, breadcrumb destinations, substantive copy, tool links, and listing assets. Do not add or remove sitemap entries as part of a visual consistency change.
-- Before opening a PR that adds or changes category pages, run `python scripts/check_category_page_consistency.py`.
-
-## Category taxonomy
-
-`data/category-taxonomy.json` records the approved parent groups, display labels, existing category paths, and primary profile assignments. Keep this registry aligned with the static homepage and directory cards, category breadcrumbs, canonical URLs, and sitemap. Each profile should have one primary category; related links may cross-link to other relevant workflows. Do not promote empty categories or change existing profile URLs as part of taxonomy-only work.
-
-
-### Directory-first category sequence
-
-Category pages should use one directory-first sequence: breadcrumb and concise introduction, tool listings, then workflow guidance, comparisons, buying advice, and related resources. Tool listings use consistent card surfaces and a responsive three-column desktop, two-column tablet, and one-column mobile grid. Keep category-specific editorial content and comparison tables where useful, but do not place long guidance sections before primary tool listings. Empty categories remain clearly marked as coming soon and do not gain fabricated listings. Preserve canonical URLs, titles, descriptions, robots directives, structured metadata, profile URLs, and sitemap behavior when updating layouts.
-
-## SEO, editorial and deployment guardrails
-
-- Canonical host: `https://sellbetterai.com/`. Keep both sitemaps synchronized with their language editions and preserve existing paths.
-- `robots.txt` permits crawling and references both XML sitemaps. Search results and unfinished categories remain excluded from indexation when appropriate.
-- Use the established shared header/footer for each language. Legacy English reference snippets are in `scripts/shared-header.txt` and `scripts/shared-footer.txt`; account for localized navigation and newer resource links rather than overwriting them mechanically.
+- Canonical host: `https://sellbetterai.com/`. Preserve published URLs and keep all three sitemaps, language navigation and hreflang synchronized.
+- English is the canonical source for all page types. Maintain EN/DE/FR parity in structure, styling, content meaning, imagery and interactions; localize text, formatting and URLs.
 - Keep claims, prices and source dates accurate. Never invent reviews, ratings, test results or authors.
-- Contact and submission forms use Formspree. Never expose the recipient email address or secret credentials in published markup.
-- Review changes on a branch, inspect diffs, and verify the production deployment before marking a release complete. Preserve canonical paths, redirects and search directives.
+- Keep directory taxonomy aligned with primary and secondary profile placements; do not promote unfinished categories.
+- External links default to nofollow. Only expressly approved, exact page-and-URL editorial exceptions in [the allowlist](scripts/editorial-link-exceptions.json) may be followed. Compensated links must be marked sponsored/nofollow; existing security and UGC tokens are retained.
+- Do not expose recipient email addresses, private owner details or credentials in public markup.
+- Verify production deployment before marking a release complete. Preserve redirects and crawl directives.
 - Brand and product marks identify their respective owners; inclusion does not imply affiliation or endorsement.
+
+## Screenshots
+
+Historical screenshots captured on 15 December 2026, before the latest redesign and French launch; they do not represent the current interface.
+
+### English homepage
+
+[![SellBetterAI English homepage with the AI tool search](assets/sellbetterai-home-en.jpg)](https://sellbetterai.com/)
+
+### German homepage
+
+[![SellBetterAI German homepage with localized AI tool search](assets/sellbetterai-home-de.jpg)](https://sellbetterai.com/de/)
+
+### ROAS calculator
+
+[![ROAS calculator showing example campaign inputs and break-even ROAS](assets/sellbetterai-roas-calculator.jpg)](https://sellbetterai.com/free-tools/roas-calculator/)
 
 ## Project links
 
 [SellBetterAI](https://sellbetterai.com/) · [Contact](https://sellbetterai.com/contact.html) · [Submit a tool](https://sellbetterai.com/submit.html) · [SEO SILA portfolio](https://github.com/seosila)
-
-### Outbound link policy
-
-The Cloudflare static build qualifies external HTTP(S) hyperlinks with `rel="nofollow"` by default across all public HTML. The approved follow exceptions are 22 citations to eight exact official Google/OpenAI URLs across ten EN/DE articles, plus 18 specific unpaid editorial tool profile links (one per language for nine products); these are configured in `scripts/editorial-link-exceptions.json` with per-page occurrence limits. A matching link marked sponsored or UGC is never exempt. New pages, product listings and unapproved URLs remain nofollow unless explicitly approved and recorded in the page-and-URL allowlist. Existing `sponsored`, `ugc`, `noopener` and `noreferrer` tokens are retained; paid promotional or affiliate links must also be labelled `sponsored`. Internal URLs and navigation remain unchanged. The production pipeline independently audits the entire built HTML corpus before deployment and verifies link attributes on the public sitemap URLs after deployment. The GitHub Pages fallback applies the same policy in its shared navigation scripts.
-
