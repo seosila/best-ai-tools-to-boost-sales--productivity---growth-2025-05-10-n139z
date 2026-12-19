@@ -149,8 +149,8 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [How to Write ChatGPT Prompts for Marketing: 8 Practical Templates](https://sellbetterai.com/blog/how-to-write-chatgpt-prompts-for-marketing.html): Learn how to write effective ChatGPT prompts for marketing with eight reusable templates for SEO, AI search, paid ads, ecommerce, email and more.
 - [ChatGPT-Prompts für Marketing schreiben: 8 praktische Vorlagen](https://sellbetterai.com/de/ratgeber/chatgpt-prompts-marketing-schreiben/): Schreiben Sie wirkungsvolle ChatGPT-Prompts für Marketing mit acht Vorlagen für SEO, KI-Suche, Anzeigen, E-Commerce, E-Mail und mehr.
 
-- [CPC vs. CPM: Which Advertising Metric Should You Use?](https://sellbetterai.com/blog/cpc-vs-cpm.html): Compare CPC and CPM with worked campaign examples, CTR, cost per acquisition and a practical decision checklist for paid advertising.
-- [CPC vs. TKP: Welche Werbekennzahl ist entscheidend?](https://sellbetterai.com/de/ratgeber/cpc-vs-tkp/): Vergleichen Sie CPC und TKP anhand von Kampagnenbeispielen, Klickrate, CPA und einer Entscheidungshilfe für Ihre Werbung.
+- [CPC vs. CPM: Which Advertising Metric Should You Use?](https://sellbetterai.com/blog/cpc-vs-cpm.html): Compare CPC vs CPM, learn when to use each, calculate costs from CTR and set a maximum CPC. Includes campaign examples, real case studies and a metric checklist.
+- [CPC vs. TKP: Welche Werbekennzahl ist entscheidend?](https://sellbetterai.com/de/ratgeber/cpc-vs-tkp/): CPC und TKP vergleichen: Wann welche Kennzahl sinnvoll ist, Kosten mit der CTR berechnen und maximalen CPC bestimmen. Mit Kampagnenbeispielen und Checkliste.
 - [How to Improve Conversion Rate: 7 Practical Steps](https://sellbetterai.com/blog/how-to-improve-conversion-rate.html): Improve website and ecommerce conversion rates with a seven-step diagnosis, funnel analysis, experiment planning and worked examples.
 - [Conversion-Rate verbessern: 7 praktische Schritte](https://sellbetterai.com/de/ratgeber/conversion-rate-verbessern/): Verbessern Sie die Conversion-Rate Ihres Shops oder Ihrer Website mit sieben Schritten, Funnel-Analyse, Testplanung und Rechenbeispielen.
 - [CPA vs. CAC: What Is the Difference and Which Should You Track?](https://sellbetterai.com/blog/cpa-vs-cac.html): Understand cost per action, cost per acquisition and customer acquisition cost using a worked example, reporting definitions and target-setting guidance.
@@ -309,7 +309,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Comment calculer le CPM : formule, exemples et budget publicitaire](https://sellbetterai.com/fr/guides/comment-calculer-le-cpm/)
 - [ROAS au seuil de rentabilité : formule et exemples e-commerce](https://sellbetterai.com/fr/guides/roas-au-seuil-de-rentabilite/)
 - [Comment rédiger des prompts ChatGPT pour le marketing : 8 modèles](https://sellbetterai.com/fr/guides/comment-rediger-des-prompts-chatgpt-pour-le-marketing/)
-- [CPC vs CPM : quel indicateur publicitaire utiliser ?](https://sellbetterai.com/fr/guides/cpc-vs-cpm/)
+- [CPC vs CPM : quel indicateur publicitaire utiliser ?](https://sellbetterai.com/fr/guides/cpc-vs-cpm/): Comparez CPC et CPM, découvrez quand les utiliser, calculez les coûts à partir du CTR et le CPC maximal. Exemples de campagnes, cas réels et liste de contrôle.
 - [Comment améliorer le taux de conversion : 7 étapes pratiques](https://sellbetterai.com/fr/guides/comment-ameliorer-le-taux-de-conversion/)
 - [CPA vs CAC : quelle différence entre acquisition et conversion ?](https://sellbetterai.com/fr/guides/cpa-vs-cac/)
 - [Comment mesurer le ROI marketing : du ROAS à la contribution réelle](https://sellbetterai.com/fr/guides/comment-mesurer-le-roi-marketing/)
