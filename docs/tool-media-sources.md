@@ -9,3 +9,5 @@ Official product identity assets used in editorial listings. These entries do no
 
 - WhisperTranscribe.ai: https://whispertranscribe.ai/images/apple-touch-icon.png (official site icon; checked 2026-12-19). No submitted gallery or video.
 - WhisperInput.ai: https://whisperinput.ai/icon.png?v=1.0.4 (official site icon; checked 2026-12-19). No submitted gallery or video.
+
+- Zoer: https://cdn.chat2db-ai.com/zoer/images/text-logo.svg (official site icon; checked 2026-12-19). Official submitted guide: https://zoer.ai/posts/zoer/best-landing-page-maker-features-explained ; tutorial by MiladiCode featured in the vendor guide; verified YouTube oEmbed HTTP 200: https://www.youtube.com/embed/OFKhyVT6dLI ; no third-party screenshots copied.

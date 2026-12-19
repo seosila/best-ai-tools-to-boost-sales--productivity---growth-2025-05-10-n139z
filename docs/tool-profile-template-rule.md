@@ -34,3 +34,8 @@ Google guidance: https://developers.google.com/search/docs/crawling-indexing/qua
 
 ## Optional verified product media
 When the submitter provides an authorized product screenshot, gallery or video, incorporate it identically in all three localized profiles, with localized alt text, responsive media and lazy loading. Omit the optional media when rights or authenticity are unclear; link to official materials instead. Preserve the mandatory section order and nofollow policy.
+
+## Billing interval comparison (owner-approved)
+When the vendor offers both monthly and annual subscriptions, show the monthly-billed price and the annual-billed total for each applicable tier separately, along with the annual monthly equivalent when useful. Clearly distinguish annual upfront billing, promotional and renewal rates, taxes, quota periods and lifetime or usage-based charges. Verify current official pricing, label calculated or ambiguous amounts, omit unverified amounts and link to checkout; never imply an annual equivalent is a monthly-billed subscription. Keep the same price information across EN/DE/FR.
+
+For authorized YouTube demonstrations, use the same accessible, responsive click-to-load player on all locales, disclose that loading connects to YouTube, and provide the original watch link and product guide as fallback. Never autoplay before a visitor activates the player.

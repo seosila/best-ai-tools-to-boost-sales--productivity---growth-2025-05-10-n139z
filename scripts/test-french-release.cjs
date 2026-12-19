@@ -6,6 +6,7 @@ rows.push(["/tools/chatbots-and-virtual-agents/whisper-notes/","/de/ki-assistent
 rows.push(["/tools/video-ai-tools/allvideoai/","/de/ki-video-tools/allvideoai/","/fr/outils-ia/outils-video-ia/allvideoai/"]);
 rows.push(["/tools/sales-ai-tools/whispertranscribe/","/de/ki-vertriebstools/whispertranscribe/","/fr/outils-ia/outils-ia-vente/whispertranscribe/"]);
 rows.push(["/tools/chatbots-and-virtual-agents/whisperinput/","/de/ki-assistenten/whisperinput/","/fr/outils-ia/assistants-ia/whisperinput/"]);
+rows.push(["/tools/landing-page-builders/zoer/","/de/landingpage-tools/zoer/","/fr/outils-ia/creation-landing-pages/zoer/"]);
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const routes=p=>new Set([...read(p).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]));
 const sitemaps=['sitemap.xml','de/sitemap.xml','fr/sitemap.xml'].map(routes);

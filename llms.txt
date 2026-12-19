@@ -20,7 +20,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 - [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
-- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 72 fiches et 17 catégories.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 73 fiches et 17 catégories.
 - [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
@@ -336,3 +336,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [WhisperInput.ai (EN)](https://sellbetterai.com/tools/chatbots-and-virtual-agents/whisperinput/): Shortcut-driven AI dictation into active Mac apps for emails, documents, notes and replies.
 - [WhisperInput.ai (DE)](https://sellbetterai.com/de/ki-assistenten/whisperinput/): KI-Diktat per Tastenkürzel in aktiven Mac-Apps für E-Mails, Dokumente, Notizen und Antworten.
 - [WhisperInput.ai (FR)](https://sellbetterai.com/fr/outils-ia/assistants-ia/whisperinput/): Dictée IA via raccourci dans les apps Mac actives : emails, documents, notes et réponses.
+
+- [Zoer (EN)](https://sellbetterai.com/tools/landing-page-builders/zoer/): Generate landing pages, web apps and database-backed lead forms from prompts; review before launch.
+- [Zoer (DE)](https://sellbetterai.com/de/landingpage-tools/zoer/): Landingpages, Web-Apps und datenbankgestützte Lead-Formulare aus Prompts generieren; vor Start prüfen.
+- [Zoer (FR)](https://sellbetterai.com/fr/outils-ia/creation-landing-pages/zoer/): Générez landing pages, applications web et formulaires de leads avec base de données ; vérifiez avant lancement.

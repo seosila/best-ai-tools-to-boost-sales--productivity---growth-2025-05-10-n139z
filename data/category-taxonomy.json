@@ -177,7 +177,8 @@
           "primaryProfiles": [
             "unbounce",
             "instapage",
-            "leadpages"
+            "leadpages",
+            "zoer"
           ],
           "localePaths": {
             "en": "/tools/landing-page-builders/",
