@@ -77,6 +77,8 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [AllVideoAI](https://sellbetterai.com/tools/video-ai-tools/allvideoai/): Multi-model video generation from text, images and reference footage.
 
 ## Guides and comparisons
+- [KI-UGC-Video-Generatoren: Creatify, HeyGen und echte Aufnahmen](https://sellbetterai.com/de/ratgeber/ki-ugc-video-generatoren/)
+- [AI UGC Video Generators: Creatify, HeyGen and Real Footage](https://sellbetterai.com/blog/ai-ugc-video-generators.html)
 
 - [Klaviyo vs Mailchimp: Which Email Marketing Platform Fits?](https://sellbetterai.com/blog/klaviyo-vs-mailchimp.html): Compare Klaviyo vs Mailchimp: pricing at 500 contacts, ecommerce automation, customer data, AI, attribution, Shopify and migration. Choose by workflow.
 - [Klaviyo vs. Mailchimp: Welches E-Mail-Marketing-Tool passt?](https://sellbetterai.com/de/ratgeber/klaviyo-vs-mailchimp/): Klaviyo und Mailchimp im Vergleich: Preise für 500 Kontakte, Shop-Automatisierung, Kundendaten, KI, Attribution, Shopify und Migration.
