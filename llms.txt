@@ -20,7 +20,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 - [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
-- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 75 fiches et 17 catégories.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 76 fiches et 17 catégories.
 - [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
@@ -348,3 +348,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [XDReality (EN)](https://sellbetterai.com/tools/ad-copy-and-creatives-generators/xdreality/): Generate interactive 3D product models from photos, preview them and download GLB or publish showcases.
 - [XDReality (DE)](https://sellbetterai.com/de/ki-werbemittel/xdreality/): Interaktive 3D-Produktmodelle aus Fotos erstellen, prüfen, als GLB herunterladen oder veröffentlichen.
 - [XDReality (FR)](https://sellbetterai.com/fr/outils-ia/creation-publicitaire-ia/xdreality/): Générez des modèles produits 3D interactifs depuis des photos, inspectez-les et téléchargez GLB ou publiez une présentation.
+
+- [SimilarTube (EN)](https://sellbetterai.com/tools/social-media-ai-tools/similartube/): Discover related YouTube channels, evaluate creator metrics and organize potential influencer partnerships.
+- [SimilarTube (DE)](https://sellbetterai.com/de/social-media-tools/similartube/): Ähnliche YouTube-Kanäle finden, Creator-Kennzahlen bewerten und Influencer-Partnerschaften organisieren.
+- [SimilarTube (FR)](https://sellbetterai.com/fr/outils-ia/outils-reseaux-sociaux/similartube/): Trouvez des chaînes YouTube similaires, évaluez les indicateurs des créateurs et organisez vos partenariats influenceurs.

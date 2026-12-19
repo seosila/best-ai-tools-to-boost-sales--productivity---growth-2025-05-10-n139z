@@ -107,7 +107,8 @@
           "primaryProfiles": [
             "predis-ai",
             "buffer",
-            "metricool"
+            "metricool",
+            "similartube"
           ],
           "localePaths": {
             "en": "/tools/social-media-ai-tools/",
