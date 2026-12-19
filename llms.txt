@@ -20,7 +20,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 - [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
-- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 70 fiches et 17 catégories.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 72 fiches et 17 catégories.
 - [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
@@ -328,3 +328,11 @@ The site publishes editorial tool profiles, software comparisons and original br
 
 - [AllVideoAI (DE)](https://sellbetterai.com/de/ki-video-tools/allvideoai/): KI-Videogenerierung mit mehreren Modellen.
 - [AllVideoAI (FR)](https://sellbetterai.com/fr/outils-ia/outils-video-ia/allvideoai/): Génération vidéo IA multimodèle.
+
+- [WhisperTranscribe.ai (EN)](https://sellbetterai.com/tools/sales-ai-tools/whispertranscribe/): Browser-based audio/video transcription, speaker labels and subtitles. Confirm business-use rights with the provider.
+- [WhisperTranscribe.ai (DE)](https://sellbetterai.com/de/ki-vertriebstools/whispertranscribe/): Audio- und Videotranskription im Browser, Sprecherzuordnung und Untertitel. Geschäftliche Nutzungsrechte klären.
+- [WhisperTranscribe.ai (FR)](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/whispertranscribe/): Transcription audio et vidéo dans le navigateur, locuteurs et sous-titres. Vérifiez les droits d’usage professionnel.
+
+- [WhisperInput.ai (EN)](https://sellbetterai.com/tools/chatbots-and-virtual-agents/whisperinput/): Shortcut-driven AI dictation into active Mac apps for emails, documents, notes and replies.
+- [WhisperInput.ai (DE)](https://sellbetterai.com/de/ki-assistenten/whisperinput/): KI-Diktat per Tastenkürzel in aktiven Mac-Apps für E-Mails, Dokumente, Notizen und Antworten.
+- [WhisperInput.ai (FR)](https://sellbetterai.com/fr/outils-ia/assistants-ia/whisperinput/): Dictée IA via raccourci dans les apps Mac actives : emails, documents, notes et réponses.

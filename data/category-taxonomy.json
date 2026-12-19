@@ -22,7 +22,8 @@
             "common-room",
             "fullenrich",
             "revenue-scout",
-            "questry-ai"
+            "questry-ai",
+            "whispertranscribe"
           ],
           "localePaths": {
             "en": "/tools/sales-ai-tools/",
@@ -309,7 +310,8 @@
           "primaryProfiles": [
             "chatgpt",
             "xiaolan-blue",
-            "whisper-notes"
+            "whisper-notes",
+            "whisperinput"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",
