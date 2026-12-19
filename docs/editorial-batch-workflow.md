@@ -1,0 +1,6 @@
+# Editorial batch workflow
+- Research once for EN/DE/FR; use the English argument, numeric examples and section order as the canonical source.
+- Create a JSON input with `data` (en/de/fr, each with title, meta, desc, intro, heads[], p[][], tables keyed by section index, faq[][]) and `cfg` (paths per locale, shared ids[], source pairs, links by section index with slug/name or hrefs, per-locale profile prefix, ISO date, social image URL, existing shared eg-guide style, local metadata: date, updated, read, eyebrow, team, sources[]).
+- Last two section IDs/headings must represent FAQ and official sources. The renderer preserves URL, header/footer/sidebar and canonical/hreflang, localizes TOC/meta, updates Article schema and sitemap/llms, and validates profile links. Use one shared style; if a guide needs nonstandard components, review manually.
+- Run `node scripts/render-editorial-guide.cjs input.json` for the dry run; then add `--write` to update existing pages. Review semantic and localization quality manually. Run repository QA and desktop/mobile checks before release. No claim of hands-on tool testing unless performed.
+- Commit to the editorial batch branch, not main. Merge a reviewed batch into main only when ready for Cloudflare deployment. Keep scope limited and inspect the diff.
