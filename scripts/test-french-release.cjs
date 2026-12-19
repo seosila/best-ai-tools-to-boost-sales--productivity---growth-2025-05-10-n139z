@@ -7,6 +7,8 @@ rows.push(["/tools/video-ai-tools/allvideoai/","/de/ki-video-tools/allvideoai/",
 rows.push(["/tools/sales-ai-tools/whispertranscribe/","/de/ki-vertriebstools/whispertranscribe/","/fr/outils-ia/outils-ia-vente/whispertranscribe/"]);
 rows.push(["/tools/chatbots-and-virtual-agents/whisperinput/","/de/ki-assistenten/whisperinput/","/fr/outils-ia/assistants-ia/whisperinput/"]);
 rows.push(["/tools/landing-page-builders/zoer/","/de/landingpage-tools/zoer/","/fr/outils-ia/creation-landing-pages/zoer/"]);
+rows.push(["/tools/chatbots-and-virtual-agents/tts-studio-ai/","/de/ki-assistenten/tts-studio-ai/","/fr/outils-ia/assistants-ia/tts-studio-ai/"]);
+rows.push(["/tools/ad-copy-and-creatives-generators/xdreality/","/de/ki-werbemittel/xdreality/","/fr/outils-ia/creation-publicitaire-ia/xdreality/"]);
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const routes=p=>new Set([...read(p).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]));
 const sitemaps=['sitemap.xml','de/sitemap.xml','fr/sitemap.xml'].map(routes);

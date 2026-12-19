@@ -91,7 +91,8 @@
           "primaryProfiles": [
             "adcreative-ai",
             "canva-magic-studio",
-            "admakeai"
+            "admakeai",
+            "xdreality"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -312,7 +313,8 @@
             "chatgpt",
             "xiaolan-blue",
             "whisper-notes",
-            "whisperinput"
+            "whisperinput",
+            "tts-studio-ai"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",

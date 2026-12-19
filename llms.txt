@@ -20,7 +20,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 - [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
-- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 73 fiches et 17 catégories.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 75 fiches et 17 catégories.
 - [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
@@ -340,3 +340,11 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Zoer (EN)](https://sellbetterai.com/tools/landing-page-builders/zoer/): Generate landing pages, web apps and database-backed lead forms from prompts; review before launch.
 - [Zoer (DE)](https://sellbetterai.com/de/landingpage-tools/zoer/): Landingpages, Web-Apps und datenbankgestützte Lead-Formulare aus Prompts generieren; vor Start prüfen.
 - [Zoer (FR)](https://sellbetterai.com/fr/outils-ia/creation-landing-pages/zoer/): Générez landing pages, applications web et formulaires de leads avec base de données ; vérifiez avant lancement.
+
+- [TTS Studio AI (EN)](https://sellbetterai.com/tools/chatbots-and-virtual-agents/tts-studio-ai/): Generate multilingual speech and voiceovers for demos, ads, training and podcasts.
+- [TTS Studio AI (DE)](https://sellbetterai.com/de/ki-assistenten/tts-studio-ai/): Mehrsprachige Stimme und Voiceovers für Demos, Anzeigen, Schulungen und Podcasts generieren.
+- [TTS Studio AI (FR)](https://sellbetterai.com/fr/outils-ia/assistants-ia/tts-studio-ai/): Générez des voix off multilingues pour démos, publicités, formations et podcasts.
+
+- [XDReality (EN)](https://sellbetterai.com/tools/ad-copy-and-creatives-generators/xdreality/): Generate interactive 3D product models from photos, preview them and download GLB or publish showcases.
+- [XDReality (DE)](https://sellbetterai.com/de/ki-werbemittel/xdreality/): Interaktive 3D-Produktmodelle aus Fotos erstellen, prüfen, als GLB herunterladen oder veröffentlichen.
+- [XDReality (FR)](https://sellbetterai.com/fr/outils-ia/creation-publicitaire-ia/xdreality/): Générez des modèles produits 3D interactifs depuis des photos, inspectez-les et téléchargez GLB ou publiez une présentation.
