@@ -193,7 +193,8 @@
             "descript",
             "creatify",
             "heygen",
-            "imgai"
+            "imgai",
+            "allvideoai"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",

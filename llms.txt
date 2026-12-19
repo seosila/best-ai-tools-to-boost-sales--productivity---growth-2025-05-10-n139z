@@ -20,7 +20,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 - [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
-- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 69 fiches et 17 catégories.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 70 fiches et 17 catégories.
 - [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
@@ -74,6 +74,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Google Analytics 4](https://sellbetterai.com/tools/analytics-and-insights/google-analytics-4/): Website and app analytics.
 - [Hotjar](https://sellbetterai.com/tools/conversion-optimization/hotjar/): Behavior analytics and user feedback.
 - [Runway](https://sellbetterai.com/tools/video-ai-tools/runway/): AI-assisted video generation.
+- [AllVideoAI](https://sellbetterai.com/tools/video-ai-tools/allvideoai/): Multi-model video generation from text, images and reference footage.
 
 ## Guides and comparisons
 
@@ -324,3 +325,6 @@ The site publishes editorial tool profiles, software comparisons and original br
 
 - [Whisper Notes (DE)](https://sellbetterai.com/de/ki-assistenten/whisper-notes/): Offline-Transkription.
 - [Whisper Notes (FR)](https://sellbetterai.com/fr/outils-ia/assistants-ia/whisper-notes/): Transcription hors ligne.
+
+- [AllVideoAI (DE)](https://sellbetterai.com/de/ki-video-tools/allvideoai/): KI-Videogenerierung mit mehreren Modellen.
+- [AllVideoAI (FR)](https://sellbetterai.com/fr/outils-ia/outils-video-ia/allvideoai/): Génération vidéo IA multimodèle.
