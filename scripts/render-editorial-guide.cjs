@@ -4,11 +4,14 @@
 // Usage: node scripts/render-editorial-guide.cjs input.json [--write]
 // Default is dry-run. Input contains {data,cfg}; see docs/editorial-batch-workflow.md.
 const fs=require("node:fs"), cp=require("node:child_process");
+// Older article shells may still contain this duplicate recommendation block.
+// Retain the sidebar Related guides only, including when reusing an old page.
+const stripReadNext=html=>html.replace(/[ \t]*<section\b[^>]*class=["'][^"']*\bguide-prototype-read-next\b[^"']*["'][^>]*>[\s\S]*?<\/section>\r?\n?/gi,"");
 function renderEditorialGuide(data,cfg,originals,repoPaths){
 const {paths,src,ids,links,prefix,date,image,style,local}=cfg, e=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"), count=s=>(s.replace(/<[^>]+>/g," ").replace(/&[a-z#0-9]+;/gi," ").match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)||[]).length, out={}, report=[], url=path=>"https://sellbetterai.com/"+path.replace(/index\.html$/,""), assert=(ok,msg)=>{if(!ok)throw Error(msg)};
 let llms=originals["llms.txt"];
 for(const [lang,path] of Object.entries(paths)){
- const a=data[lang],l=local[lang],old=originals[path];assert(a.heads.length===ids.length&&a.p.length===ids.length,`section count ${lang}`);assert(a.faq.length===data.en.faq.length&&JSON.stringify(Object.keys(a.tables))===JSON.stringify(Object.keys(data.en.tables)),`content parity ${lang}`);
+ const a=data[lang],l=local[lang],old=stripReadNext(originals[path]);assert(a.heads.length===ids.length&&a.p.length===ids.length,`section count ${lang}`);assert(a.faq.length===data.en.faq.length&&JSON.stringify(Object.keys(a.tables))===JSON.stringify(Object.keys(data.en.tables)),`content parity ${lang}`);
  const table=(rows,h)=>`<div class="eg-table-wrap" role="region" aria-label="${e(h)}" tabindex="0"><table class="eg-table"><caption class="guide-sr-only">${e(h)}</caption><thead><tr>${rows[0].map(x=>`<th scope="col">${e(x)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map((v,i)=>i===0?`<th scope="row">${e(v)}</th>`:`<td>${e(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
  const sections=a.heads.map((h,i)=>`<section class="de-block eg-section"><h2 id="${ids[i]}">${e(h)}</h2>${a.p[i].map((x,j)=>{let p=e(x),tool=links[i];if(tool&&j===0){const slug=typeof tool==="string"?tool:tool.slug;const name=typeof tool==="object"?tool.name:(p.match(new RegExp("\\b"+slug.replace(/[^a-z0-9-]/gi,"")+"\\b","i"))||[])[0];const href=typeof tool==="object"&&tool.hrefs?tool.hrefs[lang]:prefix[lang]+slug+"/";assert(name,"Tool name absent: "+slug);assert(repoPaths.includes(href.slice(1)+"index.html"),"Missing profile "+href);p=p.replace(name,`<a href="${href}">${name}</a>`)}return `<p>${p}</p>`}).join("")}${a.tables[i]?table(a.tables[i],h):""}${i===ids.length-2?a.faq.map(([q,r])=>`<h3>${e(q)}</h3><p>${e(r)}</p>`).join(""):""}${i===ids.length-1?`<ul>${src.map((s,j)=>`<li><a href="${e(s[1])}" target="_blank" rel="noopener noreferrer nofollow">${e(l.sources[j])}</a></li>`).join("")}</ul>`:""}</section>`).join("\n");
  const article=`<article class="de-paper editorial-guide eg-guide"><header><p class="sb-eyebrow">${e(l.eyebrow)}</p><h1>${e(a.title)}</h1><p class="de-lead">${e(a.intro)}</p><p class="guide-date">${e(l.updated)} <time datetime="${date}">${e(l.date)}</time> · ${e(l.team)}</p></header>\n${sections}\n</article>`;
@@ -35,3 +38,4 @@ if(require.main===module){
  if(process.argv.includes("--write"))for(const [p,s] of Object.entries(result.out))fs.writeFileSync(p,s);
 }
 module.exports=renderEditorialGuide;
+module.exports.stripReadNext=stripReadNext;

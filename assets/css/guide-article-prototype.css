@@ -57,16 +57,6 @@ body:not(.sb-page) main.guide-prototype .guide-prototype-center article p,body:n
 .guide-prototype-more {display:block; color:#125fc5; font-weight:700; font-size:.83rem; margin-top:.45rem;}
 .guide-prototype-calculators {background:#dce9f7;}
 .guide-prototype-calculators .guide-prototype-related {border-color:#b9cde2;}
-.guide-prototype-read-next {margin-top:2rem; background:#d8e5f2; border:1px solid #c4d5e6; border-radius:1rem; padding:clamp(1rem,2.3vw,1.6rem);}
-.guide-prototype-next-heading {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:1rem;}
-.guide-prototype-next-heading h2 {font-size:1.5rem; font-weight:800;}
-.guide-prototype-next-heading a {color:#125fc5; font-weight:700; font-size:.86rem;}
-.guide-prototype-next-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem;}
-.guide-prototype-next-card {display:flex; flex-direction:column; gap:.65rem; border:1px solid #cbd9e8; border-radius:.7rem; background:#fff; padding:1.1rem; text-decoration:none;}
-.guide-prototype-next-card h3 {font-weight:800; line-height:1.35; font-size:1.08rem;}
-.guide-prototype-next-card p {font-size:.87rem; line-height:1.55;}
-.guide-prototype-next-card > span {margin-top:auto; font-size:.84rem; color:#125fc5; font-weight:800;}
-.guide-prototype-next-card:hover {border-color:#1767c4; box-shadow:0 6px 14px #17345112;}
 .guide-prototype a:focus-visible,.guide-prototype summary:focus-visible {outline:3px solid #0e74ba; outline-offset:3px;}
 @media (min-width:1101px) and (max-width:1270px) {
   main.guide-prototype {width:calc(100% - 2rem);}
@@ -90,7 +80,7 @@ body:not(.sb-page) main.guide-prototype .guide-prototype-center article p,body:n
   body:not(.sb-page) main.guide-prototype .guide-prototype-share h2 {margin:0;}
   .guide-prototype-google {margin:0; flex:1 1 100%; max-width:none;}
   .guide-prototype-meta {font-size:.75rem;}
-  .guide-prototype-right,.guide-prototype-next-grid {grid-template-columns:1fr;}
+  .guide-prototype-right {grid-template-columns:1fr;}
   .guide-prototype-center article [id] {scroll-margin-top:7rem;}
 }
 @media (prefers-reduced-motion:reduce) {.guide-prototype *{scroll-behavior:auto!important;}}

@@ -8,6 +8,10 @@
 - For any new page or structural/content change, update equivalent locales in the same change; check matching semantic DOM, component ordering, asset paths, functionality, localized links, metadata and desktop/mobile rendering. Run existing QA before publishing. Report exceptions explicitly and do not claim parity until verified.
 - During the current staged conversion, limit changes to the page types approved by the owner; do not silently change unrelated pages.
 
+## Editorial title consistency (owner-approved)
+- Keep only the sidebar Related guides component on guide articles; do not add the duplicate bottom Read next card section.
+- When changing an article H1, run `python3 scripts/sync-guide-titles.py --write` to synchronize its localized title-bearing links, guide listings, relevant card summaries, structured lists and existing llms.txt entries across the site. Keep article URLs, language switches and contextual links intact. Run the same command without `--write` to verify consistency before publication.
+
 ## New AI tools and category release gate
 - Follow [the new tool publishing rule](docs/new-tool-publishing-rule.md). Maintain `data/category-taxonomy.json` schema v2 with primary assignments in display order, secondary canonical paths and their one-based placement positions, and the localized category base paths. Preserve established profile URLs.
 - Run `node scripts/check-category-page-consistency.cjs` before publication; the prior Python command remains a compatibility entrypoint. A failure blocks the release. This static validator complements, not replaces, desktop/mobile browser and profile QA.

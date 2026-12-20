@@ -18,11 +18,10 @@ main.guide-prototype-rollout .guide-prototype-center article .overflow-x-auto,ma
 main.guide-prototype-rollout .guide-prototype-center article img {max-width:100%;height:auto;}
 main.guide-prototype-rollout .guide-prototype-center article .sb-tool-list {grid-template-columns:minmax(0,1fr);}
 main.guide-prototype-rollout .guide-prototype-center article [id] {scroll-margin-top:2rem;}
-main.guide-prototype-rollout .guide-prototype-left h2,main.guide-prototype-rollout .guide-prototype-right h2,main.guide-prototype-rollout .guide-prototype-read-next h2,main.guide-prototype-rollout .guide-prototype-read-next h3 {margin:0;hyphens:none;line-height:1.3;}
+main.guide-prototype-rollout .guide-prototype-left h2,main.guide-prototype-rollout .guide-prototype-right h2 {margin:0;hyphens:none;line-height:1.3;}
 body main.guide-prototype-rollout .guide-prototype-share h2 {color:#fff!important;font-size:.92rem;font-weight:750;margin:0 0 .75rem;}
 main.guide-prototype-rollout .guide-prototype-panel h2 {font-size:1.13rem;font-weight:800;margin:0 0 .4rem;color:#142e48;}
 main.guide-prototype-rollout .guide-prototype-panel p {font-size:.84rem;margin:0 0 .7rem;line-height:1.5;color:#455e76;}
-main.guide-prototype-rollout .guide-prototype-next-card p {margin:0; color:#455e76;}
 main.guide-prototype-rollout .guide-prototype-contents nav a {color:#c7d9ed;}
 body main.guide-prototype-rollout .guide-prototype-contents nav a:hover,body main.guide-prototype-rollout .guide-prototype-contents nav a[aria-current="location"] {color:#fff!important;}
 main.guide-prototype-rollout .guide-prototype-social a {color:#fff;}
@@ -32,8 +31,7 @@ main.guide-prototype-rollout .guide-prototype-primary {color:#fff;}
 body main.guide-prototype-rollout .guide-prototype-primary:hover {color:#fff!important;}
 main.guide-prototype-rollout .guide-prototype-tool {color:#102941;}
 main.guide-prototype-rollout .guide-prototype-related {color:#1b3d60;}
-main.guide-prototype-rollout .guide-prototype-more,main.guide-prototype-rollout .guide-prototype-next-heading a {color:#125fc5;}
-main.guide-prototype-rollout .guide-prototype-next-card {color:#102941;}
+main.guide-prototype-rollout .guide-prototype-more {color:#125fc5;}
 @media (max-width:760px) {
   body main.guide-prototype-rollout .guide-prototype-share h2 {margin:0;}
 }

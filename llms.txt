@@ -77,12 +77,12 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [AllVideoAI](https://sellbetterai.com/tools/video-ai-tools/allvideoai/): Multi-model video generation from text, images and reference footage.
 
 ## Guides and comparisons
-- [KI-Tools für Onlineshops: Welche Software lohnt sich?](https://sellbetterai.com/de/ratgeber/ki-tools-onlineshop-kaufberatung/)
-- [KI-Kundenservice-Tools: Welche Plattform passt zu Ihrem Unternehmen?](https://sellbetterai.com/de/ratgeber/ki-kundenservice-tools-vergleich/)
-- [AdCreative.ai vs. Canva Magic Studio: KI-Tools für Werbemittel](https://sellbetterai.com/de/ratgeber/adcreative-ai-vs-canva/)
+- [20 beste KI-Tools für E-Commerce 2027: kostenlose und kostenpflichtige Optionen](https://sellbetterai.com/de/ratgeber/ki-tools-onlineshop-kaufberatung/)
+- [15 beste KI-Kundenservice-Tools 2027: kostenlose und kostenpflichtige Optionen](https://sellbetterai.com/de/ratgeber/ki-kundenservice-tools-vergleich/)
+- [15 beste KI-Werbemittel-Tools 2027: kostenlos & kostenpflichtig](https://sellbetterai.com/de/ratgeber/adcreative-ai-vs-canva/)
 - [Jasper vs. Copy.ai: KI für Marketing-Content oder Go-to-Market-Prozesse?](https://sellbetterai.com/de/ratgeber/jasper-vs-copy-ai/)
-- [KI-Marketing-Tools für kleine Unternehmen: So treffen Sie die richtige Wahl](https://sellbetterai.com/de/ratgeber/ki-marketing-tools-kleine-unternehmen/)
-- [AI Marketing Tools for Small Businesses: Choose by Workflow](https://sellbetterai.com/blog/ai-marketing-tools-small-business-guide.html)
+- [24 beste KI-Marketing-Tools für kleine Unternehmen 2027](https://sellbetterai.com/de/ratgeber/ki-marketing-tools-kleine-unternehmen/)
+- [24 Best AI Marketing Tools for Small Businesses in 2027](https://sellbetterai.com/blog/ai-marketing-tools-small-business-guide.html)
 - [18 KI-Tools, die kleinen Unternehmen Zeit sparen](https://sellbetterai.com/de/ratgeber/ki-tools-zeit-sparen-kleine-unternehmen/)
 - [18 AI Tools That Save Time for Small Businesses](https://sellbetterai.com/blog/ai-tools-that-save-time-small-business.html)
 - [KI-Tools für B2B-Leadgenerierung und Unternehmensrecherche](https://sellbetterai.com/de/ratgeber/ki-leadgenerierung-unternehmensrecherche/)
@@ -109,19 +109,19 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Klaviyo vs Mailchimp: Which Email Marketing Platform Fits?](https://sellbetterai.com/blog/klaviyo-vs-mailchimp.html): Compare Klaviyo vs Mailchimp: pricing at 500 contacts, ecommerce automation, customer data, AI, attribution, Shopify and migration. Choose by workflow.
 - [Klaviyo vs. Mailchimp: Welches E-Mail-Marketing-Tool passt?](https://sellbetterai.com/de/ratgeber/klaviyo-vs-mailchimp/): Klaviyo und Mailchimp im Vergleich: Preise für 500 Kontakte, Shop-Automatisierung, Kundendaten, KI, Attribution, Shopify und Migration.
 
-- [Best AI sales tools for small businesses](https://sellbetterai.com/blog/best-ai-sales-tools-for-small-businesses.html): Choosing sales tools for smaller teams.
-- [Apollo vs Lusha](https://sellbetterai.com/blog/apollo-vs-lusha.html): Comparison of B2B prospecting platforms.
-- [Instantly vs Smartlead](https://sellbetterai.com/blog/instantly-vs-smartlead.html): Comparing cold email outreach platforms.
-- [Cold email outreach tools](https://sellbetterai.com/blog/cold-email-outreach-tools.html): Overview of outreach software and workflows.
-- [AI video tools for marketing](https://sellbetterai.com/blog/ai-video-tools-for-marketing.html): AI-assisted video use cases for marketing.
-- [Choosing AI SEO tools](https://sellbetterai.com/blog/choosing-ai-seo-tools.html): Considerations when evaluating SEO software.
-- [GA4 vs Mixpanel vs Amplitude](https://sellbetterai.com/blog/ga4-vs-mixpanel-vs-amplitude.html): Comparing analytics platforms.
-- [Landing page builders buying guide](https://sellbetterai.com/blog/landing-page-builders-buying-guide.html): Choosing software for landing pages.
-- [AI ad creative tools buying guide](https://sellbetterai.com/blog/ai-ad-creative-tools-buying-guide.html): Comparing AI-assisted ad creative options.
-- [AI social media tools buying guide](https://sellbetterai.com/blog/ai-social-media-tools-buying-guide.html): Evaluating social media workflows.
-- [Ecommerce AI tools buying guide](https://sellbetterai.com/blog/ecommerce-ai-tools-buying-guide.html): AI use cases for online stores.
-- [AI customer support tools buying guide](https://sellbetterai.com/blog/ai-customer-support-tools-buying-guide.html): Choosing customer support platforms.
-- [Jasper vs Copy.ai buying guide](https://sellbetterai.com/blog/jasper-vs-copy-ai-buying-guide.html): Comparing marketing content and go-to-market workflows.
+- [20 Best AI Sales Tools for Small Businesses in 2027 (Free & Paid)](https://sellbetterai.com/blog/best-ai-sales-tools-for-small-businesses.html): CRM, prospecting, outreach, sales assistants, meeting intelligence and automation; free plans, pricing, budget stacks and practical examples.
+- [Apollo vs Lusha: Features, Pricing, and Which Fits Your Sales Workflow](https://sellbetterai.com/blog/apollo-vs-lusha.html): Comparison of B2B prospecting platforms.
+- [Instantly vs. Smartlead: Features, Plans, and Which Fits Your Outreach](https://sellbetterai.com/blog/instantly-vs-smartlead.html): Comparing cold email outreach platforms.
+- [15 Best Cold Email Outreach Tools in 2027: Free & Paid Options](https://sellbetterai.com/blog/cold-email-outreach-tools.html): Overview of outreach software and workflows.
+- [20 Best AI Video Tools for Marketing in 2027: Free & Paid Options](https://sellbetterai.com/blog/ai-video-tools-for-marketing.html): AI-assisted video use cases for marketing.
+- [Semrush vs Surfer SEO vs Screaming Frog: Which SEO Tool Fits?](https://sellbetterai.com/blog/choosing-ai-seo-tools.html): Considerations when evaluating SEO software.
+- [GA4 vs Mixpanel vs Amplitude: Which Analytics Tool Fits?](https://sellbetterai.com/blog/ga4-vs-mixpanel-vs-amplitude.html): Comparing analytics platforms.
+- [Unbounce vs Instapage vs Leadpages: Which Landing Page Builder Fits?](https://sellbetterai.com/blog/landing-page-builders-buying-guide.html): Choosing software for landing pages.
+- [15 Best AI Ad Creative Tools in 2027: Free & Paid Options](https://sellbetterai.com/blog/ai-ad-creative-tools-buying-guide.html): Comparing AI-assisted ad creative options.
+- [Predis.ai vs Buffer vs Metricool: Which Social Media Tool Fits?](https://sellbetterai.com/blog/ai-social-media-tools-buying-guide.html): Evaluating social media workflows.
+- [20 Best AI Tools for Ecommerce in 2027: Free & Paid Options](https://sellbetterai.com/blog/ecommerce-ai-tools-buying-guide.html): AI use cases for online stores.
+- [15 Best AI Customer Support Tools in 2027: Free & Paid Options](https://sellbetterai.com/blog/ai-customer-support-tools-buying-guide.html): Choosing customer support platforms.
+- [Jasper vs Copy.ai: Marketing Content or Go-to-Market Workflows?](https://sellbetterai.com/blog/jasper-vs-copy-ai-buying-guide.html): Comparing marketing content and go-to-market workflows.
 
 ## GEO and AI search visibility — English and German
 
@@ -137,12 +137,12 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [GEO, SEO und AEO: Unterschiede und sinnvolle Prioritäten](https://sellbetterai.com/de/ratgeber/geo-vs-seo-vs-aeo/): SEO, AEO, GEO und AI Overviews (AIO) im Vergleich: Prioritäten setzen, KI-Sichtbarkeit messen und eine 90-Tage-Suchstrategie entwickeln.
 - [How to Track Brand Visibility in ChatGPT: A Practical Measurement Guide](https://sellbetterai.com/blog/how-to-track-brand-visibility-in-chatgpt.html): Track ChatGPT brand mentions, citations, recommendations and referrals with a repeatable prompt panel, formulas, spreadsheet template and weekly GEO report.
 - [Markensichtbarkeit in ChatGPT messen: Ein praktischer Leitfaden](https://sellbetterai.com/de/ratgeber/markensichtbarkeit-in-chatgpt-messen/): ChatGPT-Markennennungen, Zitationen, Empfehlungen und Verweise mit festem Prompt-Panel, Formeln, Tabellenvorlage und wöchentlichem GEO-Bericht messen.
-- [Peec AI alternatives](https://sellbetterai.com/blog/peec-ai-alternatives.html): Compare four Peec AI alternatives: OtterlyAI, Semrush, Profound and Scrunch. See pricing, AI engine coverage, prompt limits and monitoring scenarios.
-- [Peec AI Alternativen](https://sellbetterai.com/de/ratgeber/peec-ai-alternativen/): Vergleichen Sie vier Peec AI Alternativen: OtterlyAI, Semrush, Profound und Scrunch. Preise, KI-Plattformen, Prompt-Limits und Monitoring-Szenarien.
-- [Profound alternatives](https://sellbetterai.com/blog/profound-alternatives.html): Compare Peec AI, OtterlyAI, Semrush and Scrunch as Profound alternatives. Audit requirements, calculate total cost and plan a low-risk GEO migration.
-- [Profound Alternativen](https://sellbetterai.com/de/ratgeber/profound-alternativen/): Peec AI, OtterlyAI, Semrush und Scrunch als Profound Alternativen vergleichen. Anforderungen, Gesamtkosten und sichere GEO-Migration planen.
-- [Peec AI vs OtterlyAI](https://sellbetterai.com/blog/peec-ai-vs-otterly-ai.html): Comparison of plans and prompt coverage.
-- [Peec AI vs. OtterlyAI auf Deutsch](https://sellbetterai.com/de/ratgeber/peec-ai-vs-otterly-ai/): Vergleich von Preisen und Prompts.
+- [Peec AI Alternatives: 4 GEO Tools for Different Budgets and Workflows](https://sellbetterai.com/blog/peec-ai-alternatives.html): Compare four Peec AI alternatives: OtterlyAI, Semrush, Profound and Scrunch. See pricing, AI engine coverage, prompt limits and monitoring scenarios.
+- [Peec AI Alternativen: 4 GEO-Tools für unterschiedliche Budgets und Workflows](https://sellbetterai.com/de/ratgeber/peec-ai-alternativen/): Vergleichen Sie vier Peec AI Alternativen: OtterlyAI, Semrush, Profound und Scrunch. Preise, KI-Plattformen, Prompt-Limits und Monitoring-Szenarien.
+- [Profound Alternatives: How to Replace or Simplify Your AI Visibility Stack](https://sellbetterai.com/blog/profound-alternatives.html): Compare Peec AI, OtterlyAI, Semrush and Scrunch as Profound alternatives. Audit requirements, calculate total cost and plan a low-risk GEO migration.
+- [Profound Alternativen: KI-Sichtbarkeit messen und den Tool-Stack vereinfachen](https://sellbetterai.com/de/ratgeber/profound-alternativen/): Peec AI, OtterlyAI, Semrush und Scrunch als Profound Alternativen vergleichen. Anforderungen, Gesamtkosten und sichere GEO-Migration planen.
+- [Peec AI vs OtterlyAI: Pricing, Prompts and AI Search Monitoring](https://sellbetterai.com/blog/peec-ai-vs-otterly-ai.html): Comparison of plans and prompt coverage.
+- [Peec AI vs. OtterlyAI: Preise, Prompts und KI-Sichtbarkeit](https://sellbetterai.com/de/ratgeber/peec-ai-vs-otterly-ai/): Vergleich von Preisen und Prompts.
 
 ## Site discovery
 
@@ -301,31 +301,31 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [À propos](https://sellbetterai.com/fr/a-propos/)
 - [Méthodologie](https://sellbetterai.com/fr/methodologie/)
 - [Guides et comparatifs](https://sellbetterai.com/fr/guides/)
-- [Les meilleurs outils IA de vente pour les petites entreprises](https://sellbetterai.com/fr/guides/les-meilleurs-outils-ia-de-vente-pour-les-petites-entreprises/)
+- [20 meilleurs outils IA de vente pour les petites entreprises en 2027 (gratuits et payants)](https://sellbetterai.com/fr/guides/les-meilleurs-outils-ia-de-vente-pour-les-petites-entreprises/)
 - [Apollo vs Lusha : fonctionnalités, crédits et choix pour la prospection B2B](https://sellbetterai.com/fr/guides/apollo-vs-lusha/)
 - [Instantly vs Smartlead : comparatif des outils de prospection email](https://sellbetterai.com/fr/guides/instantly-vs-smartlead/)
-- [Les meilleurs logiciels de prospection email : guide d’achat](https://sellbetterai.com/fr/guides/les-meilleurs-logiciels-de-prospection-email/)
+- [Les 15 meilleurs outils de prospection email à froid en 2027 : gratuits et payants](https://sellbetterai.com/fr/guides/les-meilleurs-logiciels-de-prospection-email/)
 - [Contact](https://sellbetterai.com/fr/contact/)
 - [Confidentialité](https://sellbetterai.com/fr/confidentialite/)
 - [Conditions d’utilisation](https://sellbetterai.com/fr/conditions-utilisation/)
-- [Runway vs Descript : génération vidéo IA ou montage pour le marketing ?](https://sellbetterai.com/fr/guides/runway-vs-descript/)
+- [Les 20 meilleurs outils vidéo IA pour le marketing en 2027 : gratuits et payants](https://sellbetterai.com/fr/guides/runway-vs-descript/)
 - [Semrush vs Surfer SEO vs Screaming Frog : quel outil SEO choisir ?](https://sellbetterai.com/fr/guides/semrush-vs-surfer-seo-vs-screaming-frog/)
 - [GA4 vs Mixpanel vs Amplitude : quel outil d’analyse choisir ?](https://sellbetterai.com/fr/guides/ga4-vs-mixpanel-vs-amplitude/)
 - [Comment utiliser les heatmaps et les enregistrements de sessions pour améliorer les conversions](https://sellbetterai.com/fr/guides/comment-utiliser-les-heatmaps-et-les-enregistrements-de-sessions-pour-ameliorer-les-conversions/)
 - [Unbounce vs Instapage vs Leadpages : quel créateur de landing page choisir ?](https://sellbetterai.com/fr/guides/unbounce-vs-instapage-vs-leadpages/)
-- [AdCreative.ai vs Canva Magic Studio : outils IA pour créations publicitaires](https://sellbetterai.com/fr/guides/adcreative-ai-vs-canva-magic-studio/)
+- [15 meilleurs outils IA de création publicitaire en 2027 : gratuits et payants](https://sellbetterai.com/fr/guides/adcreative-ai-vs-canva-magic-studio/)
 - [Predis.ai vs Buffer vs Metricool : quel outil pour les réseaux sociaux ?](https://sellbetterai.com/fr/guides/predis-ai-vs-buffer-vs-metricool/)
-- [Outils IA pour e-commerce : comment choisir pour votre boutique](https://sellbetterai.com/fr/guides/outils-ia-pour-e-commerce/)
-- [Outils IA pour le service client : choisir la bonne plateforme](https://sellbetterai.com/fr/guides/outils-ia-pour-le-service-client/)
+- [20 meilleurs outils IA pour l’e-commerce en 2027 : gratuits et payants](https://sellbetterai.com/fr/guides/outils-ia-pour-e-commerce/)
+- [15 meilleurs outils IA pour le service client en 2027 : gratuits et payants](https://sellbetterai.com/fr/guides/outils-ia-pour-le-service-client/)
 - [Jasper vs Copy.ai : contenu marketing ou workflows go-to-market ?](https://sellbetterai.com/fr/guides/jasper-vs-copy-ai/)
-- [Outils IA marketing pour les petites entreprises : choisir par processus](https://sellbetterai.com/fr/guides/outils-ia-marketing-pour-les-petites-entreprises/)
+- [24 meilleurs outils IA marketing pour les petites entreprises en 2027](https://sellbetterai.com/fr/guides/outils-ia-marketing-pour-les-petites-entreprises/)
 - [Outils IA de prospection commerciale et recherche d’entreprises](https://sellbetterai.com/fr/guides/outils-ia-de-prospection-commerciale-et-recherche-dentreprises/)
 - [18 outils IA pour faire gagner du temps aux petites entreprises](https://sellbetterai.com/fr/guides/5-usages-des-outils-ia-pour-gagner-du-temps-en-petite-entreprise/)
 - [Proposer un outil](https://sellbetterai.com/fr/proposer-un-outil/)
 - [Apollo vs Clay : quel outil de prospection B2B choisir ?](https://sellbetterai.com/fr/guides/apollo-vs-clay/)
 - [Clay vs Lusha : enrichissement de données et prospection B2B](https://sellbetterai.com/fr/guides/clay-vs-lusha/)
 - [Tidio vs Gorgias : quel service client IA pour Shopify ?](https://sellbetterai.com/fr/guides/tidio-vs-gorgias/)
-- [4 alternatives à Peec AI pour le GEO et la visibilité IA](https://sellbetterai.com/fr/guides/4-alternatives-a-peec-ai-pour-le-geo-et-la-visibilite-ia/): Comparez quatre alternatives à Peec AI : OtterlyAI, Semrush, Profound et Scrunch. Tarifs, plateformes IA, limites de prompts et scénarios de suivi.
+- [4 alternatives à Peec AI pour le GEO et la visibilité IA : budgets et usages](https://sellbetterai.com/fr/guides/4-alternatives-a-peec-ai-pour-le-geo-et-la-visibilite-ia/): Comparez quatre alternatives à Peec AI : OtterlyAI, Semrush, Profound et Scrunch. Tarifs, plateformes IA, limites de prompts et scénarios de suivi.
 - [Alternatives à Profound : comment remplacer ou simplifier vos outils de visibilité IA](https://sellbetterai.com/fr/guides/alternatives-a-profound/): Comparez Peec AI, OtterlyAI, Semrush et Scrunch comme alternatives à Profound. Évaluez les besoins, les coûts et la migration GEO.
 - [Peec AI vs OtterlyAI : tarifs, prompts et suivi des réponses IA](https://sellbetterai.com/fr/guides/peec-ai-vs-otterlyai/)
 - [GEO vs SEO vs AEO : quelles différences et quelles priorités ?](https://sellbetterai.com/fr/guides/geo-vs-seo-vs-aeo/): Comparez SEO, AEO, GEO et AI Overviews (AIO). Définissez vos priorités, mesurez la visibilité IA et construisez une stratégie de recherche sur 90 jours.
@@ -338,7 +338,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Alternatives à Surfer SEO : Frase, NEURONwriter et Semrush](https://sellbetterai.com/fr/guides/alternatives-a-surfer-seo/)
 - [Klaviyo vs Omnisend : automatisation email pour le e-commerce](https://sellbetterai.com/fr/guides/klaviyo-vs-omnisend/)
 - [Comment calculer le CPM : formule, exemples et budget publicitaire](https://sellbetterai.com/fr/guides/comment-calculer-le-cpm/)
-- [ROAS au seuil de rentabilité : formule et exemples e-commerce](https://sellbetterai.com/fr/guides/roas-au-seuil-de-rentabilite/)
+- [ROAS au seuil de rentabilité : formule, ROAS cible et exemples](https://sellbetterai.com/fr/guides/roas-au-seuil-de-rentabilite/)
 - [Comment rédiger des prompts ChatGPT pour le marketing : 8 modèles](https://sellbetterai.com/fr/guides/comment-rediger-des-prompts-chatgpt-pour-le-marketing/)
 - [CPC vs CPM : quel indicateur publicitaire utiliser ?](https://sellbetterai.com/fr/guides/cpc-vs-cpm/): Comparez CPC et CPM, découvrez quand les utiliser, calculez les coûts à partir du CTR et le CPC maximal. Exemples de campagnes, cas réels et liste de contrôle.
 - [Comment améliorer le taux de conversion : 7 étapes pratiques](https://sellbetterai.com/fr/guides/comment-ameliorer-le-taux-de-conversion/): Améliorez le taux de conversion en sept étapes CRO : mesure des conversions, analyse du tunnel, correction des obstacles UX, tests et suivi de la rentabilité.

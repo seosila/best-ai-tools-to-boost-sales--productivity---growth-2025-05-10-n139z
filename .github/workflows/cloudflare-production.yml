@@ -29,6 +29,7 @@ jobs:
         run: |
           node scripts/check-category-page-consistency.cjs
           node scripts/check-profile-template.cjs
+          python3 scripts/sync-guide-titles.py
           node scripts/build-cloudflare.cjs
           node scripts/test-analytics.cjs
           node scripts/test-cloudflare.mjs
