@@ -387,3 +387,12 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [AI Genjutsu (EN)](https://sellbetterai.com/tools/video-ai-tools/ai-genjutsu/): Create short, template-based AI videos from authorized photos for creative social content.
 - [AI Genjutsu (DE)](https://sellbetterai.com/de/ki-video-tools/ai-genjutsu/): Kurze vorlagenbasierte KI-Videos aus autorisierten Fotos für kreative Social-Media-Inhalte erstellen.
 - [AI Genjutsu (FR)](https://sellbetterai.com/fr/outils-ia/outils-video-ia/ai-genjutsu/): Créez des clips IA courts à partir de photos autorisées et de modèles pour des contenus sociaux créatifs.
+- [AppScreenshots (EN)](https://sellbetterai.com/tools/ad-copy-and-creatives-generators/appscreenshots/): Design multilingual App Store and Google Play screenshots with device frames, AI layouts and export presets.
+- [AppScreenshots (DE)](https://sellbetterai.com/de/ki-werbemittel/appscreenshots/): Mehrsprachige App-Store- und Google-Play-Screenshots mit Geräterahmen, KI-Layouts und Exportvorgaben gestalten.
+- [AppScreenshots (FR)](https://sellbetterai.com/fr/outils-ia/creation-publicitaire-ia/appscreenshots/): Créez des captures multilingues pour l’App Store et Google Play avec cadres d’appareils, mises en page IA et formats d’export.
+- [Song in Frames (EN)](https://sellbetterai.com/tools/video-ai-tools/song-in-frames/): Turn English songs into timed lyric videos and two vertical promotional clips with an online editor.
+- [Song in Frames (DE)](https://sellbetterai.com/de/ki-video-tools/song-in-frames/): Englische Songs in synchronisierte Lyric-Videos und zwei vertikale Promo-Clips umwandeln.
+- [Song in Frames (FR)](https://sellbetterai.com/fr/outils-ia/outils-video-ia/song-in-frames/): Transformez des chansons anglaises en vidéos de paroles synchronisées et deux clips promotionnels verticaux.
+- [PresellKit (EN)](https://sellbetterai.com/tools/landing-page-builders/presellkit/): Create AI-assisted ecommerce pre-sell pages from product information and export independent HTML files.
+- [PresellKit (DE)](https://sellbetterai.com/de/landingpage-tools/presellkit/): KI-gestützte E-Commerce-Presell-Seiten aus Produktinformationen erstellen und als unabhängige HTML-Dateien exportieren.
+- [PresellKit (FR)](https://sellbetterai.com/fr/outils-ia/creation-landing-pages/presellkit/): Créez des pages de prévente e-commerce assistées par IA depuis vos données produit et exportez des fichiers HTML indépendants.

@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sellbetterai.com/</loc>
-  <lastmod>2026-12-15</lastmod></url>
+  <lastmod>2026-12-20</lastmod></url>
   <url>
     <loc>https://sellbetterai.com/tools.html</loc>
-  <lastmod>2026-12-15</lastmod></url>
+  <lastmod>2026-12-20</lastmod></url>
   <url>
     <loc>https://sellbetterai.com/tools/chatbots-and-virtual-agents/</loc>
   </url>
@@ -132,10 +132,10 @@
   </url>
   <url>
     <loc>https://sellbetterai.com/tools/ad-copy-and-creatives-generators/</loc>
-  </url>
+  <lastmod>2026-12-20</lastmod></url>
   <url>
     <loc>https://sellbetterai.com/tools/landing-page-builders/</loc>
-  </url>
+  <lastmod>2026-12-20</lastmod></url>
   <url>
     <loc>https://sellbetterai.com/tools/landing-page-builders/unbounce/</loc>
   </url>
@@ -207,7 +207,7 @@
   </url>
   <url>
     <loc>https://sellbetterai.com/tools/video-ai-tools/</loc>
-  <lastmod>2026-12-14</lastmod></url>
+  <lastmod>2026-12-20</lastmod></url>
   <url>
     <loc>https://sellbetterai.com/tools/video-ai-tools/runway/</loc>
   <lastmod>2026-12-14</lastmod></url>
@@ -321,4 +321,7 @@
   <url><loc>https://sellbetterai.com/tools/ad-copy-and-creatives-generators/xdreality/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sellbetterai.com/tools/social-media-ai-tools/similartube/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://sellbetterai.com/tools/video-ai-tools/ai-genjutsu/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://sellbetterai.com/tools/ad-copy-and-creatives-generators/appscreenshots/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://sellbetterai.com/tools/video-ai-tools/song-in-frames/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://sellbetterai.com/tools/landing-page-builders/presellkit/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

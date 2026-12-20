@@ -92,7 +92,8 @@
             "adcreative-ai",
             "canva-magic-studio",
             "admakeai",
-            "xdreality"
+            "xdreality",
+            "appscreenshots"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -180,7 +181,8 @@
             "unbounce",
             "instapage",
             "leadpages",
-            "zoer"
+            "zoer",
+            "presellkit"
           ],
           "localePaths": {
             "en": "/tools/landing-page-builders/",
@@ -199,7 +201,8 @@
             "heygen",
             "imgai",
             "allvideoai",
-            "ai-genjutsu"
+            "ai-genjutsu",
+            "song-in-frames"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",

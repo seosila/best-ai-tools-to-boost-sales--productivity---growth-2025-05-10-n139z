@@ -13,6 +13,9 @@ rows.push(["/tools/social-media-ai-tools/similartube/","/de/social-media-tools/s
 rows.push(["/tools/video-ai-tools/ai-genjutsu/","/de/ki-video-tools/ai-genjutsu/","/fr/outils-ia/outils-video-ia/ai-genjutsu/"]);
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const routes=p=>new Set([...read(p).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]));
+rows.push(["/tools/ad-copy-and-creatives-generators/appscreenshots/","/de/ki-werbemittel/appscreenshots/","/fr/outils-ia/creation-publicitaire-ia/appscreenshots/"]);
+rows.push(["/tools/video-ai-tools/song-in-frames/","/de/ki-video-tools/song-in-frames/","/fr/outils-ia/outils-video-ia/song-in-frames/"]);
+rows.push(["/tools/landing-page-builders/presellkit/","/de/landingpage-tools/presellkit/","/fr/outils-ia/creation-landing-pages/presellkit/"]);
 const sitemaps=['sitemap.xml','de/sitemap.xml','fr/sitemap.xml'].map(routes);
 const all=sitemaps.flatMap(s=>[...s]);assert.equal(all.length,new Set(all).size);assert.equal(sitemaps[2].size,rows.length);
 const file=u=>u.endsWith('/')?u.slice(1)+'index.html':u.slice(1);
