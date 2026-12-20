@@ -77,6 +77,16 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [AllVideoAI](https://sellbetterai.com/tools/video-ai-tools/allvideoai/): Multi-model video generation from text, images and reference footage.
 
 ## Guides and comparisons
+- [KI-Tools für kleine Unternehmen: 5 Arbeitsabläufe, die Zeit sparen können](https://sellbetterai.com/de/ratgeber/ki-tools-zeit-sparen-kleine-unternehmen/)
+- [AI Tools for Small Businesses: 5 Workflows to Save Time](https://sellbetterai.com/blog/ai-tools-that-save-time-small-business.html)
+- [KI-Tools für B2B-Leadgenerierung und Unternehmensrecherche](https://sellbetterai.com/de/ratgeber/ki-leadgenerierung-unternehmensrecherche/)
+- [AI Sales Prospecting Tools and Company Research: A Practical Guide](https://sellbetterai.com/blog/ai-sales-prospecting-company-research.html)
+- [Tidio vs. Gorgias: KI-Kundenservice für Onlineshops im Vergleich](https://sellbetterai.com/de/ratgeber/tidio-vs-gorgias/)
+- [Tidio vs Gorgias: Which AI Customer Support Tool Fits Your Store?](https://sellbetterai.com/blog/tidio-vs-gorgias.html)
+- [Apollo vs. Clay: Welche Software für B2B-Prospecting passt zu Ihnen?](https://sellbetterai.com/de/ratgeber/apollo-vs-clay/)
+- [Apollo vs Clay: Which Sales Prospecting Tool Fits Your Team?](https://sellbetterai.com/blog/apollo-vs-clay.html)
+- [Clay vs. Lusha: Welche Lösung für B2B-Prospecting?](https://sellbetterai.com/de/ratgeber/clay-vs-lusha/)
+- [Clay vs Lusha: Which B2B Prospecting Tool Fits Your Workflow?](https://sellbetterai.com/blog/clay-vs-lusha.html)
 - [Klaviyo vs. Omnisend: E-Mail-Automatisierung für Onlineshops](https://sellbetterai.com/de/ratgeber/klaviyo-vs-omnisend/)
 - [Klaviyo vs Omnisend: Email Automation for Ecommerce](https://sellbetterai.com/blog/klaviyo-vs-omnisend.html)
 - [Surfer-SEO-Alternativen: Frase, NEURONwriter und Semrush](https://sellbetterai.com/de/ratgeber/surfer-seo-alternativen/)
