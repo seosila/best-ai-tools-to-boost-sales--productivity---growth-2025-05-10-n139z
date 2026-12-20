@@ -20,3 +20,6 @@
 - Use [the mandatory tool profile template rule](docs/tool-profile-template-rule.md), canonical English ChatGPT profile and shared profile stylesheet for every new tool and every approved profile migration. EN/DE/FR must be built together; preserve existing URLs and verify identical component structure and equivalent meaning.
 - Obtain explicit owner decisions on package, Featured placement/duration and link treatment. Default nofollow; qualify compensated links as sponsored/nofollow; independent editorial follow only as an approved exact allowlist exception. Never assume a package alone grants a followed link.
 - Run `node scripts/check-profile-template.cjs`; only explicitly grandfathered existing legacy profiles may retain old markup, until migrated. Never add new listings to the legacy list.
+
+## Production SEO release gate
+- Build with `node scripts/build-cloudflare.cjs` and run `python3 scripts/audit-seo.py`. Keep localized titles, descriptions, social metadata, structured data, canonical/hreflang, internal links and image attributes valid. `scripts/seo-html.cjs` normalizes production metadata; preserve its rules or migrate them into the source templates deliberately. Fix blocking audit findings before release. Length recommendations and optional relevant article images are not indexing requirements.

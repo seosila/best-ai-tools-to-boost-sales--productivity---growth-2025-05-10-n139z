@@ -29,6 +29,9 @@ for(const name of ["sitemap.xml","de/sitemap.xml","fr/sitemap.xml"]){
 const redirected=await call("/de?ref=qa");
 assert.equal(redirected.status,308);
 assert.equal(redirected.headers.get("location"),origin+"/de/?ref=qa");
+const blogRedirect=await call("/blog.html?ref=qa");
+assert.equal(blogRedirect.status,308);
+assert.equal(blogRedirect.headers.get("location"),origin+"/blog/?ref=qa");
 for(const p of ["/not-a-page-qa","/README.md","/CNAME","/cloudflare/worker.mjs","/scripts/check_shared_shell.py","/wrangler.jsonc","/contact"]){
   assert.equal((await call(p)).status,404,p);
 }

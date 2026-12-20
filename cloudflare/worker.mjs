@@ -14,6 +14,10 @@ export default {
       return new Response("Method Not Allowed", {status:405, headers:{"Allow":"GET, HEAD","X-Robots-Tag":"noindex"}});
     }
     const url = new URL(request.url);
+    if (url.pathname === "/blog.html") {
+      url.pathname = "/blog/";
+      return new Response(null, {status:308, headers:{Location:url.href,"X-Robots-Tag":"noindex"}});
+    }
     const getAsset = path => {
       const target = new URL(request.url);
       target.pathname = path;
