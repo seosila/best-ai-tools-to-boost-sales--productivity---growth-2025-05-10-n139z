@@ -77,6 +77,10 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [AllVideoAI](https://sellbetterai.com/tools/video-ai-tools/allvideoai/): Multi-model video generation from text, images and reference footage.
 
 ## Guides and comparisons
+- [Klaviyo vs. Omnisend: E-Mail-Automatisierung für Onlineshops](https://sellbetterai.com/de/ratgeber/klaviyo-vs-omnisend/)
+- [Klaviyo vs Omnisend: Email Automation for Ecommerce](https://sellbetterai.com/blog/klaviyo-vs-omnisend.html)
+- [Surfer-SEO-Alternativen: Frase, NEURONwriter und Semrush](https://sellbetterai.com/de/ratgeber/surfer-seo-alternativen/)
+- [Surfer SEO Alternatives: Frase, NEURONwriter and Semrush](https://sellbetterai.com/blog/surfer-seo-alternatives.html)
 - [Screaming Frog-Alternativen: Sitebulb und Semrush im SEO-Audit](https://sellbetterai.com/de/ratgeber/screaming-frog-alternativen/)
 - [Screaming Frog Alternatives: Sitebulb vs Semrush for SEO Audits](https://sellbetterai.com/blog/screaming-frog-alternatives.html)
 - [KI-Produktvideo- und Werbevideo-Generatoren: Der Vergleich](https://sellbetterai.com/de/ratgeber/ki-produktvideo-generatoren/)
