@@ -77,6 +77,12 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [AllVideoAI](https://sellbetterai.com/tools/video-ai-tools/allvideoai/): Multi-model video generation from text, images and reference footage.
 
 ## Guides and comparisons
+- [KI-Tools für Onlineshops: Welche Software lohnt sich?](https://sellbetterai.com/de/ratgeber/ki-tools-onlineshop-kaufberatung/)
+- [KI-Kundenservice-Tools: Welche Plattform passt zu Ihrem Unternehmen?](https://sellbetterai.com/de/ratgeber/ki-kundenservice-tools-vergleich/)
+- [AdCreative.ai vs. Canva Magic Studio: KI-Tools für Werbemittel](https://sellbetterai.com/de/ratgeber/adcreative-ai-vs-canva/)
+- [Jasper vs. Copy.ai: KI für Marketing-Content oder Go-to-Market-Prozesse?](https://sellbetterai.com/de/ratgeber/jasper-vs-copy-ai/)
+- [KI-Marketing-Tools für kleine Unternehmen: So treffen Sie die richtige Wahl](https://sellbetterai.com/de/ratgeber/ki-marketing-tools-kleine-unternehmen/)
+- [AI Marketing Tools for Small Businesses: Choose by Workflow](https://sellbetterai.com/blog/ai-marketing-tools-small-business-guide.html)
 - [KI-Tools für kleine Unternehmen: 5 Arbeitsabläufe, die Zeit sparen können](https://sellbetterai.com/de/ratgeber/ki-tools-zeit-sparen-kleine-unternehmen/)
 - [AI Tools for Small Businesses: 5 Workflows to Save Time](https://sellbetterai.com/blog/ai-tools-that-save-time-small-business.html)
 - [KI-Tools für B2B-Leadgenerierung und Unternehmensrecherche](https://sellbetterai.com/de/ratgeber/ki-leadgenerierung-unternehmensrecherche/)
