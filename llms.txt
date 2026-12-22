@@ -20,7 +20,7 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [Kontakt und Korrekturen](https://sellbetterai.com/de/kontakt/): Rückmeldungen und Korrekturhinweise.
 
 - [Accueil en français](https://sellbetterai.com/fr/): Annuaire de logiciels IA et outils marketing gratuits.
-- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 77 fiches et 17 catégories.
+- [Annuaire IA en français](https://sellbetterai.com/fr/outils-ia/): 87 fiches et 17 catégories.
 - [Outils marketing gratuits](https://sellbetterai.com/fr/outils-gratuits/): 12 outils et calculateurs en français.
 
 ## Tool categories
