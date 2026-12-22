@@ -396,3 +396,14 @@ The site publishes editorial tool profiles, software comparisons and original br
 - [PresellKit (EN)](https://sellbetterai.com/tools/landing-page-builders/presellkit/): Create AI-assisted ecommerce pre-sell pages from product information and export independent HTML files.
 - [PresellKit (DE)](https://sellbetterai.com/de/landingpage-tools/presellkit/): KI-gestützte E-Commerce-Presell-Seiten aus Produktinformationen erstellen und als unabhängige HTML-Dateien exportieren.
 - [PresellKit (FR)](https://sellbetterai.com/fr/outils-ia/creation-landing-pages/presellkit/): Créez des pages de prévente e-commerce assistées par IA depuis vos données produit et exportez des fichiers HTML indépendants.
+
+
+## New tool profiles — December 22, 2026
+
+- [AutonomySEO](https://sellbetterai.com/tools/seo-ai-tools/autonomyseo/): Automate SEO audits, content planning and supported site changes for traditional and AI search. [DE](https://sellbetterai.com/de/ki-seo-tools/autonomyseo/) · [FR](https://sellbetterai.com/fr/outils-ia/outils-seo-ia/autonomyseo/).
+- [iLoveUsers](https://sellbetterai.com/tools/sales-ai-tools/iloveusers/): Find and verify business contact details, enrich spreadsheets and connect data workflows to AI agents. [DE](https://sellbetterai.com/de/ki-vertriebstools/iloveusers/) · [FR](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/iloveusers/).
+- [AgentReel](https://sellbetterai.com/tools/video-ai-tools/agentreel/): Turn scripts and existing footage into edited marketing videos with captions, voiceover and short clips. [DE](https://sellbetterai.com/de/ki-video-tools/agentreel/) · [FR](https://sellbetterai.com/fr/outils-ia/outils-video-ia/agentreel/).
+- [iMini AI](https://sellbetterai.com/tools/ad-copy-and-creatives-generators/imini-ai/): Create and iterate on image, video and design concepts with AI creative agents and multiple model options. [DE](https://sellbetterai.com/de/ki-werbemittel/imini-ai/) · [FR](https://sellbetterai.com/fr/outils-ia/creation-publicitaire-ia/imini-ai/).
+- [Speech Notes](https://sellbetterai.com/tools/sales-ai-tools/speech-notes/): Turn meetings, interviews and recordings into editable, searchable text and exportable transcripts. [DE](https://sellbetterai.com/de/ki-vertriebstools/speech-notes/) · [FR](https://sellbetterai.com/fr/outils-ia/outils-ia-vente/speech-notes/).
+- [Fine Voice](https://sellbetterai.com/tools/video-ai-tools/fine-voice/): Generate narration from scripts, design original voices and clone voices with explicit authorization. [DE](https://sellbetterai.com/de/ki-video-tools/fine-voice/) · [FR](https://sellbetterai.com/fr/outils-ia/outils-video-ia/fine-voice/).
+- [HappyWan](https://sellbetterai.com/tools/video-ai-tools/happywan/): Generate draft marketing videos from prompts, still images and reference media with optional synchronized audio. [DE](https://sellbetterai.com/de/ki-video-tools/happywan/) · [FR](https://sellbetterai.com/fr/outils-ia/outils-video-ia/happywan/).

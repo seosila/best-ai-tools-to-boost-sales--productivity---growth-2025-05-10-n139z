@@ -23,7 +23,9 @@
             "fullenrich",
             "revenue-scout",
             "questry-ai",
-            "whispertranscribe"
+            "whispertranscribe",
+            "iloveusers",
+            "speech-notes"
           ],
           "localePaths": {
             "en": "/tools/sales-ai-tools/",
@@ -93,7 +95,8 @@
             "canva-magic-studio",
             "admakeai",
             "xdreality",
-            "appscreenshots"
+            "appscreenshots",
+            "imini-ai"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -128,7 +131,8 @@
             "sitebulb",
             "frase",
             "neuronwriter",
-            "akii"
+            "akii",
+            "autonomyseo"
           ],
           "localePaths": {
             "en": "/tools/seo-ai-tools/",
@@ -171,6 +175,12 @@
             "peec-ai",
             "otterly-ai",
             "profound"
+          ],
+          "secondaryProfiles": [
+            {
+              "path": "/tools/seo-ai-tools/autonomyseo/",
+              "position": 4
+            }
           ]
         },
         {
@@ -202,7 +212,10 @@
             "imgai",
             "allvideoai",
             "ai-genjutsu",
-            "song-in-frames"
+            "song-in-frames",
+            "agentreel",
+            "fine-voice",
+            "happywan"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",

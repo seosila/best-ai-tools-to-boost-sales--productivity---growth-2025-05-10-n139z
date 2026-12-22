@@ -16,6 +16,13 @@ const routes=p=>new Set([...read(p).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 rows.push(["/tools/ad-copy-and-creatives-generators/appscreenshots/","/de/ki-werbemittel/appscreenshots/","/fr/outils-ia/creation-publicitaire-ia/appscreenshots/"]);
 rows.push(["/tools/video-ai-tools/song-in-frames/","/de/ki-video-tools/song-in-frames/","/fr/outils-ia/outils-video-ia/song-in-frames/"]);
 rows.push(["/tools/landing-page-builders/presellkit/","/de/landingpage-tools/presellkit/","/fr/outils-ia/creation-landing-pages/presellkit/"]);
+rows.push(["/tools/seo-ai-tools/autonomyseo/","/de/ki-seo-tools/autonomyseo/","/fr/outils-ia/outils-seo-ia/autonomyseo/"]);
+rows.push(["/tools/sales-ai-tools/iloveusers/","/de/ki-vertriebstools/iloveusers/","/fr/outils-ia/outils-ia-vente/iloveusers/"]);
+rows.push(["/tools/video-ai-tools/agentreel/","/de/ki-video-tools/agentreel/","/fr/outils-ia/outils-video-ia/agentreel/"]);
+rows.push(["/tools/ad-copy-and-creatives-generators/imini-ai/","/de/ki-werbemittel/imini-ai/","/fr/outils-ia/creation-publicitaire-ia/imini-ai/"]);
+rows.push(["/tools/sales-ai-tools/speech-notes/","/de/ki-vertriebstools/speech-notes/","/fr/outils-ia/outils-ia-vente/speech-notes/"]);
+rows.push(["/tools/video-ai-tools/fine-voice/","/de/ki-video-tools/fine-voice/","/fr/outils-ia/outils-video-ia/fine-voice/"]);
+rows.push(["/tools/video-ai-tools/happywan/","/de/ki-video-tools/happywan/","/fr/outils-ia/outils-video-ia/happywan/"]);
 const sitemaps=['sitemap.xml','de/sitemap.xml','fr/sitemap.xml'].map(routes);
 const all=sitemaps.flatMap(s=>[...s]);assert.equal(all.length,new Set(all).size);assert.equal(sitemaps[2].size,rows.length);
 const file=u=>u.endsWith('/')?u.slice(1)+'index.html':u.slice(1);

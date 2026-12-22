@@ -690,6 +690,76 @@
         100
       ],
       "bytes": 13875
+    },
+    "autonomyseo": {
+      "name": "AutonomySEO",
+      "source": "https://media.base44.com/images/public/69f3593eead6079dd61c0b64/aa16fabbf_ChatGPTImageJun16202607_38_21PM12.png",
+      "method": "Official website brand image or favicon, local copy",
+      "retrieved": "2026-12-22",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "iloveusers": {
+      "name": "iLoveUsers",
+      "source": "https://iloveusers.com/favicon.svg",
+      "method": "Official website brand image or favicon, local copy",
+      "retrieved": "2026-12-22",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "agentreel": {
+      "name": "AgentReel",
+      "source": "https://agentreel.ai/logo.svg",
+      "method": "Official website brand image or favicon, local copy",
+      "retrieved": "2026-12-22",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "imini-ai": {
+      "name": "iMini AI",
+      "source": "https://imini.com/favicon.ico",
+      "method": "Official website brand image or favicon, local copy",
+      "retrieved": "2026-12-22",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "speech-notes": {
+      "name": "Speech Notes",
+      "source": "https://speechnotes.org/logo-40.webp",
+      "method": "Official website brand image or favicon, local copy",
+      "retrieved": "2026-12-22",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "fine-voice": {
+      "name": "Fine Voice",
+      "source": "https://finevoice.org/logo.png",
+      "method": "Official website brand image or favicon, local copy",
+      "retrieved": "2026-12-22",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "happywan": {
+      "name": "HappyWan",
+      "source": "https://happywanai.art/logo.webp",
+      "method": "Official website brand image or favicon, local copy",
+      "retrieved": "2026-12-22",
+      "size": [
+        256,
+        256
+      ]
     }
   }
 }
