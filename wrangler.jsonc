@@ -10,5 +10,23 @@
     "html_handling": "none",
     "not_found_handling": "none",
     "run_worker_first": true
-  }
+  },
+  "vars": {
+    "FORM_EMAIL_FROM": "intake@forms.sellbetterai.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "FORMS_DB",
+      "database_name": "sellbetterai-forms-preview",
+      "database_id": "94a7c2f7-919c-4e5f-b93d-d2518e576ba9"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": [
+        "intake@forms.sellbetterai.com"
+      ]
+    }
+  ]
 }

@@ -1,3 +1,4 @@
+import {handleForms} from "./forms.mjs";
 // Preview only: preserve canonical paths without automatic HTML redirects.
 async function routeAsset(path, fetchAsset){
   if(path.endsWith("/"))return {response:await fetchAsset(path+"index.html")};
@@ -10,6 +11,7 @@ async function routeAsset(path, fetchAsset){
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname.startsWith("/api/forms/")) return handleForms(request,env);
     if (!["GET", "HEAD"].includes(request.method)) {
       return new Response("Method Not Allowed", {status:405, headers:{"Allow":"GET, HEAD","X-Robots-Tag":"noindex"}});
     }

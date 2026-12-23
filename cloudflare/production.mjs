@@ -11,7 +11,7 @@ export default {
     }
 
     const result = await stagingWorker.fetch(request, env);
-    if (result.status !== 200 && result.status !== 308) return result;
+    if (new URL(request.url).pathname.startsWith("/api/forms/") || (result.status !== 200 && result.status !== 308)) return result;
 
     const headers = new Headers(result.headers);
     headers.delete("X-Robots-Tag");
