@@ -23,6 +23,15 @@ rows.push(["/tools/ad-copy-and-creatives-generators/imini-ai/","/de/ki-werbemitt
 rows.push(["/tools/sales-ai-tools/speech-notes/","/de/ki-vertriebstools/speech-notes/","/fr/outils-ia/outils-ia-vente/speech-notes/"]);
 rows.push(["/tools/video-ai-tools/fine-voice/","/de/ki-video-tools/fine-voice/","/fr/outils-ia/outils-video-ia/fine-voice/"]);
 rows.push(["/tools/video-ai-tools/happywan/","/de/ki-video-tools/happywan/","/fr/outils-ia/outils-video-ia/happywan/"]);
+rows.push(["/tools/seo-ai-tools/geordy/","/de/ki-seo-tools/geordy/","/fr/outils-ia/outils-seo-ia/geordy/"]);
+rows.push(["/tools/chatbots-and-virtual-agents/skyvern/","/de/ki-assistenten/skyvern/","/fr/outils-ia/assistants-ia/skyvern/"]);
+rows.push(["/tools/ai-crms-and-assistants/leader-ai-crm/","/de/crm-und-vertriebsautomatisierung/leader-ai-crm/","/fr/outils-ia/crm-automatisation-vente/leader-ai-crm/"]);
+rows.push(["/tools/chatbots-and-virtual-agents/pharen-hub/","/de/ki-assistenten/pharen-hub/","/fr/outils-ia/assistants-ia/pharen-hub/"]);
+rows.push(["/tools/chatbots-and-virtual-agents/fillit/","/de/ki-assistenten/fillit/","/fr/outils-ia/assistants-ia/fillit/"]);
+rows.push(["/tools/ad-copy-and-creatives-generators/image2image/","/de/ki-werbemittel/image2image/","/fr/outils-ia/creation-publicitaire-ia/image2image/"]);
+rows.push(["/tools/video-ai-tools/text-to-video/","/de/ki-video-tools/text-to-video/","/fr/outils-ia/outils-video-ia/text-to-video/"]);
+rows.push(["/tools/video-ai-tools/omni-video/","/de/ki-video-tools/omni-video/","/fr/outils-ia/outils-video-ia/omni-video/"]);
+rows.push(["/tools/ad-copy-and-creatives-generators/sam-3d/","/de/ki-werbemittel/sam-3d/","/fr/outils-ia/creation-publicitaire-ia/sam-3d/"]);
 const sitemaps=['sitemap.xml','de/sitemap.xml','fr/sitemap.xml'].map(routes);
 const all=sitemaps.flatMap(s=>[...s]);assert.equal(all.length,new Set(all).size);assert.equal(sitemaps[2].size,rows.length);
 const file=u=>u.endsWith('/')?u.slice(1)+'index.html':u.slice(1);
