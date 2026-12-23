@@ -18,3 +18,9 @@ Official product identity assets used in editorial listings. These entries do no
 - SimilarTube: https://www.similartube.co/icon.png (official site icon; checked 2026-12-19). Submitted official video: https://youtu.be/hdn0Pa6ksg0 (verified official channel via YouTube oEmbed). No gallery provided.
 
 - AI Genjutsu: https://aigenjutsu.io/apple-touch-icon.png (official site icon; checked 2026-12-19). No submitted gallery or video.
+
+- Geordy (2026-12-23): submitted official documentation (https://geordy.ai/docs), example-data demo (https://geordy.ai/dashboard?dev=1&prop=example.com), and product screenshot links (overview, pages-files, bot-visits, answers, agents under https://geordy.ai/assets/screens/). Linked as official sources; not copied pending explicit republication permission.
+- Skyvern: submitted official documentation https://www.skyvern.com/docs, linked.
+- Pharen Hub: official provider case study https://pharen.de/en/case-studies/jagrati-abroad/, linked.
+- Omni Video: official provider demonstration https://omni-video.com/#omni-video, linked.
+- LEADer AI CRM, Fillit, Image2Image, Text to Video and SAM 3D: no additional authorized gallery or video supplied; official logos already in assets/logos/brands/.
