@@ -18,3 +18,20 @@ The locally stored marks below are served by the referenced companies' official 
 Each logo frame also contains its original text fallback. If an image fails to load, the broken image element is removed and the fallback remains visible. The image itself is decorative (`alt=""`) because the adjacent product name already identifies the listing.
 
 The shared `.tool-logo-frame` in `assets/css/tool-logos.css` supplies consistent dimensions and uses `object-fit: contain` so each original image ratio is preserved.
+
+
+## New listings — 2026-12-23
+
+For each new tool listing, use the original official product logo, store it locally under `assets/logos/brands/`, use the same asset in EN/DE/FR category cards, profiles and SoftwareApplication structured data, and record the official source. Do not substitute a generic illustration or generate a replacement logo. If the original cannot be verified, hold the listing for review.
+
+| Tool | Local asset | Official source | Source type | Checked | Usage notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Geordy | `brands/geordy.png` | https://geordy.ai/assets/geordy-mark.png | Official website header or brand mark | 2026-12-23 | Original file preserved. Directory identification only; brand permission not verified. |
+| Skyvern | `brands/skyvern.webp` | https://www.skyvern.com/assets/skyvern_logo_1771906986071-DuXGnKbv.webp | Official website header or brand mark | 2026-12-23 | Original file preserved. Directory identification only; brand permission not verified. |
+| LEADer AI CRM | `brands/leader-ai-crm.svg` | https://leader.net/wp-content/uploads/2021/07/logo.svg | Official website header or brand mark | 2026-12-23 | Original file preserved. Directory identification only; brand permission not verified. |
+| Pharen Hub | `brands/pharen-hub.svg` | https://hub.pharen.de/assets/full-logo-black.svg | Official website header or brand mark | 2026-12-23 | Original file preserved. Directory identification only; brand permission not verified. |
+| Fillit | `brands/fillit.png` | https://media.base44.com/images/public/6a072731550f45c5296e877b/022eab979__FillitLogo-Photoroom.png | Official website header or brand mark | 2026-12-23 | Proportionally resized PNG; original mark preserved. Directory identification only; brand permission not verified. |
+| Image2Image | `brands/image2image.webp` | https://image2image.app/logo.webp | Official website header or brand mark | 2026-12-23 | Original file preserved. Directory identification only; brand permission not verified. |
+| Text to Video | `brands/text-to-video.png` | https://texttovideo.com/logo.png | Official website header or brand mark | 2026-12-23 | Proportionally resized PNG; original mark preserved. Directory identification only; brand permission not verified. |
+| Omni Video | `brands/omni-video.webp` | https://omni-video.com/logo-128.webp | Official website header or brand mark | 2026-12-23 | Original file preserved. Directory identification only; brand permission not verified. |
+| SAM 3D | `brands/sam-3d.png` | https://sam-3d.com/logo-dark.png | Official website header or brand mark | 2026-12-23 | Proportionally resized PNG; original mark preserved. Directory identification only; brand permission not verified. |
