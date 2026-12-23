@@ -25,7 +25,8 @@
             "questry-ai",
             "whispertranscribe",
             "iloveusers",
-            "speech-notes"
+            "speech-notes",
+            "shopblips-mcp"
           ],
           "localePaths": {
             "en": "/tools/sales-ai-tools/",
@@ -99,7 +100,8 @@
             "appscreenshots",
             "imini-ai",
             "image2image",
-            "sam-3d"
+            "sam-3d",
+            "nano-banana-3-studio"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -221,7 +223,9 @@
             "fine-voice",
             "happywan",
             "text-to-video",
-            "omni-video"
+            "omni-video",
+            "lyricviz",
+            "whisper-web"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",

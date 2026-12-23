@@ -24,3 +24,8 @@ Official product identity assets used in editorial listings. These entries do no
 - Pharen Hub: official provider case study https://pharen.de/en/case-studies/jagrati-abroad/, linked.
 - Omni Video: official provider demonstration https://omni-video.com/#omni-video, linked.
 - LEADer AI CRM, Fillit, Image2Image, Text to Video and SAM 3D: no additional authorized gallery or video supplied; official logos already in assets/logos/brands/.
+
+- Shopblips MCP: https://shopblips.com/assets/shopblips-city/wordmark-orange-motion.svg (official header logo), verified 2026-12-23. Submitted MCP documentation and free sample linked.
+- LyricViz: https://lyricviz.com/logo.webp (official header logo), verified 2026-12-23. Built-in demo linked and preview controls tested. No screenshot copied.
+- Whisper Web: https://whisperweb.art/logo.svg (official header logo), verified 2026-12-23. Provider workspace linked.
+- Nano Banana 3 Studio: https://nanabanana3.com/logo.png (independent website's official header logo, not Google's brand asset), verified 2026-12-23. Submitted provider showcases linked; no images republished. Explicit independent identity and official Google announcement linked.
