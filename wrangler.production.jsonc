@@ -9,6 +9,26 @@
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "none",
-    "run_worker_first": false
-  }
+    "run_worker_first": [
+      "/api/forms/*"
+    ]
+  },
+  "vars": {
+    "FORM_EMAIL_FROM": "intake@forms.sellbetterai.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "FORMS_DB",
+      "database_name": "sellbetterai-forms",
+      "database_id": "7a832c2f-6837-4c21-9374-f8ed9694e910"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": [
+        "intake@forms.sellbetterai.com"
+      ]
+    }
+  ]
 }

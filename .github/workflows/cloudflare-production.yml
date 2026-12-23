@@ -25,6 +25,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Build and verify public files
         run: |
           node scripts/check-category-page-consistency.cjs
@@ -39,6 +42,7 @@ jobs:
           node scripts/test-french-tools-wave2.cjs
           node scripts/test-free-tools.js
           node scripts/test-commercial.cjs
+          node --test tests/forms.test.mjs
           node scripts/test-outbound-links.cjs
           python3 scripts/audit-outbound-links.py
       - name: Publish the production Worker

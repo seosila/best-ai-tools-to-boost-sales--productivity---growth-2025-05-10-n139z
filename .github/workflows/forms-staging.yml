@@ -1,0 +1,49 @@
+name: Verify Cloudflare forms staging
+on:
+  push:
+    branches: [feature/sellbetterai-forms]
+permissions:
+  contents: read
+concurrency: sellbetterai-forms-preview
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: sellbetterai-cloudflare-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and verify
+        run: |
+          node scripts/build-cloudflare.cjs
+          node scripts/test-commercial.cjs
+          node scripts/test-cloudflare.mjs
+          node --test tests/forms.test.mjs
+      - name: Deploy only the isolated preview Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 94f86c75d0f67b96fa6408ee97426f93
+        run: |
+          npx --yes wrangler@4.173.1 deploy --config wrangler.jsonc
+      - name: Check six preview pages and send one synthetic test
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, json, uuid
+          base='https://sellbetterai-preview.seosila8.workers.dev'
+          paths={'submit.html':'en/submit','de/tool-einreichen/':'de/submit','fr/proposer-un-outil/':'fr/submit','contact.html':'en/contact','de/kontakt/':'de/contact','fr/contact/':'fr/contact'}
+          for path, endpoint in paths.items():
+              with urllib.request.urlopen(base+'/'+path,timeout=30) as r:
+                  assert r.status==200
+                  assert 'noindex' in r.headers.get('X-Robots-Tag','')
+                  assert ('action="/api/forms/'+endpoint+'"') in r.read().decode()
+          fields={'name':'SellBetterAI staging QA','email':'preview@example.invalid','message':'SYNTHETIC STAGING TEST — no customer request.','privacy_acknowledged':'yes','subject':'General inquiry'}
+          req=urllib.request.Request(base+'/api/forms/en/contact',data=urllib.parse.urlencode(fields).encode(),headers={'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              result=json.load(r)
+              assert r.status==200 and result.get('ok') is True,result
+              print('Staging test submission saved:',result['id'])
+          PY
