@@ -135,5 +135,33 @@ for(const l of locales){
     }
   }
 }
+
+ // Cross-surface catalog integrity: every published profile must be discoverable,
+ // even without JavaScript on the directory counters.
+let recentReference;
+for(const l of locales){
+  try{
+    const home=read({en:'index.html',de:'de/index.html',fr:'fr/index.html'}[l]);
+    const directory=read({en:'tools.html',de:'de/ki-tools/index.html',fr:'fr/outils-ia/index.html'}[l]);
+    const search=read({en:'search.html',de:'de/suche/index.html',fr:'fr/recherche/index.html'}[l]);
+    for(const [en,p] of primary){
+      const needle=l==='en'?p[l].slice(1):p[l];
+      assert.ok(search.includes(needle),'profile missing from search '+p[l]);
+    }
+    for(const html of [home,directory]){
+      const stat=capture(html,/data-stat="profiles"[^>]*>(\d+)/,'missing static profile count');
+      assert.equal(Number(stat),primary.size,'static profile count');
+    }
+    const recent=capture(home,/<section[^>]*aria-labelledby="recently-added"[^>]*>([\s\S]*?)<\/section>/,'recent tools section');
+    const links=[...new Set(tags(recent,'a').map(a=>a.href).filter(h=>[...primary.values()].some(p=>p[l]===h)))];
+    assert.equal(links.length,4,'four unique recent profiles');
+    const order=links.map(h=>[...primary].find(([en,p])=>p[l]===h)[0]);
+    if(l==='en')recentReference=order;else assert.deepEqual(order,recentReference,'recent locale parity');
+    const schema=JSON.parse(capture(home,/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,'homepage schema'));
+    const list=schema['@graph'].find(n=>n['@id']?.endsWith('#recent'));
+    assert.deepEqual(list.itemListElement.map(n=>n.url),links.map(h=>site+h),'recent schema parity');
+  }catch(e){issues.push(l+' catalog: '+e.message);}
+}
+
 if(issues.length){console.error('FAIL: '+issues.length+' issue(s)\n'+issues.map(x=>'- '+x).join('\n'));process.exitCode=1;}
 else console.log('PASS: '+pages+' category pages, '+categories.length+' categories, '+primary.size+' unique profiles, '+placements+' localized card placements'+(preview?' (preview: profile file existence not checked)':''));
