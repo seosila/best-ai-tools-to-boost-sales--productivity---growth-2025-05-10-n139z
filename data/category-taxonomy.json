@@ -40,7 +40,8 @@
           "primaryProfiles": [
             "hubspot-sales-hub",
             "salesforce-sales-cloud",
-            "technovier-crm"
+            "technovier-crm",
+            "leader-ai-crm"
           ],
           "localePaths": {
             "en": "/tools/ai-crms-and-assistants/",
@@ -96,7 +97,9 @@
             "admakeai",
             "xdreality",
             "appscreenshots",
-            "imini-ai"
+            "imini-ai",
+            "image2image",
+            "sam-3d"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -132,7 +135,8 @@
             "frase",
             "neuronwriter",
             "akii",
-            "autonomyseo"
+            "autonomyseo",
+            "geordy"
           ],
           "localePaths": {
             "en": "/tools/seo-ai-tools/",
@@ -215,7 +219,9 @@
             "song-in-frames",
             "agentreel",
             "fine-voice",
-            "happywan"
+            "happywan",
+            "text-to-video",
+            "omni-video"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",
@@ -332,7 +338,10 @@
             "xiaolan-blue",
             "whisper-notes",
             "whisperinput",
-            "tts-studio-ai"
+            "tts-studio-ai",
+            "skyvern",
+            "pharen-hub",
+            "fillit"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",
