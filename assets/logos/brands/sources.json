@@ -760,6 +760,16 @@
         256,
         256
       ]
+    },
+    "ai-visibility-audit": {
+      "name": "AI Visibility Audit and llms.txt Generator",
+      "source": "https://bestwebdeveloper.org/wp-content/mu-plugins/bwd-favicon/icon-192.png?v=20261122",
+      "method": "Official publisher brand icon, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        192,
+        192
+      ]
     }
   }
 }
