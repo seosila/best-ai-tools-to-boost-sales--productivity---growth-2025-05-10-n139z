@@ -180,7 +180,8 @@
           "primaryProfiles": [
             "peec-ai",
             "otterly-ai",
-            "profound"
+            "profound",
+            "ai-visibility-audit"
           ],
           "secondaryProfiles": [
             {
