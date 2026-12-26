@@ -27,7 +27,9 @@
             "iloveusers",
             "speech-notes",
             "shopblips-mcp",
-            "startwave"
+            "startwave",
+            "matlack",
+            "promptifi"
           ],
           "localePaths": {
             "en": "/tools/sales-ai-tools/",
@@ -104,7 +106,10 @@
             "image2image",
             "sam-3d",
             "nano-banana-3-studio",
-            "sprites"
+            "sprites",
+            "youyang",
+            "placeme",
+            "zoivu"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -120,7 +125,9 @@
             "predis-ai",
             "buffer",
             "metricool",
-            "similartube"
+            "similartube",
+            "overdrive-lab-agent",
+            "nolyn-influencer-campaign-report"
           ],
           "localePaths": {
             "en": "/tools/social-media-ai-tools/",
@@ -229,7 +236,11 @@
             "text-to-video",
             "omni-video",
             "lyricviz",
-            "whisper-web"
+            "whisper-web",
+            "pepys-transcribe",
+            "animated-gif-generator",
+            "jynno",
+            "ovov-ai"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",
@@ -255,7 +266,8 @@
             "rebuy",
             "prisync",
             "ironfeed",
-            "liftsignals"
+            "liftsignals",
+            "quicksinq"
           ],
           "localePaths": {
             "en": "/tools/ecommerce-ai-tools/",
@@ -298,7 +310,9 @@
             "tidio",
             "intercom-fin",
             "freshdesk",
-            "gorgias"
+            "gorgias",
+            "omnibarta",
+            "offlico-ai-receptionist"
           ],
           "localePaths": {
             "en": "/tools/customer-support-ai/",
@@ -351,7 +365,8 @@
             "skyvern",
             "pharen-hub",
             "fillit",
-            "toolspad"
+            "toolspad",
+            "donezo-inbox"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",
