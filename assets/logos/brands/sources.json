@@ -1020,6 +1020,26 @@
         256,
         256
       ]
+    },
+    "build-my-shop-ai": {
+      "name": "Build My Shop AI",
+      "source": "https://buildmyshopai.com/buildmyshopai-icon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "token-tracker": {
+      "name": "Token Tracker",
+      "source": "https://www.tokentracker.cc/apple-touch-icon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        180,
+        180
+      ]
     }
   }
 }

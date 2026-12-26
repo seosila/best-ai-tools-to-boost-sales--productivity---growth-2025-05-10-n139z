@@ -272,7 +272,8 @@
             "prisync",
             "ironfeed",
             "liftsignals",
-            "quicksinq"
+            "quicksinq",
+            "build-my-shop-ai"
           ],
           "localePaths": {
             "en": "/tools/ecommerce-ai-tools/",
@@ -333,7 +334,8 @@
             "google-analytics-4",
             "mixpanel",
             "amplitude",
-            "notfair"
+            "notfair",
+            "token-tracker"
           ],
           "localePaths": {
             "en": "/tools/analytics-and-insights/",
