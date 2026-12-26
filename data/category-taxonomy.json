@@ -109,7 +109,10 @@
             "sprites",
             "youyang",
             "placeme",
-            "zoivu"
+            "zoivu",
+            "imgs-ai",
+            "picmava",
+            "textilegen"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -127,7 +130,8 @@
             "metricool",
             "similartube",
             "overdrive-lab-agent",
-            "nolyn-influencer-campaign-report"
+            "nolyn-influencer-campaign-report",
+            "vailup"
           ],
           "localePaths": {
             "en": "/tools/social-media-ai-tools/",
@@ -240,7 +244,8 @@
             "pepys-transcribe",
             "animated-gif-generator",
             "jynno",
-            "ovov-ai"
+            "ovov-ai",
+            "jinglelark"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",

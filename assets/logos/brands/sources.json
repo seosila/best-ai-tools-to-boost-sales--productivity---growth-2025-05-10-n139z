@@ -970,6 +970,56 @@
         96,
         96
       ]
+    },
+    "imgs-ai": {
+      "name": "imgs-ai",
+      "source": "https://imgs-ai.com/apple-icon.png?8b37c068f15e4942",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        180,
+        180
+      ]
+    },
+    "picmava": {
+      "name": "Picmava",
+      "source": "https://picmava.com/icon.svg?icon.38ajuxt_7mqbe.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "jinglelark": {
+      "name": "JingleLark",
+      "source": "https://jinglelark.com/apple-touch-icon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        180,
+        180
+      ]
+    },
+    "textilegen": {
+      "name": "TextileGen",
+      "source": "https://textilegen.com/logo.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "vailup": {
+      "name": "VAILUP",
+      "source": "https://vailup.app/assets/vailup-icon-CTivmg0z.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        256,
+        256
+      ]
     }
   }
 }

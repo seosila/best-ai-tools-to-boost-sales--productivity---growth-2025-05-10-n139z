@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="TextileGen">
+  <rect width="512" height="512" rx="112" fill="#F8F7F3"/>
+  <path d="M108 134h296v64H292v190h-72V198H108z" fill="#352F2D"/>
+  <path d="M108 294h112v64H108zm184-96h112v64H292z" fill="#7A2331"/>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Picmava</title>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="#FFF9FA" stroke="#EADFE5" stroke-width="2"/><path fill="#382331" fill-rule="evenodd" d="M17 52V22h7v3c2.2-2.5 5.1-3.9 8.7-3.9 7.7 0 13.1 5.8 13.1 13.3 0 7.7-5.4 13.2-13.1 13.2-3.5 0-6.5-1.3-8.7-3.8V52h-7Zm7-17.6c0 4.1 3 7.1 7.2 7.1 4.1 0 7.1-3 7.1-7.1s-3-7.2-7.1-7.2c-4.2 0-7.2 3.1-7.2 7.2Z"/><path fill="#D92D83" d="M40 12h13v13h-5.5v-7.5H40z"/>
+</svg>
