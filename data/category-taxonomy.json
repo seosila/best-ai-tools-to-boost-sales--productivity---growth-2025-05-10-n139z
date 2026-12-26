@@ -26,7 +26,8 @@
             "whispertranscribe",
             "iloveusers",
             "speech-notes",
-            "shopblips-mcp"
+            "shopblips-mcp",
+            "startwave"
           ],
           "localePaths": {
             "en": "/tools/sales-ai-tools/",
@@ -42,7 +43,8 @@
             "hubspot-sales-hub",
             "salesforce-sales-cloud",
             "technovier-crm",
-            "leader-ai-crm"
+            "leader-ai-crm",
+            "meistercrm"
           ],
           "localePaths": {
             "en": "/tools/ai-crms-and-assistants/",
@@ -101,7 +103,8 @@
             "imini-ai",
             "image2image",
             "sam-3d",
-            "nano-banana-3-studio"
+            "nano-banana-3-studio",
+            "sprites"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -251,7 +254,8 @@
             "klaviyo",
             "rebuy",
             "prisync",
-            "ironfeed"
+            "ironfeed",
+            "liftsignals"
           ],
           "localePaths": {
             "en": "/tools/ecommerce-ai-tools/",
@@ -346,7 +350,8 @@
             "tts-studio-ai",
             "skyvern",
             "pharen-hub",
-            "fillit"
+            "fillit",
+            "toolspad"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",
