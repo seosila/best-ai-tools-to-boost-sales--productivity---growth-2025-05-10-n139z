@@ -2,9 +2,9 @@
 
 **Multilingual AI software directory, free marketing calculators and original research for business users.**
 
-[![Live site](https://img.shields.io/badge/Live-sellbetterai.com-635bce)](https://sellbetterai.com/) [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20DE%20%7C%20FR-475569)](https://sellbetterai.com/) [![Hosting](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-f38020)](https://sellbetterai.com/)
+[![Live site](https://img.shields.io/badge/Live-sellbetterai.com-635bce)](https://sellbetterai.com/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20DE%20%7C%20FR-475569)](https://sellbetterai.com/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) [![Hosting](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-f38020)](https://sellbetterai.com/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery)
 
-[English](https://sellbetterai.com/) · [Deutsch](https://sellbetterai.com/de/) · [Français](https://sellbetterai.com/fr/)
+[English](https://sellbetterai.com/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) · [Deutsch](https://sellbetterai.com/de/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) · [Français](https://sellbetterai.com/fr/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery)
 
 SellBetterAI helps sales, marketing, SEO, ecommerce and business teams discover and compare AI software, understand pricing and product limitations, and calculate campaign performance directly in their browser. The independent directory combines practical business utilities, editorial research, international content architecture, technical SEO, generative engine optimization (GEO) and answer engine optimization (AEO).
 
@@ -26,10 +26,10 @@ There are 77 unique software profiles and 12 distinct free utilities, each avail
 
 | Area | English | German | French |
 | --- | --- | --- | --- |
-| AI tool directory | [Tools](https://sellbetterai.com/tools.html) | [KI-Tools](https://sellbetterai.com/de/ki-tools/) | [Outils IA](https://sellbetterai.com/fr/outils-ia/) |
-| Free tools | [Free Tools](https://sellbetterai.com/free-tools/) | [Kostenlose Tools](https://sellbetterai.com/de/kostenlose-tools/) | [Outils gratuits](https://sellbetterai.com/fr/outils-gratuits/) |
-| Editorial content | [Guides & Insights](https://sellbetterai.com/blog/) | [Ratgeber](https://sellbetterai.com/de/ratgeber/) | [Guides](https://sellbetterai.com/fr/guides/) |
-| Partnerships | [Advertise](https://sellbetterai.com/advertise/) | [Werben](https://sellbetterai.com/de/werben/) | [Publicité](https://sellbetterai.com/fr/publicite/) |
+| AI tool directory | [Tools](https://sellbetterai.com/tools.html?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [KI-Tools](https://sellbetterai.com/de/ki-tools/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [Outils IA](https://sellbetterai.com/fr/outils-ia/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| Free tools | [Free Tools](https://sellbetterai.com/free-tools/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [Kostenlose Tools](https://sellbetterai.com/de/kostenlose-tools/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [Outils gratuits](https://sellbetterai.com/fr/outils-gratuits/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| Editorial content | [Guides & Insights](https://sellbetterai.com/blog/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [Ratgeber](https://sellbetterai.com/de/ratgeber/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [Guides](https://sellbetterai.com/fr/guides/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| Partnerships | [Advertise](https://sellbetterai.com/advertise/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [Werben](https://sellbetterai.com/de/werben/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [Publicité](https://sellbetterai.com/fr/publicite/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
 
 The directory covers sales intelligence, CRM, email outreach, content creation, advertising, social media, SEO, email marketing, GEO, landing pages, video, ecommerce, pricing, customer support, analytics, conversion optimization and business AI assistants. Profiles use a shared editorial template with features, pricing, pros and cons, alternatives, FAQs and related resources where applicable.
 
@@ -39,34 +39,34 @@ All twelve utilities run in the browser without signup, an API key or a metered 
 
 | Tool | Function | German | French |
 | --- | --- | --- | --- |
-| [CPM Calculator](https://sellbetterai.com/free-tools/cpm-calculator/) | Cost per thousand impressions | [DE](https://sellbetterai.com/de/kostenlose-tools/tkp-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpm/) |
-| [CPC Calculator](https://sellbetterai.com/free-tools/cpc-calculator/) | Cost per click and campaign forecasts | [DE](https://sellbetterai.com/de/kostenlose-tools/cpc-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpc/) |
-| [Conversion Rate Calculator](https://sellbetterai.com/free-tools/conversion-rate-calculator/) | Conversions, traffic and conversion rate | [DE](https://sellbetterai.com/de/kostenlose-tools/conversion-rate-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-taux-conversion/) |
-| [CPA Calculator](https://sellbetterai.com/free-tools/cpa-calculator/) | Cost per action or acquisition | [DE](https://sellbetterai.com/de/kostenlose-tools/cpa-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpa/) |
-| [ROAS Calculator](https://sellbetterai.com/free-tools/roas-calculator/) | Return on ad spend and break-even ROAS | [DE](https://sellbetterai.com/de/kostenlose-tools/roas-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-roas/) |
-| [Marketing ROI Calculator](https://sellbetterai.com/free-tools/marketing-roi-calculator/) | Contribution-based marketing ROI | [DE](https://sellbetterai.com/de/kostenlose-tools/marketing-roi-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-roi-marketing/) |
-| [AI Prompt Generator](https://sellbetterai.com/free-tools/ai-prompt-generator/) | Editable prompt templates for business workflows | [DE](https://sellbetterai.com/de/kostenlose-tools/ki-prompt-generator/) | [FR](https://sellbetterai.com/fr/outils-gratuits/generateur-prompts-ia/) |
-| [CTR Calculator](https://sellbetterai.com/free-tools/ctr-calculator/) | Click-through rate | [DE](https://sellbetterai.com/de/kostenlose-tools/ctr-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-ctr/) |
-| [Cost Per Lead Calculator](https://sellbetterai.com/free-tools/cost-per-lead-calculator/) | Cost per lead | [DE](https://sellbetterai.com/de/kostenlose-tools/cpl-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpl/) |
-| [CAC Calculator](https://sellbetterai.com/free-tools/cac-calculator/) | Customer acquisition cost | [DE](https://sellbetterai.com/de/kostenlose-tools/cac-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cac/) |
-| [UTM Builder](https://sellbetterai.com/free-tools/utm-builder/) | Campaign tracking URL parameters | [DE](https://sellbetterai.com/de/kostenlose-tools/utm-generator/) | [FR](https://sellbetterai.com/fr/outils-gratuits/generateur-utm/) |
-| [Ecommerce Profit Margin Calculator](https://sellbetterai.com/free-tools/ecommerce-profit-margin-calculator/) | Ecommerce margins and profitability | [DE](https://sellbetterai.com/de/kostenlose-tools/e-commerce-gewinnmargen-rechner/) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-marge-ecommerce/) |
+| [CPM Calculator](https://sellbetterai.com/free-tools/cpm-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Cost per thousand impressions | [DE](https://sellbetterai.com/de/kostenlose-tools/tkp-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpm/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [CPC Calculator](https://sellbetterai.com/free-tools/cpc-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Cost per click and campaign forecasts | [DE](https://sellbetterai.com/de/kostenlose-tools/cpc-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpc/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [Conversion Rate Calculator](https://sellbetterai.com/free-tools/conversion-rate-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Conversions, traffic and conversion rate | [DE](https://sellbetterai.com/de/kostenlose-tools/conversion-rate-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-taux-conversion/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [CPA Calculator](https://sellbetterai.com/free-tools/cpa-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Cost per action or acquisition | [DE](https://sellbetterai.com/de/kostenlose-tools/cpa-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpa/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [ROAS Calculator](https://sellbetterai.com/free-tools/roas-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Return on ad spend and break-even ROAS | [DE](https://sellbetterai.com/de/kostenlose-tools/roas-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-roas/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [Marketing ROI Calculator](https://sellbetterai.com/free-tools/marketing-roi-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Contribution-based marketing ROI | [DE](https://sellbetterai.com/de/kostenlose-tools/marketing-roi-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-roi-marketing/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [AI Prompt Generator](https://sellbetterai.com/free-tools/ai-prompt-generator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Editable prompt templates for business workflows | [DE](https://sellbetterai.com/de/kostenlose-tools/ki-prompt-generator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/generateur-prompts-ia/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [CTR Calculator](https://sellbetterai.com/free-tools/ctr-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Click-through rate | [DE](https://sellbetterai.com/de/kostenlose-tools/ctr-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-ctr/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [Cost Per Lead Calculator](https://sellbetterai.com/free-tools/cost-per-lead-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Cost per lead | [DE](https://sellbetterai.com/de/kostenlose-tools/cpl-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cpl/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [CAC Calculator](https://sellbetterai.com/free-tools/cac-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Customer acquisition cost | [DE](https://sellbetterai.com/de/kostenlose-tools/cac-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-cac/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [UTM Builder](https://sellbetterai.com/free-tools/utm-builder/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Campaign tracking URL parameters | [DE](https://sellbetterai.com/de/kostenlose-tools/utm-generator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/generateur-utm/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
+| [Ecommerce Profit Margin Calculator](https://sellbetterai.com/free-tools/ecommerce-profit-margin-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | Ecommerce margins and profitability | [DE](https://sellbetterai.com/de/kostenlose-tools/e-commerce-gewinnmargen-rechner/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) | [FR](https://sellbetterai.com/fr/outils-gratuits/calculateur-marge-ecommerce/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) |
 
 The prompt generator assembles structured templates; it does not call a generative model. Calculators publish their formulas, assumptions, examples and limitations in HTML.
 
 ## Original research and editorial standards
 
-The [AI Tools Pricing Report 2026](https://sellbetterai.com/blog/ai-tools-pricing-report-2026.html) analyzes the documented pricing evidence for 59 directory products, including recurring free access, trials, billing units and selected price examples.
+The [AI Tools Pricing Report 2026](https://sellbetterai.com/blog/ai-tools-pricing-report-2026.html?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) analyzes the documented pricing evidence for 59 directory products, including recurring free access, trials, billing units and selected price examples.
 
-- [German research edition](https://sellbetterai.com/de/ratgeber/ki-tools-preisstudie-2026/) · [French research edition](https://sellbetterai.com/fr/guides/etude-des-prix-des-outils-ia-2026/)
+- [German research edition](https://sellbetterai.com/de/ratgeber/ki-tools-preisstudie-2026/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) · [French research edition](https://sellbetterai.com/fr/guides/etude-des-prix-des-outils-ia-2026/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery)
 - [Download the CSV evidence dataset](https://sellbetterai.com/data/ai-tools-pricing-2026.csv) ([repository file](data/ai-tools-pricing-2026.csv))
-- [Editorial methodology](https://sellbetterai.com/how-we-choose-tools.html) · [Redaktionelle Kriterien](https://sellbetterai.com/de/redaktionelle-kriterien/)
+- [Editorial methodology](https://sellbetterai.com/how-we-choose-tools.html?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) · [Redaktionelle Kriterien](https://sellbetterai.com/de/redaktionelle-kriterien/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery)
 
 The dataset is a dated directory sample, not a representative market survey or live pricing feed. Missing evidence is not a negative finding. The report distinguishes previous profile research from additional provider-source checks.
 
 ## Business model and editorial independence
 
-Tool developers can [submit a tool](https://sellbetterai.com/submit.html) for editorial review. The [advertising page](https://sellbetterai.com/advertise/) explains free standard listings, premium profiles, time-limited featured placement, sponsored articles and custom partnerships. Listing acceptance is subject to editorial suitability. Paid promotional links are qualified as sponsored/nofollow; independent editorial follow exceptions require explicit approval and an exact allowlist entry.
+Tool developers can [submit a tool](https://sellbetterai.com/submit.html?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) for editorial review. The [advertising page](https://sellbetterai.com/advertise/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) explains free standard listings, premium profiles, time-limited featured placement, sponsored articles and custom partnerships. Listing acceptance is subject to editorial suitability. Paid promotional links are qualified as sponsored/nofollow; independent editorial follow exceptions require explicit approval and an exact allowlist entry.
 
 ## Case study: building a discoverable multilingual web product
 
@@ -177,16 +177,16 @@ Historical screenshots captured on 15 December 2026, before the latest redesign 
 
 ### English homepage
 
-[![SellBetterAI English homepage with the AI tool search](assets/sellbetterai-home-en.jpg)](https://sellbetterai.com/)
+[![SellBetterAI English homepage with the AI tool search](assets/sellbetterai-home-en.jpg)](https://sellbetterai.com/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery)
 
 ### German homepage
 
-[![SellBetterAI German homepage with localized AI tool search](assets/sellbetterai-home-de.jpg)](https://sellbetterai.com/de/)
+[![SellBetterAI German homepage with localized AI tool search](assets/sellbetterai-home-de.jpg)](https://sellbetterai.com/de/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery)
 
 ### ROAS calculator
 
-[![ROAS calculator showing example campaign inputs and break-even ROAS](assets/sellbetterai-roas-calculator.jpg)](https://sellbetterai.com/free-tools/roas-calculator/)
+[![ROAS calculator showing example campaign inputs and break-even ROAS](assets/sellbetterai-roas-calculator.jpg)](https://sellbetterai.com/free-tools/roas-calculator/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery)
 
 ## Project links
 
-[SellBetterAI](https://sellbetterai.com/) · [Contact](https://sellbetterai.com/contact.html) · [Submit a tool](https://sellbetterai.com/submit.html) · [SEO SILA portfolio](https://github.com/seosila)
+[SellBetterAI](https://sellbetterai.com/?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) · [Contact](https://sellbetterai.com/contact.html?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) · [Submit a tool](https://sellbetterai.com/submit.html?utm_source=github&utm_medium=readme&utm_campaign=directory_discovery) · [SEO SILA portfolio](https://github.com/seosila)
