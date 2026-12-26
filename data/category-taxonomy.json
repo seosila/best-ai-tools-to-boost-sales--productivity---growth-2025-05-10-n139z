@@ -195,7 +195,8 @@
             "peec-ai",
             "otterly-ai",
             "profound",
-            "ai-visibility-audit"
+            "ai-visibility-audit",
+            "remodelseen"
           ],
           "secondaryProfiles": [
             {
@@ -245,7 +246,8 @@
             "animated-gif-generator",
             "jynno",
             "ovov-ai",
-            "jinglelark"
+            "jinglelark",
+            "vertov"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",
@@ -373,7 +375,8 @@
             "pharen-hub",
             "fillit",
             "toolspad",
-            "donezo-inbox"
+            "donezo-inbox",
+            "floowed"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",

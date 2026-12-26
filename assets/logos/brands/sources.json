@@ -1040,6 +1040,36 @@
         180,
         180
       ]
+    },
+    "floowed": {
+      "name": "Floowed",
+      "source": "https://www.floowed.com/icon-192.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        192,
+        192
+      ]
+    },
+    "vertov": {
+      "name": "Vertov",
+      "source": "https://vertov.app/favicon.svg?v=kino-eye",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        240,
+        240
+      ]
+    },
+    "remodelseen": {
+      "name": "RemodelSeen",
+      "source": "https://remodelseen.com/icon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        32,
+        32
+      ]
     }
   }
 }
