@@ -770,6 +770,56 @@
         192,
         192
       ]
+    },
+    "startwave": {
+      "name": "Startwave",
+      "source": "https://startwave.io/favicon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        40,
+        40
+      ]
+    },
+    "liftsignals": {
+      "name": "LiftSignals",
+      "source": "https://liftsignals.com/liftsignals-favicon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        144,
+        144
+      ]
+    },
+    "sprites": {
+      "name": "Sprites",
+      "source": "https://www.sprites.ai/images/sprites-logo.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        33,
+        33
+      ]
+    },
+    "meistercrm": {
+      "name": "MeisterCRM",
+      "source": "https://www.meistercrm.com/apple-icon.png?apple-icon.1ka-8zmt4ozww.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        180,
+        180
+      ]
+    },
+    "toolspad": {
+      "name": "ToolsPad",
+      "source": "https://toolspad.com/toolspad-logo-256.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        256,
+        256
+      ]
     }
   }
 }
