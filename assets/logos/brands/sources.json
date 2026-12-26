@@ -820,6 +820,156 @@
         256,
         256
       ]
+    },
+    "donezo-inbox": {
+      "name": "Donezo Inbox",
+      "source": "https://donezoinbox.com/icon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "pepys-transcribe": {
+      "name": "Pepys Transcribe",
+      "source": "https://pepys.co/icon.svg?icon.138mwkb1h2q6n.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "matlack": {
+      "name": "Matlack",
+      "source": "https://matlack.io/icon.svg?icon.00fqotqik_0zh.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        24,
+        24
+      ]
+    },
+    "youyang": {
+      "name": "Youyang",
+      "source": "https://youyangstudio.com/youyang.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        36,
+        36
+      ]
+    },
+    "promptifi": {
+      "name": "Promptifi",
+      "source": "https://cdn.prod.website-files.com/69b38f3141dd909cc8c62f66/69eec9735bbc1e4b00bdafae_webclip-256.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "quicksinq": {
+      "name": "QuickSinq",
+      "source": "https://quicksinq.com/brand/quicksinq-mark-q-tighter-v3.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "overdrive-lab-agent": {
+      "name": "Overdrive Lab Agent",
+      "source": "https://overdrivelab.com/apple-icon",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        180,
+        180
+      ]
+    },
+    "omnibarta": {
+      "name": "OmniBarta",
+      "source": "https://omnibarta.digitrixlabs.io/omnibarta-leaf.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        40,
+        40
+      ]
+    },
+    "offlico-ai-receptionist": {
+      "name": "Offlico AI Receptionist",
+      "source": "https://www.offlico.com/favicon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        323,
+        327
+      ]
+    },
+    "placeme": {
+      "name": "PlaceMe",
+      "source": "https://tryplaceme.app/brand/placeme-mark-48.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        48,
+        48
+      ]
+    },
+    "animated-gif-generator": {
+      "name": "Animated GIF Generator",
+      "source": "https://animatedgifgenerator.com/brand/logo-96.webp",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        96,
+        96
+      ]
+    },
+    "jynno": {
+      "name": "Jynno",
+      "source": "https://jynno.com/logo.svg?v=metal-gold-20261003",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "zoivu": {
+      "name": "Zoivu",
+      "source": "https://zoivu.com/apple-touch-icon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        180,
+        180
+      ]
+    },
+    "ovov-ai": {
+      "name": "OVOV AI",
+      "source": "https://ovov.ai/logo.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "nolyn-influencer-campaign-report": {
+      "name": "Nolyn Influencer Campaign Report",
+      "source": "https://www.nolyn.ai/logo-orange-small.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-26",
+      "size": [
+        96,
+        96
+      ]
     }
   }
 }
