@@ -13,9 +13,11 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 from dataset_v2 import (PRICE_FIELDS, PRODUCT_EXTRA, LINK_FIELDS, SECTIONS,
                         extract_profile, observation, merge_history)
 
+from private_research import FIELDS as RESEARCH_FIELDS, research_rows, merge_research
+
 BASE = "https://sellbetterai.com"
 FIELDS = ["product_id", "product_name", "category_id", "category_name", "group",
-          "official_url", "profile_url", "publisher_name", "operating_system"] + PRODUCT_EXTRA
+          "official_url", "profile_url", "publisher_name", "operating_system"] + PRODUCT_EXTRA + ["api_source_url","api_checked_date","api_endpoint_url","mcp_source_url","mcp_checked_date","mcp_endpoint_url","mcp_access_pricing"]
 OFFER_FIELDS = ["product_id", "plan_name", "price_as_listed", "currency",
                 "billing_basis", "source_url", "profile_url", "snapshot_date"]
 ARCHIVE_FIELDS = ["product_id", "tool", "category", "ongoing_free_access",
@@ -84,7 +86,7 @@ def csvwrite(path, fields, rows):
         w.writeheader()
         w.writerows({k: safe(v) for k, v in row.items()} for row in rows)
 
-def run(root, output, revision, previous_history=None):
+def run(root, output, revision, previous_history=None, private_research=None):
     root, output = root.resolve(), output.resolve()
     if output == root or root in output.parents:
         raise ValueError("Output must be outside the repository")
@@ -164,6 +166,15 @@ def run(root, output, revision, previous_history=None):
             r = max(matching, key=lambda x: x["source_check_date"])
             product.update(ongoing_free_access=r["ongoing_free_access"], trial_status=r["trial_documented"],
                            free_trial_source_check_date=r["source_check_date"])
+    for product in products:
+        for field in FIELDS:
+            product.setdefault(field,"")
+    research = research_rows(private_research, ids, root)
+    interfaces, verified_prices, verified_changes = merge_research(products, research)
+    verified_history = [observation(r["product_id"], r["plan_name"], r["price_raw"], r["billing_label"],
+                            r["checked_date"], today, "provider_documented_price", r["source_url"],
+                            next(p["profile_url"] for p in products if p["product_id"]==r["product_id"]),
+                            revision, r["currency"], currency_override=r["currency"]) for r in verified_changes]
     history_seed = [observation(r["product_id"], "", r["price_example_as_recorded"],
                         r["billing_basis"], r["source_check_date"], today, "archived_price_example",
                         weburl(r["official_source"]), r["profile_url"], revision)
@@ -174,7 +185,7 @@ def run(root, output, revision, previous_history=None):
                            r["source_url"], r["profile_url"], revision, currency_override=r["currency"])
                            for r in offers]
     previous = json.loads(previous_history.read_text(encoding="utf-8")) if previous_history else []
-    history = merge_history(previous, current + history_seed + schema_observations)
+    history = merge_history(previous, current + history_seed + schema_observations + verified_history)
     current = merge_history([], current)
     if not products:
         raise ValueError("Empty directory")
@@ -185,6 +196,8 @@ def run(root, output, revision, previous_history=None):
     tables = [("products", FIELDS, products), ("listed-offers", OFFER_FIELDS, offers),
               ("archived-pricing", ARCHIVE_FIELDS, archive), ("current-pricing", PRICE_FIELDS, current),
               ("price-history", PRICE_FIELDS, history), ("api-mcp-link-candidates", LINK_FIELDS, api_links),
+              ("private-provider-research", RESEARCH_FIELDS, research), ("verified-pricing", RESEARCH_FIELDS, verified_prices),
+              ("verified-api-mcp", RESEARCH_FIELDS, [r for r in interfaces if r["status"]=="documented"]),
               ("ai-tools-api-mcp-candidates", FIELDS, [p for p in products if p["api_status"] == "link_candidate" or p["mcp_status"] == "link_candidate"])]
     for name, categories in SECTIONS.items():
         tables.append(("ai-" + name + "-tools", FIELDS, [p for p in products
@@ -192,7 +205,7 @@ def run(root, output, revision, previous_history=None):
     for name, fields, rows in tables:
         csvwrite(output / (name + ".csv"), fields, rows)
         (output / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    manifest = {"schema_version": 2, "source_commit": revision, "snapshot_date": today,
+    manifest = {"schema_version": 3, "source_commit": revision, "snapshot_date": today,
         "products": len(products), "listed_offers": len(offers), "archived_pricing": len(archive),
         "current_price_cards": len(current), "price_history_observations": len(history),
         "api_mcp_link_candidates": len(api_links),
@@ -213,5 +226,6 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--revision", default="unknown")
     parser.add_argument("--previous-history", type=Path)
+    parser.add_argument("--private-research", type=Path)
     args = parser.parse_args()
-    run(args.root, args.output, args.revision, args.previous_history)
+    run(args.root, args.output, args.revision, args.previous_history, args.private_research)
