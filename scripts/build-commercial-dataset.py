@@ -10,9 +10,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
+from dataset_v2 import (PRICE_FIELDS, PRODUCT_EXTRA, LINK_FIELDS, SECTIONS,
+                        extract_profile, observation, merge_history)
+
 BASE = "https://sellbetterai.com"
 FIELDS = ["product_id", "product_name", "category_id", "category_name", "group",
-          "official_url", "profile_url", "publisher_name", "operating_system"]
+          "official_url", "profile_url", "publisher_name", "operating_system"] + PRODUCT_EXTRA
 OFFER_FIELDS = ["product_id", "plan_name", "price_as_listed", "currency",
                 "billing_basis", "source_url", "profile_url", "snapshot_date"]
 ARCHIVE_FIELDS = ["product_id", "tool", "category", "ongoing_free_access",
@@ -81,7 +84,7 @@ def csvwrite(path, fields, rows):
         w.writeheader()
         w.writerows({k: safe(v) for k, v in row.items()} for row in rows)
 
-def run(root, output, revision):
+def run(root, output, revision, previous_history=None):
     root, output = root.resolve(), output.resolve()
     if output == root or root in output.parents:
         raise ValueError("Output must be outside the repository")
@@ -89,7 +92,12 @@ def run(root, output, revision):
         raise ValueError("Output must be empty")
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     taxonomy = json.loads((root / "data/category-taxonomy.json").read_text())
-    products, offers, archive = [], [], []
+    products, offers, archive, current, api_links = [], [], [], [], []
+    secondary = {}
+    for g in taxonomy["groups"]:
+        for c in g["categories"]:
+            for item in c.get("secondaryProfiles", []):
+                secondary.setdefault(BASE + item["path"], []).append(c["id"])
     ids, urls = set(), {}
     errors = []
     for g in taxonomy["groups"]:
@@ -104,7 +112,8 @@ def run(root, output, revision):
                     file = (root / path.lstrip("/") / "index.html").resolve()
                     if root not in file.parents:
                         raise ValueError("invalid profile path")
-                    p.feed(file.read_text(encoding="utf-8"))
+                    raw = file.read_text(encoding="utf-8")
+                    p.feed(raw)
                     if p.canonicals != [url] or any(re.search(r"\b(noindex|none)\b", r, re.I) for r in p.robots):
                         raise ValueError("noncanonical or noindex")
                     apps = [n for n in p.nodes if typed(n, "SoftwareApplication")]
@@ -115,9 +124,16 @@ def run(root, output, revision):
                     if not name or not official:
                         raise ValueError("missing name or official URL")
                     pub = a.get("publisher")
-                    products.append(dict(zip(FIELDS, [slug, name, c["id"], c["label"], g["label"],
+                    product = dict(zip(FIELDS[:9], [slug, name, c["id"], c["label"], g["label"],
                         official, url, plain(pub.get("name")) if isinstance(pub, dict) else "",
-                        plain(a.get("operatingSystem"))])))
+                        plain(a.get("operatingSystem"))]))
+                    page = next((n for n in p.nodes if typed(n, "WebPage")), {})
+                    extra, cards, links = extract_profile(raw, slug, url, g["id"], secondary.get(url, []),
+                        plain(page.get("dateModified")), today, revision, weburl)
+                    product.update(extra)
+                    products.append(product)
+                    current.extend(cards)
+                    api_links.extend(links)
                     ids.add(slug)
                     urls[url] = slug
                     plans = a.get("offers") or []
@@ -142,29 +158,60 @@ def run(root, output, revision):
             url = r["profile_url"]
             if url in urls:
                 archive.append({"product_id": urls[url], **{k: r[k] for k in ARCHIVE_FIELDS[1:]}})
+    for product in products:
+        matching = [r for r in archive if r["product_id"] == product["product_id"]]
+        if matching:
+            r = max(matching, key=lambda x: x["source_check_date"])
+            product.update(ongoing_free_access=r["ongoing_free_access"], trial_status=r["trial_documented"],
+                           free_trial_source_check_date=r["source_check_date"])
+    history_seed = [observation(r["product_id"], "", r["price_example_as_recorded"],
+                        r["billing_basis"], r["source_check_date"], today, "archived_price_example",
+                        weburl(r["official_source"]), r["profile_url"], revision)
+                        for r in archive if r["price_example_as_recorded"].strip() not in ("", "—", "-")]
+    # Structured schema offers supplement card evidence, not a claim of separate plans.
+    schema_observations = [observation(r["product_id"], r["plan_name"], r["price_as_listed"],
+                           r["billing_basis"], "", today, "profile_schema_offer",
+                           r["source_url"], r["profile_url"], revision, currency_override=r["currency"])
+                           for r in offers]
+    previous = json.loads(previous_history.read_text(encoding="utf-8")) if previous_history else []
+    history = merge_history(previous, current + history_seed + schema_observations)
+    current = merge_history([], current)
     if not products:
         raise ValueError("Empty directory")
     products.sort(key=lambda r: r["product_id"])
     offers.sort(key=lambda r: (r["product_id"], r["plan_name"], r["price_as_listed"]))
     archive.sort(key=lambda r: (r["product_id"], r["source_check_date"]))
     output.mkdir(parents=True, exist_ok=True)
-    for name, fields, rows in (("products", FIELDS, products), ("listed-offers", OFFER_FIELDS, offers),
-                               ("archived-pricing", ARCHIVE_FIELDS, archive)):
+    tables = [("products", FIELDS, products), ("listed-offers", OFFER_FIELDS, offers),
+              ("archived-pricing", ARCHIVE_FIELDS, archive), ("current-pricing", PRICE_FIELDS, current),
+              ("price-history", PRICE_FIELDS, history), ("api-mcp-link-candidates", LINK_FIELDS, api_links),
+              ("ai-tools-api-mcp-candidates", FIELDS, [p for p in products if p["api_status"] == "link_candidate" or p["mcp_status"] == "link_candidate"])]
+    for name, categories in SECTIONS.items():
+        tables.append(("ai-" + name + "-tools", FIELDS, [p for p in products
+                       if {p["category_id"], *p["secondary_category_ids"].split("; ")} & categories]))
+    for name, fields, rows in tables:
         csvwrite(output / (name + ".csv"), fields, rows)
         (output / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    manifest = {"schema_version": 1, "source_commit": revision, "snapshot_date": today,
+    manifest = {"schema_version": 2, "source_commit": revision, "snapshot_date": today,
         "products": len(products), "listed_offers": len(offers), "archived_pricing": len(archive),
+        "current_price_cards": len(current), "price_history_observations": len(history),
+        "api_mcp_link_candidates": len(api_links),
+        "table_counts": {name:len(rows) for name, fields, rows in tables},
         "files": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(output.iterdir())},
         "limitations": ["Internal candidate; not licensed for distribution by this export.",
-                        "Profile offers are as listed, not fresh provider verification; billing period unknown.",
+                        "Price cards and schema offers are as listed, not fresh provider verification; only explicit source dates are used.",
+                        "API/MCP links are candidates; availability, limits, auth and pricing require provider verification.",
+                        "Historical observations can overlap across evidence types; not unique price points or effective dates.",
+                        "Private prior history must be supplied to preserve superseded observations across builds.",
                         "Archived pricing retains original source-check dates; not a complete price history."]}
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"Validated {len(products)} products, {len(offers)} listed offers, {len(archive)} pricing archive rows")
+    print(f"Validated {len(products)} products, {len(current)} price cards, {len(history)} historical observations and {len(api_links)} API/MCP link candidates")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--revision", default="unknown")
+    parser.add_argument("--previous-history", type=Path)
     args = parser.parse_args()
-    run(args.root, args.output, args.revision)
+    run(args.root, args.output, args.revision, args.previous_history)
