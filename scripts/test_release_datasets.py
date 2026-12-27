@@ -54,3 +54,20 @@ class RightsGate(unittest.TestCase):
         self.assertEqual(classify("ai-software-pricing",{**projected,"evidence_type":"profile_schema_offer"},{},self.today),"data_quality_hold")
         self.assertEqual(classify("ai-software-pricing",{**projected,"source_check_date":None},{},self.today),"data_quality_hold")
         self.assertEqual(classify("ai-software-pricing",projected,{},self.today),"pending")
+
+    def test_interface_status_and_projection(self):
+        from release_datasets import FIELDS, interface_release_eligible
+        name="ai-tools-api-mcp"
+        fields=FIELDS[name][1].split()
+        row={k:None for k in fields}
+        row.update(product_id="demo",kind="mcp",status="needs_review",checked_date="2026-12-27",source_url="https://example.com",authentication="reported token",endpoint_url="https://example.com/mcp",rate_limits="unconfirmed",notes="Vendor claim unverified.")
+        _,projected=release_projection(name,fields,row)
+        self.assertIsNone(projected["endpoint_url"])
+        self.assertIsNone(projected["authentication"])
+        self.assertIsNone(projected["rate_limits"])
+        self.assertEqual(projected["status"],"needs_review")
+        self.assertTrue(interface_release_eligible(projected,self.today))
+        self.assertFalse(interface_release_eligible({**projected,"source_url":None},self.today))
+        self.assertEqual(classify(name,{**projected,"status":"invented"},{},self.today),"data_quality_hold")
+        _,documented=release_projection(name,fields,{**row,"status":"documented"})
+        self.assertEqual(documented["endpoint_url"],row["endpoint_url"])
