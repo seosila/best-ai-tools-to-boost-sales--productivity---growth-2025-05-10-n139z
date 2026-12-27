@@ -15,11 +15,11 @@ FIELDS = {
     "ai-software-pricing": ("price-history", "observation_id product_id plan_name price_as_listed amount currency billing_period price_kind source_check_date first_collected_date evidence_type source_url profile_url"),
     "ai-tools-api-mcp": ("private-provider-research", "product_id kind status checked_date source_url authentication transport endpoint_url"),
 }
-# Directory first edition only: seller-confirmed independent factual identifiers
+# Directory and marketing first editions: seller-confirmed independent factual identifiers
 # and internal classification. Keep richer candidate data private.
 DIRECTORY_RELEASE_FIELDS = ("product_id", "product_name", "category_id", "category_name", "group", "group_id", "official_url", "profile_url")
 def release_projection(name, fields, row):
-    selected = list(DIRECTORY_RELEASE_FIELDS) if name == "ai-tools-directory" else fields
+    selected = list(DIRECTORY_RELEASE_FIELDS) if name in ("ai-tools-directory", "ai-marketing-tools") else fields
     return selected, {k: row[k] for k in selected}
 def canonical(obj):
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
@@ -134,7 +134,7 @@ def run(source,registry_path,output):
     for name,(fields,rows) in tables.items():
         chosen=[]
         count={}
-        release_fields = list(DIRECTORY_RELEASE_FIELDS) if name == "ai-tools-directory" else fields
+        release_fields = list(DIRECTORY_RELEASE_FIELDS) if name in ("ai-tools-directory", "ai-marketing-tools") else fields
         for row in rows:
             _,release_row=release_projection(name,fields,row)
             status=classify(name,release_row,decisions,today)
@@ -145,7 +145,7 @@ def run(source,registry_path,output):
         counts[name]={"candidate":len(rows),"approved":len(chosen),"statuses":count}
     meta={"schema_version":1,"source_commit":manifest["source_commit"],"source_snapshot_date":manifest["snapshot_date"],
           "source_manifest_sha256":digest(manifest),"rights_registry_sha256":digest(registry),
-          "reviewed_as_of":today.isoformat(),"counts":counts,"directory_release_fields":list(DIRECTORY_RELEASE_FIELDS),"limitations":["Dates are observations, not effective dates; price observations may overlap.","Documented interfaces are not runtime tested.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
+          "reviewed_as_of":today.isoformat(),"counts":counts,"directory_release_fields":list(DIRECTORY_RELEASE_FIELDS),"marketing_release_fields":list(DIRECTORY_RELEASE_FIELDS),"limitations":["Dates are observations, not effective dates; price observations may overlap.","Documented interfaces are not runtime tested.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
     archive(output/"candidate.zip",tables,{**meta,"status":"private_candidate_not_for_distribution"})
     (output/"review-queue.json").write_bytes(canonical(review_queue)+b"\n")
     # Even rights-approved exports remain PRIVATE and require separate go-live approval.
