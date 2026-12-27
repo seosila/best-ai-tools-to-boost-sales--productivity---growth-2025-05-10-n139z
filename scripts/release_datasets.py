@@ -101,19 +101,48 @@ def approvals(registry):
         allowed[key]=r
     return allowed
 
+PRICE_FACT_POLICY = "owner_confirmed_public_factual_prices_v1"
+
+def price_fact_policy(registry, today):
+    policy=registry.get("pricing_fact_policy")
+    if policy is None:
+        return False
+    if not isinstance(policy,dict) or policy.get("id")!=PRICE_FACT_POLICY or policy.get("scope")!="commercial_redistribution" or not isinstance(policy.get("enabled"),bool):
+        raise ValueError("Invalid pricing fact policy")
+    date=validated_date(policy.get("reviewed_on"))
+    if not date or date>today or not str(policy.get("evidence_ref","")).strip():
+        raise ValueError("Incomplete pricing fact policy")
+    return policy["enabled"]
+
 def price_release_eligible(row,today):
     try:
-        amount=Decimal(str(row["amount"]))
         url=urlsplit(row["source_url"])
         date=validated_date(row["source_check_date"])
         collected=validated_date(row["first_collected_date"])
-        return (amount.is_finite() and amount>0 and bool(re.fullmatch(r"[A-Z]{3}",row["currency"] or ""))
-                and row["billing_period"] in ("month","year","one_time")
-                and row["price_kind"] in ("listed_amount","starting_price")
-                and row["evidence_type"] in ("profile_price_card","provider_documented_price")
+        if not (row["evidence_type"] in ("profile_price_card","provider_documented_price")
                 and isinstance(row["plan_name"],str) and bool(row["plan_name"].strip())
                 and date is not None and collected is not None and date<=today and collected<=today
-                and url.scheme=="https" and bool(url.hostname) and not url.username and not url.password)
+                and url.scheme=="https" and bool(url.hostname) and not url.username and not url.password):
+            return False
+        kind=row["price_kind"]
+        value=row["amount"]
+        currency=row["currency"]
+        period=row["billing_period"]
+        # Quotes have no numeric price; zero observations are plan-level facts,
+        # not proof of unlimited ongoing free access. Do not invent missing units.
+        if kind=="quote_or_contact":
+            return value is None and currency is None and period in (None,"month","year","one_time")
+        if value is None:
+            return False
+        amount=Decimal(str(value))
+        if not amount.is_finite():
+            return False
+        if kind=="free_or_zero_as_listed":
+            return (amount==0 and (currency is None or bool(re.fullmatch(r"[A-Z]{3}",currency)))
+                    and period in (None,"month","year","one_time"))
+        return (amount>0 and bool(re.fullmatch(r"[A-Z]{3}",currency or ""))
+                and period in ("month","year","one_time")
+                and kind in ("listed_amount","starting_price"))
     except (InvalidOperation,ValueError,TypeError,KeyError):
         return False
 def interface_release_eligible(row,today):
@@ -125,13 +154,16 @@ def interface_release_eligible(row,today):
                 and url.scheme=="https" and bool(url.hostname) and not url.username and not url.password)
     except (ValueError,TypeError,KeyError):
         return False
-def classify(name,row,decisions,today):
+def classify(name,row,decisions,today,pricing_policy=False):
     if name=="ai-tools-api-mcp" and not interface_release_eligible(row,today):
         return "data_quality_hold"
     if name=="ai-software-pricing" and not price_release_eligible(row,today):
         return "data_quality_hold"
     d=decisions.get((name,rowid(name,row)))
-    if not d or d["status"]=="pending":return "pending"
+    if not d:
+        if name=="ai-software-pricing" and pricing_policy:return "approved"
+        return "pending"
+    if d["status"]=="pending":return "pending"
     if d["status"]=="excluded":return "excluded"
     if d["row_sha256"]!=digest(row):return "changed_requires_review"
     if d.get("expires_on") and validated_date(d["expires_on"])<today:return "expired"
@@ -171,6 +203,7 @@ def run(source,registry_path,output):
     registry=json.loads(registry_path.read_text())
     decisions=approvals(registry)
     today=dt.datetime.now(dt.timezone.utc).date()
+    pricing_policy=price_fact_policy(registry,today)
     output.mkdir(parents=True,exist_ok=False)
     approved,counts,review_queue={},{},[]
     for name,(fields,rows) in tables.items():
@@ -179,15 +212,18 @@ def run(source,registry_path,output):
         release_fields = release_field_names(name, fields)
         for row in rows:
             _,release_row=release_projection(name,fields,row)
-            status=classify(name,release_row,decisions,today)
+            status=classify(name,release_row,decisions,today,pricing_policy)
             count[status]=count.get(status,0)+1
-            review_queue.append({"dataset":name,"row_id":rowid(name,release_row),"row_sha256":digest(release_row),"status":status})
+            entry={"dataset":name,"row_id":rowid(name,release_row),"row_sha256":digest(release_row),"status":status}
+            if status=="approved" and name=="ai-software-pricing":
+                entry["approval_basis"]="exact_row" if (name,rowid(name,release_row)) in decisions else PRICE_FACT_POLICY
+            review_queue.append(entry)
             if status=="approved":chosen.append(release_row)
         approved[name]=(release_fields,chosen)
         counts[name]={"candidate":len(rows),"approved":len(chosen),"statuses":count}
     meta={"schema_version":1,"source_commit":manifest["source_commit"],"source_snapshot_date":manifest["snapshot_date"],
           "source_manifest_sha256":digest(manifest),"rights_registry_sha256":digest(registry),
-          "reviewed_as_of":today.isoformat(),"counts":counts,"directory_release_fields":list(DIRECTORY_RELEASE_FIELDS),"marketing_release_fields":list(DIRECTORY_RELEASE_FIELDS),"price_release_fields":list(PRICE_RELEASE_FIELDS),"limitations":["Dates are observations, not effective dates; price observations may overlap.","Documented interfaces are not runtime tested; not_confirmed and needs_review do not imply absence; unavailable is limited to the source scope and date.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
+          "reviewed_as_of":today.isoformat(),"pricing_fact_policy":PRICE_FACT_POLICY if pricing_policy else None,"counts":counts,"directory_release_fields":list(DIRECTORY_RELEASE_FIELDS),"marketing_release_fields":list(DIRECTORY_RELEASE_FIELDS),"price_release_fields":list(PRICE_RELEASE_FIELDS),"limitations":["Dates are observations, not effective dates; price observations may overlap.","Zero prices describe the recorded plan, not unlimited or ongoing free access. Quote/contact rows have null amounts. Public factual price policy does not grant rights to vendor text or services; explicit row decisions remain authoritative.","Documented interfaces are not runtime tested; not_confirmed and needs_review do not imply absence; unavailable is limited to the source scope and date.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
     archive(output/"candidate.zip",tables,{**meta,"status":"private_candidate_not_for_distribution"})
     (output/"review-queue.json").write_bytes(canonical(review_queue)+b"\n")
     # Even rights-approved exports remain PRIVATE and require separate go-live approval.

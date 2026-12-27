@@ -55,6 +55,30 @@ class RightsGate(unittest.TestCase):
         self.assertEqual(classify("ai-software-pricing",{**projected,"source_check_date":None},{},self.today),"data_quality_hold")
         self.assertEqual(classify("ai-software-pricing",projected,{},self.today),"pending")
 
+
+    def test_public_factual_price_policy(self):
+        from release_datasets import price_fact_policy, PRICE_FACT_POLICY
+        policy={"id":PRICE_FACT_POLICY,"scope":"commercial_redistribution","enabled":True,"reviewed_on":"2026-12-27","evidence_ref":"private-owner-approval"}
+        self.assertTrue(price_fact_policy({"pricing_fact_policy":policy},self.today))
+        self.assertFalse(price_fact_policy({},self.today))
+        with self.assertRaises(ValueError):
+            price_fact_policy({"pricing_fact_policy":{**policy,"evidence_ref":""}},self.today)
+        row={"observation_id":"id","product_id":"demo","plan_name":"Basic","amount":"10","currency":"EUR","billing_period":"month","price_kind":"listed_amount","source_check_date":"2026-12-19","first_collected_date":"2026-12-27","evidence_type":"profile_price_card","source_url":"https://example.com/pricing","profile_url":"https://directory.example/demo"}
+        name="ai-software-pricing"
+        self.assertEqual(classify(name,row,{},self.today,True),"approved")
+        self.assertEqual(classify(name,row,{},self.today,False),"pending")
+        self.assertEqual(classify(name,row,{(name,"id"):{"status":"excluded"}},self.today,True),"excluded")
+        self.assertEqual(classify(name,row,{(name,"id"):{"status":"pending"}},self.today,True),"pending")
+        self.assertEqual(classify(name,{**row,"amount":"-1"},{},self.today,True),"data_quality_hold")
+        self.assertEqual(classify(name,{**row,"source_url":"http://example.com"},{},self.today,True),"data_quality_hold")
+        self.assertEqual(classify(name,{**row,"source_check_date":None},{},self.today,True),"data_quality_hold")
+        self.assertEqual(classify(name,{**row,"price_kind":"free_or_zero_as_listed","amount":"0","currency":None,"billing_period":None},{},self.today,True),"approved")
+        self.assertEqual(classify(name,{**row,"price_kind":"quote_or_contact","amount":None,"currency":None,"billing_period":None},{},self.today,True),"approved")
+        self.assertEqual(classify(name,{**row,"price_kind":"quote_or_contact","amount":"0"},{},self.today,True),"data_quality_hold")
+        self.assertEqual(classify(name,{**row,"price_kind":"free_or_zero_as_listed","amount":"0","evidence_type":"profile_schema_offer"},{},self.today,True),"data_quality_hold")
+        self.assertEqual(classify(name,{**row,"price_kind":"complex_raw_price"},{},self.today,True),"data_quality_hold")
+        self.assertEqual(classify(self.name,self.row,{},self.today,True),"pending")
+
     def test_interface_status_and_projection(self):
         from release_datasets import FIELDS, interface_release_eligible
         name="ai-tools-api-mcp"
