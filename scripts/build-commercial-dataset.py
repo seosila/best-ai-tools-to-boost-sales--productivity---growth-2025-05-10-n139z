@@ -179,9 +179,14 @@ def run(root, output, revision, previous_history=None, private_research=None):
                         r["billing_basis"], r["source_check_date"], today, "archived_price_example",
                         weburl(r["official_source"]), r["profile_url"], revision)
                         for r in archive if r["price_example_as_recorded"].strip() not in ("", "—", "-")]
-    # Structured schema offers supplement card evidence, not a claim of separate plans.
+    # Structured offers come from the same profile snapshot as its pricing section.
+    # Use its explicit source-check date, not the collection date: this preserves
+    # the corrected observation identities and avoids regenerating undated copies.
+    # The schema offers are still supplementary profile evidence, not independent
+    # provider verification or proof of a separate plan/billing commitment.
+    pricing_dates = {p["product_id"]: p["pricing_source_check_date"] for p in products}
     schema_observations = [observation(r["product_id"], r["plan_name"], r["price_as_listed"],
-                           r["billing_basis"], "", today, "profile_schema_offer",
+                           r["billing_basis"], pricing_dates[r["product_id"]], today, "profile_schema_offer",
                            r["source_url"], r["profile_url"], revision, currency_override=r["currency"])
                            for r in offers]
     previous = json.loads(previous_history.read_text(encoding="utf-8")) if previous_history else []
