@@ -1,0 +1,48 @@
+name: Validate and snapshot directory dataset
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/category-taxonomy.json'
+      - 'data/ai-tools-pricing-2026.csv'
+      - 'tools/**/index.html'
+      - 'scripts/build-commercial-dataset.py'
+      - '.github/workflows/commercial-dataset.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: private-directory-dataset
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and validate local snapshot
+        run: python3 scripts/build-commercial-dataset.py --output "$RUNNER_TEMP/sba-dataset" --revision "$GITHUB_SHA"
+      - name: Store immutable snapshot in private R2 when configured
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.DATASET_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.DATASET_R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.DATASET_R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.DATASET_R2_BUCKET }}
+          AWS_DEFAULT_REGION: auto
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$AWS_ACCESS_KEY_ID" || -z "$AWS_SECRET_ACCESS_KEY" || -z "$R2_ENDPOINT" || -z "$R2_BUCKET" ]]; then
+            echo "Validation succeeded; private storage is not configured. No dataset was uploaded."
+            exit 0
+          fi
+          [[ "$R2_ENDPOINT" =~ ^https://[a-f0-9]{32}\.r2\.cloudflarestorage\.com$ ]]
+          [[ "$R2_BUCKET" =~ ^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$ ]]
+          archive="$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip"
+          (cd "$RUNNER_TEMP/sba-dataset" && zip -q "$archive" ./*)
+          aws s3 cp "$archive" "s3://$R2_BUCKET/snapshots/$GITHUB_SHA/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+      - name: Remove temporary dataset
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/sba-dataset" "$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip"
