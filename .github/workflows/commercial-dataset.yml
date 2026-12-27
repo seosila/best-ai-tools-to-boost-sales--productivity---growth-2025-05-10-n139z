@@ -14,6 +14,8 @@ on:
       - 'scripts/monitor_pricing.py'
       - 'scripts/release_datasets.py'
       - 'scripts/test_release_datasets.py'
+      - 'scripts/pricing_companion.py'
+      - 'scripts/test_pricing_companion.py'
       - '.github/workflows/commercial-dataset.yml'
   workflow_dispatch:
 permissions:
@@ -57,9 +59,24 @@ jobs:
           research="$RUNNER_TEMP/sba-private-research.json"
           aws s3 cp "s3://$R2_BUCKET/research/latest.json" "$research" --endpoint-url "$R2_ENDPOINT" --only-show-errors
           python3 scripts/build-commercial-dataset.py --output "$output" --revision "$GITHUB_SHA" --previous-history "$prior" --private-research "$research"
+          # Private companion research is a separate, versioned input. Never auto-approve website signals.
+          companion="$RUNNER_TEMP/sba-companion"
+          mkdir -p "$companion"
+          aws s3 cp "s3://$R2_BUCKET/research/free-access/latest.json" "$companion/free.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/research/quoted-pricing/latest.json" "$companion/quote.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/research/pricing-companion/scope-map.json" "$companion/scope.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/research/pricing-companion/rights.json" "$companion/rights.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/releases/rights/registry.json" "$companion/directory-rights.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          python3 scripts/pricing_companion.py --source "$output" --free "$companion/free.json" --quote "$companion/quote.json" --scope "$companion/scope.json" --rights "$companion/rights.json" --directory-rights "$companion/directory-rights.json"
+          (cd "$output" && zip -q "$companion/sync.zip" free-access-* quoted-price-* pricing-companion-*)
+          (cd "$output" && zip -q "$companion/cleared.zip" pricing-companion-cleared.json pricing-companion-cleared.csv pricing-companion-report.json)
           archive="$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip"
           (cd "$output" && zip -q "$archive" ./*)
           aws s3 cp "$archive" "s3://$R2_BUCKET/snapshots/$GITHUB_SHA/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          # Preserve each companion result, then refresh the private latest view.
+          aws s3 cp "$companion/sync.zip" "s3://$R2_BUCKET/research/pricing-companion/sync/$GITHUB_SHA/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "$companion/cleared.zip" "s3://$R2_BUCKET/releases/private/$GITHUB_SHA/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/pricing-companion-cleared.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "$companion/sync.zip" "s3://$R2_BUCKET/research/pricing-companion/sync/latest.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
           # Update the cumulative private history only after retaining the immutable snapshot.
           aws s3 cp "$output/price-history.json" "s3://$R2_BUCKET/history/latest.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
       - name: Build rights-gated private release candidates
@@ -92,4 +109,4 @@ jobs:
           aws s3 cp "$release/report.json" "$prefix/report.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
       - name: Remove temporary dataset
         if: always()
-        run: rm -rf "$RUNNER_TEMP/sba-dataset" "$RUNNER_TEMP/sba-prior-history.json" "$RUNNER_TEMP/sba-private-research.json" "$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip" "$RUNNER_TEMP/sba-release" "$RUNNER_TEMP/sba-release-rights.json"
+        run: rm -rf "$RUNNER_TEMP/sba-companion" "$RUNNER_TEMP/sba-dataset" "$RUNNER_TEMP/sba-prior-history.json" "$RUNNER_TEMP/sba-private-research.json" "$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip" "$RUNNER_TEMP/sba-release" "$RUNNER_TEMP/sba-release-rights.json"
