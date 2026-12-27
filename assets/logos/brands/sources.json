@@ -1070,6 +1070,66 @@
         32,
         32
       ]
+    },
+    "kasbly": {
+      "name": "Kasbly",
+      "source": "https://kasbly.com/icon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "banana-pro-ai": {
+      "name": "Banana Pro AI",
+      "source": "https://bananaproai.app/logo-128.webp",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "trustoriginality-ai": {
+      "name": "TrustOriginality.ai",
+      "source": "https://www.trustoriginality.ai/images/favicon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "skupop": {
+      "name": "SkuPop",
+      "source": "https://skupop.app/favicon.ico",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        48,
+        48
+      ]
+    },
+    "talkslice": {
+      "name": "TalkSlice",
+      "source": "https://talkslice.com/logo.webp",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "citerepair": {
+      "name": "CiteRepair",
+      "source": "https://citerepair.com/logo.webp",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        512,
+        512
+      ]
     }
   }
 }

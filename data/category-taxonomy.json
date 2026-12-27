@@ -84,7 +84,8 @@
           "path": "/tools/content-and-copywriting-ai/",
           "primaryProfiles": [
             "jasper",
-            "copy-ai"
+            "copy-ai",
+            "trustoriginality-ai"
           ],
           "localePaths": {
             "en": "/tools/content-and-copywriting-ai/",
@@ -112,7 +113,9 @@
             "zoivu",
             "imgs-ai",
             "picmava",
-            "textilegen"
+            "textilegen",
+            "banana-pro-ai",
+            "skupop"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -196,7 +199,8 @@
             "otterly-ai",
             "profound",
             "ai-visibility-audit",
-            "remodelseen"
+            "remodelseen",
+            "citerepair"
           ],
           "secondaryProfiles": [
             {
@@ -247,7 +251,8 @@
             "jynno",
             "ovov-ai",
             "jinglelark",
-            "vertov"
+            "vertov",
+            "talkslice"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",
@@ -320,7 +325,8 @@
             "freshdesk",
             "gorgias",
             "omnibarta",
-            "offlico-ai-receptionist"
+            "offlico-ai-receptionist",
+            "kasbly"
           ],
           "localePaths": {
             "en": "/tools/customer-support-ai/",
