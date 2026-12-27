@@ -58,13 +58,37 @@ def fetch(url):
         if ctype not in ("text/html","text/plain","application/xhtml+xml"):raise ValueError("unsupported content")
         return raw.decode(resp.headers.get_content_charset() or "utf-8",errors="replace")
 
+def as_utc(value):
+    try:
+        d=dt.datetime.fromisoformat(value.replace("Z","+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+    except (AttributeError,TypeError,ValueError):
+        return None
+
 def run(sources,prior,now,fetcher=fetch,resolver=public_url,delay=2):
     results=[];state=dict(prior);robots={};blocked_hosts=set()
+    current=as_utc(now)
+    if current is None:raise ValueError("invalid check timestamp")
     for src in sources:
         pid,url=src["product_id"],src["source_url"]
         row={"product_id":pid,"source_url":url,"checked_at":now,"status":"pending_source_review"}
         if not url:row["status"]="missing_source"
         elif src.get("automated_check_approved") is True and src.get("terms_review_date"):
+            interval=src.get("check_interval_days")
+            reviewed=as_utc(src["terms_review_date"])
+            if interval not in (7,30) or reviewed is None or reviewed>current:
+                row["status"]="invalid_source_policy";results.append(row);continue
+            if current-reviewed>=dt.timedelta(days=90):
+                row["status"]="terms_review_due";results.append(row);continue
+            old=state.get(pid,{})
+            last=as_utc(old.get("last_attempt_at")) if old.get("last_attempt_source_url")==url else None
+            if last and current.date()-last.date()<dt.timedelta(days=interval):
+                row["status"]="not_due"
+                row["next_due_on"]=(last.date()+dt.timedelta(days=interval)).isoformat()
+                results.append(row);continue
+            # Record failures and successful attempts alike to avoid daily retries.
+            state[pid]={**old,"last_attempt_at":now,"last_attempt_source_url":url}
+            origin=""
             try:
                 u=resolver(url);origin=f"https://{u.netloc}"
                 if origin in blocked_hosts:raise ValueError("host temporarily deferred")
@@ -94,10 +118,10 @@ def run(sources,prior,now,fetcher=fetch,resolver=public_url,delay=2):
                         row["price_tokens"]=count
                         # Keep pending differences until a reviewer explicitly clears them.
                         row["review_pending"]=bool(old.get("review_pending") or row["status"] in ("baseline_signal","change_candidate"))
-                        state[pid]={"source_url":url,"digest":digest,"last_signal_at":now,"review_pending":row["review_pending"]}
+                        state[pid]={**state[pid],"source_url":url,"digest":digest,"last_signal_at":now,"review_pending":row["review_pending"]}
             except HTTPError as e:
                 row["status"]="unavailable_http_"+str(e.code)
-                if e.code in (401,403,429):blocked_hosts.add(origin)
+                if e.code in (401,403,429) and origin:blocked_hosts.add(origin)
             except (ValueError,OSError,UnicodeError):
                 row["status"]="unavailable_needs_review"
         results.append(row)
