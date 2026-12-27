@@ -1,7 +1,12 @@
-name: Weekly private price change signals
+name: Private price change signals (7/30 day cadence)
 on:
   schedule:
-    - cron: '17 6 * * 1'
+    - cron: '17 6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/monitor_pricing.py'
+      - '.github/workflows/price-monitor.yml'
   workflow_dispatch:
 permissions:
   contents: read
