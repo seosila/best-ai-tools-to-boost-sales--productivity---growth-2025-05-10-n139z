@@ -35,3 +35,11 @@ class RightsGate(unittest.TestCase):
         self.assertEqual(set(projected),set(DIRECTORY_RELEASE_FIELDS))
         self.assertNotIn("trial_status",projected)
         self.assertNotIn("pricing_source_url",projected)
+
+    def test_marketing_projection_excludes_vendor_derived_fields(self):
+        row={k:"example" for k in DIRECTORY_RELEASE_FIELDS}
+        row.update(trial_status="unknown",pricing_source_url="private")
+        fields,projected=release_projection("ai-marketing-tools",list(row),row)
+        self.assertEqual(fields,list(DIRECTORY_RELEASE_FIELDS))
+        self.assertEqual(set(projected),set(DIRECTORY_RELEASE_FIELDS))
+        self.assertNotIn("pricing_source_url",projected)
