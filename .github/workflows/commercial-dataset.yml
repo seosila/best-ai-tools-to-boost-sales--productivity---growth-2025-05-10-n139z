@@ -12,6 +12,8 @@ on:
       - 'scripts/private_research.py'
       - 'scripts/test_private_pipeline.py'
       - 'scripts/monitor_pricing.py'
+      - 'scripts/release_datasets.py'
+      - 'scripts/test_release_datasets.py'
       - '.github/workflows/commercial-dataset.yml'
   workflow_dispatch:
 permissions:
@@ -60,6 +62,34 @@ jobs:
           aws s3 cp "$archive" "s3://$R2_BUCKET/snapshots/$GITHUB_SHA/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
           # Update the cumulative private history only after retaining the immutable snapshot.
           aws s3 cp "$output/price-history.json" "s3://$R2_BUCKET/history/latest.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+      - name: Build rights-gated private release candidates
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.DATASET_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.DATASET_R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.DATASET_R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.DATASET_R2_BUCKET }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$AWS_ACCESS_KEY_ID" || -z "$AWS_SECRET_ACCESS_KEY" || -z "$R2_ENDPOINT" || -z "$R2_BUCKET" ]]; then
+            echo "Private storage not configured; no release generated."
+            exit 0
+          fi
+          [[ "$R2_ENDPOINT" =~ ^https://[a-f0-9]{32}\.r2\.cloudflarestorage\.com$ ]]
+          [[ "$R2_BUCKET" =~ ^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$ ]]
+          rights="$RUNNER_TEMP/sba-release-rights.json"
+          release="$RUNNER_TEMP/sba-release"
+          aws s3 cp "s3://$R2_BUCKET/releases/rights/registry.json" "$rights" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          python3 scripts/release_datasets.py --source "$RUNNER_TEMP/sba-dataset" --registry "$rights" --output "$release"
+          prefix="s3://$R2_BUCKET/releases/private/$GITHUB_SHA/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          aws s3 cp "$release/candidate.zip" "$prefix/candidate.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "$release/review-queue.json" "$prefix/review-queue.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          if [[ -f "$release/cleared-private.zip" ]]; then
+            aws s3 cp "$release/cleared-private.zip" "$prefix/cleared-private.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          fi
+          aws s3 cp "$release/report.json" "$prefix/report.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
       - name: Remove temporary dataset
         if: always()
-        run: rm -rf "$RUNNER_TEMP/sba-dataset" "$RUNNER_TEMP/sba-prior-history.json" "$RUNNER_TEMP/sba-private-research.json" "$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip"
+        run: rm -rf "$RUNNER_TEMP/sba-dataset" "$RUNNER_TEMP/sba-prior-history.json" "$RUNNER_TEMP/sba-private-research.json" "$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip" "$RUNNER_TEMP/sba-release" "$RUNNER_TEMP/sba-release-rights.json"
