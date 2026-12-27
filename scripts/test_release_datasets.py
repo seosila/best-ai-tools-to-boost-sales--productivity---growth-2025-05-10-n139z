@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from release_datasets import approvals,classify,digest,csv_bytes,release_projection,DIRECTORY_RELEASE_FIELDS
+from release_datasets import approvals,classify,digest,csv_bytes,release_projection,DIRECTORY_RELEASE_FIELDS,PRICE_RELEASE_FIELDS,price_release_eligible
 
 class RightsGate(unittest.TestCase):
     def setUp(self):
@@ -43,3 +43,14 @@ class RightsGate(unittest.TestCase):
         self.assertEqual(fields,list(DIRECTORY_RELEASE_FIELDS))
         self.assertEqual(set(projected),set(DIRECTORY_RELEASE_FIELDS))
         self.assertNotIn("pricing_source_url",projected)
+
+    def test_price_projection_and_quality_gate(self):
+        row={"observation_id":"id","product_id":"demo","plan_name":"Basic","amount":"10","currency":"USD","billing_period":"month","price_kind":"listed_amount","source_check_date":"2026-12-19","first_collected_date":"2026-12-27","evidence_type":"profile_price_card","source_url":"https://example.com/pricing","profile_url":"https://directory.example/demo","price_as_listed":"private original text"}
+        fields,projected=release_projection("ai-software-pricing",list(row),row)
+        self.assertEqual(fields,list(PRICE_RELEASE_FIELDS))
+        self.assertNotIn("price_as_listed",projected)
+        self.assertTrue(price_release_eligible(projected,self.today))
+        self.assertEqual(classify("ai-software-pricing",{**projected,"currency":None},{},self.today),"data_quality_hold")
+        self.assertEqual(classify("ai-software-pricing",{**projected,"evidence_type":"profile_schema_offer"},{},self.today),"data_quality_hold")
+        self.assertEqual(classify("ai-software-pricing",{**projected,"source_check_date":None},{},self.today),"data_quality_hold")
+        self.assertEqual(classify("ai-software-pricing",projected,{},self.today),"pending")
