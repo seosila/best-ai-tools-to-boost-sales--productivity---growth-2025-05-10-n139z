@@ -7,6 +7,8 @@ on:
       - 'data/ai-tools-pricing-2026.csv'
       - 'tools/**/index.html'
       - 'scripts/build-commercial-dataset.py'
+      - 'scripts/dataset_v2.py'
+      - 'scripts/test_dataset_v2.py'
       - '.github/workflows/commercial-dataset.yml'
   workflow_dispatch:
 permissions:
@@ -22,27 +24,37 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Build and validate local snapshot
-        run: python3 scripts/build-commercial-dataset.py --output "$RUNNER_TEMP/sba-dataset" --revision "$GITHUB_SHA"
-      - name: Store immutable snapshot in private R2 when configured
+      - name: Test history semantics
+        run: python3 -m unittest discover -s scripts -p test_dataset_v2.py
+      - name: Build and retain private snapshot when configured
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.DATASET_R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.DATASET_R2_SECRET_ACCESS_KEY }}
           R2_ENDPOINT: ${{ secrets.DATASET_R2_ENDPOINT }}
           R2_BUCKET: ${{ secrets.DATASET_R2_BUCKET }}
           AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: 'true'
         shell: bash
         run: |
           set -euo pipefail
+          output="$RUNNER_TEMP/sba-dataset"
           if [[ -z "$AWS_ACCESS_KEY_ID" || -z "$AWS_SECRET_ACCESS_KEY" || -z "$R2_ENDPOINT" || -z "$R2_BUCKET" ]]; then
+            python3 scripts/build-commercial-dataset.py --output "$output" --revision "$GITHUB_SHA"
             echo "Validation succeeded; private storage is not configured. No dataset was uploaded."
             exit 0
           fi
           [[ "$R2_ENDPOINT" =~ ^https://[a-f0-9]{32}\.r2\.cloudflarestorage\.com$ ]]
           [[ "$R2_BUCKET" =~ ^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$ ]]
+          # Seed this key manually from the initial private baseline before enabling.
+          # Fail closed on any download error; never silently reset history.
+          prior="$RUNNER_TEMP/sba-prior-history.json"
+          aws s3 cp "s3://$R2_BUCKET/history/latest.json" "$prior" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          python3 scripts/build-commercial-dataset.py --output "$output" --revision "$GITHUB_SHA" --previous-history "$prior"
           archive="$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip"
-          (cd "$RUNNER_TEMP/sba-dataset" && zip -q "$archive" ./*)
+          (cd "$output" && zip -q "$archive" ./*)
           aws s3 cp "$archive" "s3://$R2_BUCKET/snapshots/$GITHUB_SHA/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          # Update the cumulative private history only after retaining the immutable snapshot.
+          aws s3 cp "$output/price-history.json" "s3://$R2_BUCKET/history/latest.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
       - name: Remove temporary dataset
         if: always()
-        run: rm -rf "$RUNNER_TEMP/sba-dataset" "$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip"
+        run: rm -rf "$RUNNER_TEMP/sba-dataset" "$RUNNER_TEMP/sba-prior-history.json" "$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip"
