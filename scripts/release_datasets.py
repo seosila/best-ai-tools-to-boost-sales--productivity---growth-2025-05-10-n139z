@@ -286,6 +286,7 @@ def run(source,registry_path,output):
     archive(output/"candidate.zip",tables,{**meta,"status":"private_candidate_not_for_distribution"})
     (output/"review-queue.json").write_bytes(canonical(review_queue)+b"\n")
     # Even rights-approved exports remain PRIVATE and require separate go-live approval.
+    directory_ids={r["product_id"] for r in approved["ai-tools-directory"][1]}
     if any(rows for _,rows in approved.values()):
         # A pricing or interface row must have an approved directory identity for usable joins.
         directory_ids={r["product_id"] for r in approved["ai-tools-directory"][1]}
@@ -296,6 +297,12 @@ def run(source,registry_path,output):
             approved[name]=(fields,joined)
         if directory_ids:
             archive(output/"cleared-private.zip",approved,{**meta,"status":"rights_registry_cleared_private_not_published"})
+    # A single private, atomic runtime projection; never use candidate data.
+    # Explicitly omit free-form research notes from all API responses.
+    runtime_names={"ai-tools-directory":"tools","ai-marketing-tools":"marketing","ai-software-pricing":"pricing","ai-tools-api-mcp":"integrations"}
+    runtime={k:[{a:b for a,b in row.items() if a!="notes"} for row in approved[name][1] if row["product_id"] in directory_ids] for name,k in runtime_names.items()}
+    runtime.update(schema_version=1,source_snapshot_date=manifest["snapshot_date"],source_commit=manifest["source_commit"])
+    (output/"api-v1.json").write_bytes(canonical(runtime)+b"\n")
     (output/"report.json").write_bytes(canonical({**meta,"cleared_private_created":(output/"cleared-private.zip").exists()})+b"\n")
     print("Release gate completed; candidate retained privately; approved rows:",sum(len(r) for _,r in approved.values()))
 if __name__=="__main__":

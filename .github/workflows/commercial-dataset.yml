@@ -13,6 +13,8 @@ on:
       - 'scripts/test_private_pipeline.py'
       - 'scripts/monitor_pricing.py'
       - 'scripts/release_datasets.py'
+      - 'cloudflare/data-api.mjs'
+      - 'cloudflare/data-api.test.mjs'
       - 'scripts/test_release_datasets.py'
       - 'scripts/pricing_companion.py'
       - 'scripts/test_pricing_companion.py'
@@ -33,6 +35,8 @@ jobs:
           persist-credentials: false
       - name: Test history semantics
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Test data API access controls
+        run: node --test cloudflare/data-api.test.mjs
       - name: Build and retain private snapshot when configured
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.DATASET_R2_ACCESS_KEY_ID }}
@@ -107,6 +111,9 @@ jobs:
             aws s3 cp "$release/cleared-private.zip" "$prefix/cleared-private.zip" --endpoint-url "$R2_ENDPOINT" --only-show-errors
           fi
           aws s3 cp "$release/report.json" "$prefix/report.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          # Atomic latest object from the cleared private projection only; retain version for audit.
+          aws s3 cp "$release/api-v1.json" "$prefix/api-v1.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "$release/api-v1.json" "s3://$R2_BUCKET/api/v1/latest.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
       - name: Remove temporary dataset
         if: always()
         run: rm -rf "$RUNNER_TEMP/sba-companion" "$RUNNER_TEMP/sba-dataset" "$RUNNER_TEMP/sba-prior-history.json" "$RUNNER_TEMP/sba-private-research.json" "$RUNNER_TEMP/sba-dataset-$GITHUB_SHA.zip" "$RUNNER_TEMP/sba-release" "$RUNNER_TEMP/sba-release-rights.json"

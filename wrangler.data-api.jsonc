@@ -1,0 +1,19 @@
+{
+  "name": "ai-tools-data-api",
+  "main": "cloudflare/data-api.mjs",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "r2_buckets": [
+    {
+      "binding": "DATASETS",
+      "bucket_name": "sellbetterai-private-datasets"
+    }
+  ]
+}

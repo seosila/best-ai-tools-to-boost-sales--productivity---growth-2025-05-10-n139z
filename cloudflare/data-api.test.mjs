@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { timingSafeEqual } from "node:crypto";
+import worker from "./data-api.mjs";
+if(!crypto.subtle.timingSafeEqual)crypto.subtle.timingSafeEqual=(a,b)=>timingSafeEqual(Buffer.from(a),Buffer.from(b));
+const tools=Array.from({length:8},(_,i)=>({product_id:"p"+i,product_name:"Tool "+i,category_id:"c"+i,category_name:"Category "+i}));
+const ds={schema_version:1,source_snapshot_date:"2026-12-27",tools,marketing:tools.slice(0,6),pricing:tools.map(t=>({product_id:t.product_id,amount:"12",currency:"USD",billing_period:"month",price_kind:"listed_amount",source_check_date:"2026-12-27"})),integrations:tools.map(t=>({product_id:t.product_id,kind:"api",status:"not_confirmed"}))};
+const env={RAPIDAPI_PROXY_SECRET:"test-secret",DATASETS:{get:async key=>{assert.equal(key,"api/v1/latest.json");return {size:1000,json:async()=>ds}}}};
+const run=(path,plan="PRO",secret="test-secret",e=env,method="GET")=>worker.fetch(new Request("https://api.example"+path,{method,headers:{"X-RapidAPI-Proxy-Secret":secret,"X-RapidAPI-Subscription":plan}}),e);
+test("auth fails closed",async()=>{assert.equal((await run("/v1/tools","PRO","bad")).status,401);assert.equal((await run("/v1/tools","PRO","test-secret",{})).status,401);assert.equal((await run("/v1/tools","UNKNOWN")).status,403)});
+test("basic has fixed five product sample",async()=>{const r=await run("/v1/tools","BASIC");assert.equal((await r.json()).total,5);assert.equal((await run("/v1/tools/p7","BASIC")).status,404);assert.equal((await run("/v1/pricing?product_id=p7","BASIC")).status,200);assert.equal((await (await run("/v1/pricing?product_id=p7","BASIC")).json()).total,0)});
+test("paid gets filtered data and pagination",async()=>{const r=await run("/v1/pricing?product_id=p7");const j=await r.json();assert.equal(j.total,1);assert.equal(j.results[0].product_name,"Tool 7");assert.equal((await (await run("/v1/tools?limit=2&offset=2")).json()).results[0].product_id,"p2")});
+test("malformed, missing, or unsupported routes fail safely",async()=>{assert.equal((await run("/v1/tools?limit=999")).status,400);assert.equal((await run("/v1/tools?key=history/latest.json")).status,400);assert.equal((await run("/v1/tools","PRO","test-secret",env,"POST")).status,405);assert.equal((await run("/history/latest.json")).status,404);assert.equal((await run("/v1/tools","PRO","test-secret",{...env,DATASETS:{get:async()=>null}})).status,503)});
+test("metadata and integration statuses",async()=>{const j=await(await run("/v1/metadata")).json();assert.equal(j.available_counts.tools,8);assert.equal((await(await run("/v1/integrations?status=not_confirmed")).json()).total,8)});
