@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from release_datasets import approvals,classify,digest,csv_bytes
+from release_datasets import approvals,classify,digest,csv_bytes,release_projection,DIRECTORY_RELEASE_FIELDS
 
 class RightsGate(unittest.TestCase):
     def setUp(self):
@@ -26,3 +26,12 @@ class RightsGate(unittest.TestCase):
         self.assertIn(b"'=1+1",csv_bytes(["value"],[{"value":"=1+1"}]))
     def test_duplicate_decision(self):
         with self.assertRaises(ValueError):approvals({"schema_version":1,"approvals":[self.record,self.record]})
+
+    def test_directory_projection_excludes_vendor_derived_fields(self):
+        row={k:"example" for k in DIRECTORY_RELEASE_FIELDS}
+        row.update(trial_status="unknown",price_as_listed="restricted",pricing_source_url="private")
+        fields,projected=release_projection("ai-tools-directory",list(row),row)
+        self.assertEqual(fields,list(DIRECTORY_RELEASE_FIELDS))
+        self.assertEqual(set(projected),set(DIRECTORY_RELEASE_FIELDS))
+        self.assertNotIn("trial_status",projected)
+        self.assertNotIn("pricing_source_url",projected)
