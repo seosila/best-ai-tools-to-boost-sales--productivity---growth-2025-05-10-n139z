@@ -79,6 +79,31 @@ class RightsGate(unittest.TestCase):
         self.assertEqual(classify(name,{**row,"price_kind":"complex_raw_price"},{},self.today,True),"data_quality_hold")
         self.assertEqual(classify(self.name,self.row,{},self.today,True),"pending")
 
+
+    def test_automatic_published_catalog_policy(self):
+        from release_datasets import catalog_fact_policy, CATALOG_FACT_POLICY, automatic_interface_projection
+        policy={"id":CATALOG_FACT_POLICY,"scope":"commercial_redistribution","enabled":True,"reviewed_on":"2026-12-27","evidence_ref":"private-owner-approval"}
+        self.assertTrue(catalog_fact_policy({"catalog_fact_policy":policy},self.today))
+        self.assertFalse(catalog_fact_policy({},self.today))
+        p={"product_id":"demo","product_name":"Example","category_id":"seo","category_name":"SEO","group":"Marketing","group_id":"marketing","official_url":"https://example.com","profile_url":"https://sellbetterai.com/tools/seo-ai-tools/demo/"}
+        for name in ("ai-tools-directory","ai-marketing-tools"):
+            self.assertEqual(classify(name,p,{},self.today,catalog_policy=True),"approved")
+            self.assertEqual(classify(name,p,{},self.today,catalog_policy=False),"pending")
+            self.assertEqual(classify(name,{**p,"profile_url":"https://other.example/tools/demo/"},{},self.today,catalog_policy=True),"data_quality_hold")
+            self.assertEqual(classify(name,p,{(name,"demo"):{"status":"excluded"}},self.today,catalog_policy=True),"excluded")
+            self.assertEqual(classify(name,p,{(name,"demo"):{"status":"pending"}},self.today,catalog_policy=True),"pending")
+            self.assertEqual(classify(name,p,{(name,"demo"):{"status":"approved","row_sha256":"old","expires_on":"2026-01-01"}},self.today,catalog_policy=True),"expired")
+            self.assertEqual(classify(name,p,{(name,"demo"):{"status":"approved","row_sha256":"old"}},self.today,catalog_policy=True),"approved")
+        name="ai-tools-api-mcp"
+        r={"product_id":"demo","kind":"mcp","status":"documented","checked_date":"2026-12-27","source_url":"https://example.com/docs","authentication":"API key","transport":"HTTP","endpoint_url":"https://example.com/mcp","rate_limits":None,"access_pricing":None,"notes":"Private notes"}
+        auto=automatic_interface_projection(r)
+        self.assertIsNone(auto["notes"])
+        self.assertEqual(auto["endpoint_url"],r["endpoint_url"])
+        self.assertIsNone(automatic_interface_projection({**r,"endpoint_url":"https://example.com/mcp?token=secret"})["endpoint_url"])
+        self.assertEqual(classify(name,auto,{},self.today,catalog_policy=True),"approved")
+        self.assertEqual(classify(name,{**auto,"checked_date":None},{},self.today,catalog_policy=True),"data_quality_hold")
+        self.assertEqual(classify(name,auto,{(name,"demo:mcp"):{"status":"excluded"}},self.today,catalog_policy=True),"excluded")
+
     def test_interface_status_and_projection(self):
         from release_datasets import FIELDS, interface_release_eligible
         name="ai-tools-api-mcp"

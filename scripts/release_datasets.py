@@ -102,16 +102,23 @@ def approvals(registry):
     return allowed
 
 PRICE_FACT_POLICY = "owner_confirmed_public_factual_prices_v1"
+CATALOG_FACT_POLICY = "owner_confirmed_published_catalog_facts_v1"
 
 def price_fact_policy(registry, today):
-    policy=registry.get("pricing_fact_policy")
+    return enabled_fact_policy(registry,today,"pricing_fact_policy",PRICE_FACT_POLICY)
+
+def catalog_fact_policy(registry,today):
+    return enabled_fact_policy(registry,today,"catalog_fact_policy",CATALOG_FACT_POLICY)
+
+def enabled_fact_policy(registry,today,key,policy_id):
+    policy=registry.get(key)
     if policy is None:
         return False
-    if not isinstance(policy,dict) or policy.get("id")!=PRICE_FACT_POLICY or policy.get("scope")!="commercial_redistribution" or not isinstance(policy.get("enabled"),bool):
-        raise ValueError("Invalid pricing fact policy")
+    if not isinstance(policy,dict) or policy.get("id")!=policy_id or policy.get("scope")!="commercial_redistribution" or not isinstance(policy.get("enabled"),bool):
+        raise ValueError("Invalid fact policy")
     date=validated_date(policy.get("reviewed_on"))
     if not date or date>today or not str(policy.get("evidence_ref","")).strip():
-        raise ValueError("Incomplete pricing fact policy")
+        raise ValueError("Incomplete fact policy")
     return policy["enabled"]
 
 def price_release_eligible(row,today):
@@ -154,7 +161,49 @@ def interface_release_eligible(row,today):
                 and url.scheme=="https" and bool(url.hostname) and not url.username and not url.password)
     except (ValueError,TypeError,KeyError):
         return False
-def classify(name,row,decisions,today,pricing_policy=False):
+def directory_release_eligible(row):
+    try:
+        if not all(isinstance(row[k],str) and row[k].strip() for k in DIRECTORY_RELEASE_FIELDS):
+            return False
+        slug=row["product_id"]
+        profile=urlsplit(row["profile_url"])
+        official=urlsplit(row["official_url"])
+        return (bool(re.fullmatch(r"[a-z0-9][a-z0-9-]*",slug))
+                and profile.scheme=="https" and profile.netloc=="sellbetterai.com"
+                and profile.path.startswith("/tools/") and profile.path.endswith("/"+slug+"/")
+                and not profile.query and not profile.fragment
+                and official.scheme in ("https","http") and bool(official.hostname)
+                and not official.username and not official.password)
+    except (ValueError,TypeError,KeyError):
+        return False
+
+def automatic_interface_projection(row):
+    # Source-checked, normalized research fields only. Raw free-form research notes
+    # are not included in the scope of automatic commercial redistribution.
+    result=dict(row)
+    result["notes"]=None
+    endpoint=result.get("endpoint_url")
+    if endpoint:
+        try:
+            u=urlsplit(endpoint)
+            if u.scheme!="https" or not u.hostname or u.username or u.password or u.query or u.fragment:
+                result["endpoint_url"]=None
+        except ValueError:
+            result["endpoint_url"]=None
+    # Do not pass through strings that look like actual credentials.
+    for field in ("authentication","transport","rate_limits","access_pricing"):
+        v=result.get(field)
+        if isinstance(v,str) and (re.search(r"(?i)(?:sk-|ghp_|github_pat_|AIza)[A-Za-z0-9_-]{12,}",v) or re.search(r"(?i)(?:token|secret|api[_ -]?key)\s*[:=]\s*[A-Za-z0-9_-]{16,}",v)):
+            result[field]=None
+    return result
+
+def catalog_automatic_allowed(name,row):
+    if name in ("ai-tools-directory","ai-marketing-tools"):
+        return directory_release_eligible(row)
+    return name=="ai-tools-api-mcp"
+def classify(name,row,decisions,today,pricing_policy=False,catalog_policy=False):
+    if catalog_policy and name in ("ai-tools-directory","ai-marketing-tools") and not directory_release_eligible(row):
+        return "data_quality_hold"
     if name=="ai-tools-api-mcp" and not interface_release_eligible(row,today):
         return "data_quality_hold"
     if name=="ai-software-pricing" and not price_release_eligible(row,today):
@@ -162,11 +211,14 @@ def classify(name,row,decisions,today,pricing_policy=False):
     d=decisions.get((name,rowid(name,row)))
     if not d:
         if name=="ai-software-pricing" and pricing_policy:return "approved"
+        if catalog_policy and catalog_automatic_allowed(name,row):return "approved"
         return "pending"
     if d["status"]=="pending":return "pending"
     if d["status"]=="excluded":return "excluded"
-    if d["row_sha256"]!=digest(row):return "changed_requires_review"
     if d.get("expires_on") and validated_date(d["expires_on"])<today:return "expired"
+    if d["row_sha256"]!=digest(row):
+        if catalog_policy and catalog_automatic_allowed(name,row):return "approved"
+        return "changed_requires_review"
     return "approved"
 
 def csv_bytes(fields,rows):
@@ -204,6 +256,7 @@ def run(source,registry_path,output):
     decisions=approvals(registry)
     today=dt.datetime.now(dt.timezone.utc).date()
     pricing_policy=price_fact_policy(registry,today)
+    catalog_policy=catalog_fact_policy(registry,today)
     output.mkdir(parents=True,exist_ok=False)
     approved,counts,review_queue={},{},[]
     for name,(fields,rows) in tables.items():
@@ -212,18 +265,24 @@ def run(source,registry_path,output):
         release_fields = release_field_names(name, fields)
         for row in rows:
             _,release_row=release_projection(name,fields,row)
-            status=classify(name,release_row,decisions,today,pricing_policy)
+            decision=decisions.get((name,rowid(name,release_row)))
+            exact=bool(decision and decision.get("status")=="approved" and decision.get("row_sha256")==digest(release_row))
+            if catalog_policy and name=="ai-tools-api-mcp" and not exact:
+                release_row=automatic_interface_projection(release_row)
+            status=classify(name,release_row,decisions,today,pricing_policy,catalog_policy)
             count[status]=count.get(status,0)+1
             entry={"dataset":name,"row_id":rowid(name,release_row),"row_sha256":digest(release_row),"status":status}
-            if status=="approved" and name=="ai-software-pricing":
-                entry["approval_basis"]="exact_row" if (name,rowid(name,release_row)) in decisions else PRICE_FACT_POLICY
+            if status=="approved":
+                if exact:entry["approval_basis"]="exact_row"
+                elif name=="ai-software-pricing":entry["approval_basis"]=PRICE_FACT_POLICY
+                else:entry["approval_basis"]=CATALOG_FACT_POLICY
             review_queue.append(entry)
             if status=="approved":chosen.append(release_row)
         approved[name]=(release_fields,chosen)
         counts[name]={"candidate":len(rows),"approved":len(chosen),"statuses":count}
     meta={"schema_version":1,"source_commit":manifest["source_commit"],"source_snapshot_date":manifest["snapshot_date"],
           "source_manifest_sha256":digest(manifest),"rights_registry_sha256":digest(registry),
-          "reviewed_as_of":today.isoformat(),"pricing_fact_policy":PRICE_FACT_POLICY if pricing_policy else None,"counts":counts,"directory_release_fields":list(DIRECTORY_RELEASE_FIELDS),"marketing_release_fields":list(DIRECTORY_RELEASE_FIELDS),"price_release_fields":list(PRICE_RELEASE_FIELDS),"limitations":["Dates are observations, not effective dates; price observations may overlap.","Zero prices describe the recorded plan, not unlimited or ongoing free access. Quote/contact rows have null amounts. Public factual price policy does not grant rights to vendor text or services; explicit row decisions remain authoritative.","Documented interfaces are not runtime tested; not_confirmed and needs_review do not imply absence; unavailable is limited to the source scope and date.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
+          "reviewed_as_of":today.isoformat(),"pricing_fact_policy":PRICE_FACT_POLICY if pricing_policy else None,"catalog_fact_policy":CATALOG_FACT_POLICY if catalog_policy else None,"counts":counts,"directory_release_fields":list(DIRECTORY_RELEASE_FIELDS),"marketing_release_fields":list(DIRECTORY_RELEASE_FIELDS),"price_release_fields":list(PRICE_RELEASE_FIELDS),"limitations":["Dates are observations, not effective dates; price observations may overlap.","Zero prices describe the recorded plan, not unlimited or ongoing free access. Quote/contact rows have null amounts. Public factual price policy does not grant rights to vendor text or services; explicit row decisions remain authoritative.","Published catalogue identity and source-checked interface facts may be covered by the owner-scoped policy; automatically released interface rows omit free-form research notes. Documented interfaces are not runtime tested; not_confirmed and needs_review do not imply absence; unavailable is limited to the source scope and date.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
     archive(output/"candidate.zip",tables,{**meta,"status":"private_candidate_not_for_distribution"})
     (output/"review-queue.json").write_bytes(canonical(review_queue)+b"\n")
     # Even rights-approved exports remain PRIVATE and require separate go-live approval.

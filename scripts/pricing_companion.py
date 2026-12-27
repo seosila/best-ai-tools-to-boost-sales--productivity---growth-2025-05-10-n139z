@@ -82,10 +82,12 @@ def run(source,free,quote,scope,rights,directory_rights):
         pid=p['product_id']; old=prev.get(pid,{})
         fs.append(dict(product_id=pid,product_name=p['product_name'],category_id=p['category_id'],historical_profile_free_status=p['ongoing_free_access'],historical_profile_trial_status=p['trial_status'],historical_profile_checked_on=p['free_trial_source_check_date'],historical_observation_ids=fh[pid],reviewed_ongoing_free_status=old.get('ongoing_free_access','unknown'),reviewed_trial_status=old.get('trial_status','unknown'),current_source_checks=free_by[pid],review_status='provider_source_checked_some_fields' if free_by[pid] else ('historical_evidence_needs_review' if fh[pid] or p['ongoing_free_access'] in ('documented','included in host product') or p['trial_status']=='documented' else 'not_established')))
         qs.append(dict(product_id=pid,product_name=p['product_name'],category_id=p['category_id'],historical_observation_ids=qh[pid],current_source_checks=quote_by[pid],review_status='provider_source_checked_some_plans' if quote_by[pid] else ('historical_quote_signal_needs_review' if qh[pid] else 'not_established')))
-    # Only exact approved directory identity can accompany a release.
-    from release_datasets import DIRECTORY_RELEASE_FIELDS
-    dr={r['row_id']:r for r in directory_rights['approvals'] if r['dataset']=='ai-tools-directory' and r['status']=='approved'}
-    allowed={p['product_id'] for p in products if p['product_id'] in dr and dr[p['product_id']]['row_sha256']==digest({k:p[k] if p[k] not in ('','undated') else None for k in DIRECTORY_RELEASE_FIELDS})}
+    # Use the same directory identity gate as the main release; companion facts themselves retain exact approval.
+    from release_datasets import DIRECTORY_RELEASE_FIELDS, approvals, classify, catalog_fact_policy
+    today=dt.datetime.now(dt.timezone.utc).date()
+    dr=approvals(directory_rights)
+    policy=catalog_fact_policy(directory_rights,today)
+    allowed={p['product_id'] for p in products if classify('ai-tools-directory',{k:p[k] if p[k] not in ('','undated') else None for k in DIRECTORY_RELEASE_FIELDS},dr,today,catalog_policy=policy)=='approved'}
     cand=project(free,quote,scope)
     cleared=approved(cand,rights,allowed)
     tables={'free-access-products':fs,'free-access-evidence':freehist,'quoted-price-products':qs,'quoted-price-evidence':quotehist,'pricing-companion-candidates':cand,'pricing-companion-cleared':cleared}
