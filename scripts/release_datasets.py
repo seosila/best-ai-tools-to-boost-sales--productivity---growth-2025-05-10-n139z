@@ -1,0 +1,159 @@
+"""Private versioned export and exact-row redistribution gate. Standard library only."""
+import argparse
+import csv
+import datetime as dt
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import zipfile
+
+FIELDS = {
+    "ai-tools-directory": ("products", "product_id product_name category_id category_name group group_id official_url profile_url profile_modified_date ongoing_free_access trial_status free_trial_source_check_date pricing_source_url pricing_source_check_date"),
+    "ai-marketing-tools": ("ai-marketing-tools", "product_id product_name category_id category_name group group_id official_url profile_url profile_modified_date ongoing_free_access trial_status free_trial_source_check_date pricing_source_url pricing_source_check_date"),
+    "ai-software-pricing": ("price-history", "observation_id product_id plan_name price_as_listed amount currency billing_period price_kind source_check_date first_collected_date evidence_type source_url profile_url"),
+    "ai-tools-api-mcp": ("private-provider-research", "product_id kind status checked_date source_url authentication transport endpoint_url"),
+}
+def canonical(obj):
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+def digest(obj):
+    return hashlib.sha256(canonical(obj)).hexdigest()
+def rowid(name, row):
+    if name == "ai-software-pricing":
+        return row["observation_id"]
+    if name == "ai-tools-api-mcp":
+        return row["product_id"] + ":" + row["kind"]
+    return row["product_id"]
+def validated_date(s):
+    try:
+        return dt.date.fromisoformat(s)
+    except (TypeError, ValueError):
+        return None
+def load_candidates(source):
+    manifest = json.loads((source / "manifest.json").read_text())
+    for name in {v[0] for v in FIELDS.values()}:
+        p = source / (name + ".json")
+        if hashlib.sha256(p.read_bytes()).hexdigest() != manifest["files"].get(p.name):
+            raise ValueError("Source manifest mismatch")
+    tables = {}
+    products = json.loads((source / "products.json").read_text())
+    ids = {r["product_id"] for r in products}
+    if len(ids) != len(products) or not ids:
+        raise ValueError("Invalid canonical product IDs")
+    for name, (table, fields) in FIELDS.items():
+        fields = fields.split()
+        rows = json.loads((source / (table + ".json")).read_text())
+        if table == "private-provider-research":
+            rows = [r for r in rows if r["kind"] in ("api", "mcp")]
+        # Historical records for removed products remain in source history, not release candidates.
+        rows = [r for r in rows if r["product_id"] in ids]
+        data = []
+        for r in rows:
+            record = {k: None if r[k] in ("", "undated") else r[k] for k in fields}
+            if any(v is not None and not isinstance(v,(str,int,float,bool)) for v in record.values()):
+                raise ValueError("Non-scalar field")
+            for value in record.values():
+                if isinstance(value,str) and re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}",value):
+                    raise ValueError("Potential email in release input")
+            data.append(record)
+        keys = [rowid(name,r) for r in data]
+        if any(not k for k in keys) or len(keys) != len(set(keys)):
+            raise ValueError("Duplicate or empty release row ID")
+        tables[name] = (fields, sorted(data,key=lambda r:rowid(name,r)))
+    return manifest,tables
+
+def approvals(registry):
+    if registry.get("schema_version") != 1 or not isinstance(registry.get("approvals"),list):
+        raise ValueError("Invalid rights registry")
+    allowed = {}
+    for r in registry["approvals"]:
+        key=(r["dataset"],r["row_id"])
+        if key in allowed or r["dataset"] not in FIELDS or r.get("status") not in ("approved","excluded","pending"):
+            raise ValueError("Invalid or duplicate rights decision")
+        if r["status"]=="approved":
+            if not re.fullmatch(r"[a-f0-9]{64}",r.get("row_sha256","")) or r.get("scope") != "commercial_redistribution" or not str(r.get("reviewer","")).strip() or not str(r.get("evidence_ref","")).strip() or not str(r.get("basis","")).strip() or not validated_date(r.get("reviewed_on")):
+                raise ValueError("Incomplete redistribution approval")
+            if validated_date(r["reviewed_on"]) > dt.datetime.now(dt.timezone.utc).date():
+                raise ValueError("Future approval")
+            if r.get("expires_on") is not None and not validated_date(r["expires_on"]):
+                raise ValueError("Invalid expiry")
+        allowed[key]=r
+    return allowed
+
+def classify(name,row,decisions,today):
+    d=decisions.get((name,rowid(name,row)))
+    if not d or d["status"]=="pending":return "pending"
+    if d["status"]=="excluded":return "excluded"
+    if d["row_sha256"]!=digest(row):return "changed_requires_review"
+    if d.get("expires_on") and validated_date(d["expires_on"])<today:return "expired"
+    return "approved"
+
+def csv_bytes(fields,rows):
+    buf=io.StringIO(newline="")
+    w=csv.DictWriter(buf,fieldnames=fields)
+    w.writeheader()
+    def cell(v):
+        if v is None:return ""
+        if isinstance(v,str) and v.lstrip().startswith(("=","+","-","@")):return "'"+v
+        return v
+    w.writerows({k:cell(v) for k,v in r.items()} for r in rows)
+    return buf.getvalue().encode("utf-8")
+
+def archive(path, tables, meta):
+    contents={}
+    for name,(fields,rows) in tables.items():
+        contents[name+"/data.csv"]=csv_bytes(fields,rows)
+        contents[name+"/data.json"]=canonical(rows)+b"\n"
+    m={**meta,"sha256":{k:hashlib.sha256(v).hexdigest() for k,v in contents.items()}}
+    contents["manifest.json"]=canonical(m)+b"\n"
+    with zipfile.ZipFile(path,"x",compression=zipfile.ZIP_DEFLATED) as z:
+        for k,v in sorted(contents.items()):
+            info=zipfile.ZipInfo(k,date_time=(1980,1,1,0,0,0))
+            info.compress_type=zipfile.ZIP_DEFLATED
+            z.writestr(info,v)
+    with zipfile.ZipFile(path) as z:
+        if z.testzip() is not None:raise ValueError("Archive verification failed")
+        for k,v in m["sha256"].items():
+            if hashlib.sha256(z.read(k)).hexdigest()!=v:raise ValueError("Archive hash mismatch")
+    return m
+
+def run(source,registry_path,output):
+    manifest,tables=load_candidates(source)
+    registry=json.loads(registry_path.read_text())
+    decisions=approvals(registry)
+    today=dt.datetime.now(dt.timezone.utc).date()
+    output.mkdir(parents=True,exist_ok=False)
+    approved,counts,review_queue={},{},[]
+    for name,(fields,rows) in tables.items():
+        chosen=[]
+        count={}
+        for row in rows:
+            status=classify(name,row,decisions,today)
+            count[status]=count.get(status,0)+1
+            review_queue.append({"dataset":name,"row_id":rowid(name,row),"row_sha256":digest(row),"status":status})
+            if status=="approved":chosen.append(row)
+        approved[name]=(fields,chosen)
+        counts[name]={"candidate":len(rows),"approved":len(chosen),"statuses":count}
+    meta={"schema_version":1,"source_commit":manifest["source_commit"],"source_snapshot_date":manifest["snapshot_date"],
+          "source_manifest_sha256":digest(manifest),"rights_registry_sha256":digest(registry),
+          "reviewed_as_of":today.isoformat(),"counts":counts,"limitations":["Dates are observations, not effective dates; price observations may overlap.","Documented interfaces are not runtime tested.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
+    archive(output/"candidate.zip",tables,{**meta,"status":"private_candidate_not_for_distribution"})
+    (output/"review-queue.json").write_bytes(canonical(review_queue)+b"\n")
+    # Even rights-approved exports remain PRIVATE and require separate go-live approval.
+    if any(rows for _,rows in approved.values()):
+        # A pricing or interface row must have an approved directory identity for usable joins.
+        directory_ids={r["product_id"] for r in approved["ai-tools-directory"][1]}
+        for name in ("ai-marketing-tools","ai-software-pricing","ai-tools-api-mcp"):
+            fields,rows=approved[name]
+            joined=[r for r in rows if r["product_id"] in directory_ids]
+            counts[name]["approved_with_directory_join"]=len(joined)
+            approved[name]=(fields,joined)
+        if directory_ids:
+            archive(output/"cleared-private.zip",approved,{**meta,"status":"rights_registry_cleared_private_not_published"})
+    (output/"report.json").write_bytes(canonical({**meta,"cleared_private_created":(output/"cleared-private.zip").exists()})+b"\n")
+    print("Release gate completed; candidate retained privately; approved rows:",sum(len(r) for _,r in approved.values()))
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("--source",type=Path,required=True);p.add_argument("--registry",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args();run(a.source,a.registry,a.output)
