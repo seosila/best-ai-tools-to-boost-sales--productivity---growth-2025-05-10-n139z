@@ -1130,6 +1130,36 @@
         512,
         512
       ]
+    },
+    "callsync": {
+      "name": "CallSync",
+      "source": "https://callsyncapp.com/favicon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        338,
+        338
+      ]
+    },
+    "pixzoo": {
+      "name": "PixZoo",
+      "source": "https://pixzoo.ai/favicon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "nyxsynth-mcp": {
+      "name": "NyxSynth MCP",
+      "source": "https://platform.nyxsynth.com/favicon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-27",
+      "size": [
+        120,
+        120
+      ]
     }
   }
 }

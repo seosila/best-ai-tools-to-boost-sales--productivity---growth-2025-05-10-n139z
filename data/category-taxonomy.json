@@ -46,7 +46,8 @@
             "salesforce-sales-cloud",
             "technovier-crm",
             "leader-ai-crm",
-            "meistercrm"
+            "meistercrm",
+            "callsync"
           ],
           "localePaths": {
             "en": "/tools/ai-crms-and-assistants/",
@@ -115,7 +116,8 @@
             "picmava",
             "textilegen",
             "banana-pro-ai",
-            "skupop"
+            "skupop",
+            "pixzoo"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -382,7 +384,8 @@
             "fillit",
             "toolspad",
             "donezo-inbox",
-            "floowed"
+            "floowed",
+            "nyxsynth-mcp"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",
