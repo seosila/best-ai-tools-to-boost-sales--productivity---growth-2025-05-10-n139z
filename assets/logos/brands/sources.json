@@ -1160,6 +1160,26 @@
         120,
         120
       ]
+    },
+    "go-top-seo": {
+      "name": "Go Top SEO",
+      "source": "https://www.gotopseo.com/icon.png?icon.3h3mu41cj3o1-.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-28",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "skye-ai-manager": {
+      "name": "Skye AI Manager",
+      "source": "https://smtasker.com/wp-content/uploads/2026/07/cropped-image-1785156768894-300x300.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-28",
+      "size": [
+        300,
+        300
+      ]
     }
   }
 }

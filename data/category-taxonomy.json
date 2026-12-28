@@ -136,7 +136,8 @@
             "similartube",
             "overdrive-lab-agent",
             "nolyn-influencer-campaign-report",
-            "vailup"
+            "vailup",
+            "skye-ai-manager"
           ],
           "localePaths": {
             "en": "/tools/social-media-ai-tools/",
@@ -157,7 +158,8 @@
             "neuronwriter",
             "akii",
             "autonomyseo",
-            "geordy"
+            "geordy",
+            "go-top-seo"
           ],
           "localePaths": {
             "en": "/tools/seo-ai-tools/",
