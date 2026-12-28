@@ -256,7 +256,8 @@
             "ovov-ai",
             "jinglelark",
             "vertov",
-            "talkslice"
+            "talkslice",
+            "wm-ai-editor"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",

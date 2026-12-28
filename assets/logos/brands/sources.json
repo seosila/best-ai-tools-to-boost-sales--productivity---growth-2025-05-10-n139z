@@ -1180,6 +1180,16 @@
         300,
         300
       ]
+    },
+    "wm-ai-editor": {
+      "name": "WM AI Editor",
+      "source": "https://wemaide.com/icon.png",
+      "method": "Official WeMAIde site brand icon, used as vendor identity (no distinct product logo verified)",
+      "retrieved": "2026-12-28",
+      "size": [
+        512,
+        512
+      ]
     }
   }
 }
