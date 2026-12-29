@@ -50,6 +50,26 @@ def validated_date(s):
         return dt.date.fromisoformat(s)
     except (TypeError, ValueError):
         return None
+def latest_interface_observations(rows, snapshot_date):
+    """Project dated research history to one current observation per product/interface."""
+    cutoff = validated_date(snapshot_date)
+    if cutoff is None:
+        raise ValueError("Invalid source snapshot date")
+    seen = {}
+    latest = {}
+    for row in rows:
+        key = (row["product_id"], row["kind"])
+        date = validated_date(row["checked_date"])
+        if not key[0] or key[1] not in ("api", "mcp") or date is None or date > cutoff:
+            raise ValueError("Invalid interface observation identity or date")
+        same_day = (*key, date)
+        if same_day in seen and seen[same_day] != row:
+            raise ValueError("Conflicting interface observations on same date")
+        seen[same_day] = row
+        if key not in latest or date > latest[key][0]:
+            latest[key] = (date, row)
+    return [latest[key][1] for key in sorted(latest)]
+
 def load_candidates(source):
     manifest = json.loads((source / "manifest.json").read_text())
     for name in {v[0] for v in FIELDS.values()}:
@@ -68,6 +88,8 @@ def load_candidates(source):
             rows = [r for r in rows if r["kind"] in ("api", "mcp")]
         # Historical records for removed products remain in source history, not release candidates.
         rows = [r for r in rows if r["product_id"] in ids]
+        if table == "private-provider-research":
+            rows = latest_interface_observations(rows, manifest["snapshot_date"])
         data = []
         for r in rows:
             record = {k: None if r[k] in ("", "undated") else r[k] for k in fields}

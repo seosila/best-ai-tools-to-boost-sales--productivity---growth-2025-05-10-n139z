@@ -120,3 +120,65 @@ class RightsGate(unittest.TestCase):
         self.assertEqual(classify(name,{**projected,"status":"invented"},{},self.today),"data_quality_hold")
         _,documented=release_projection(name,fields,{**row,"status":"documented"})
         self.assertEqual(documented["endpoint_url"],row["endpoint_url"])
+
+
+class InterfaceHistory(unittest.TestCase):
+    def row(self, kind, date, status, product="demo"):
+        return {"product_id":product, "kind":kind, "checked_date":date, "status":status}
+
+    def test_select_latest_independent_of_order_and_keep_interfaces_separate(self):
+        from release_datasets import latest_interface_observations
+        older = self.row("api","2026-12-27","documented")
+        newer = self.row("api","2026-12-29","not_confirmed")
+        mcp = self.row("mcp","2026-12-28","documented")
+        other = self.row("api","2026-12-28","unavailable","other")
+        history = [newer, other, older, mcp, newer.copy()]
+        result = latest_interface_observations(history,"2026-12-29")
+        self.assertEqual(result,[newer,mcp,other])
+        self.assertEqual(len(history),5)
+        self.assertEqual(latest_interface_observations(list(reversed(history)),"2026-12-29"), result)
+
+    def test_fail_closed_for_conflicts_and_future_dates(self):
+        from release_datasets import latest_interface_observations
+        old = self.row("api","2026-12-27","documented")
+        conflict = self.row("api","2026-12-27","unavailable")
+        newer = self.row("api","2026-12-29","not_confirmed")
+        with self.assertRaises(ValueError):
+            latest_interface_observations([newer, old, conflict],"2026-12-29")
+        with self.assertRaises(ValueError):
+            latest_interface_observations([newer],"2026-12-28")
+        with self.assertRaises(ValueError):
+            latest_interface_observations([self.row("api","bad","documented")],"2026-12-29")
+
+    def test_load_candidates_uses_latest_and_preserves_history_bytes(self):
+        import hashlib, json, tempfile
+        from pathlib import Path
+        from release_datasets import FIELDS, load_candidates
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = {}
+            for name,(table,fields) in FIELDS.items():
+                field_names=fields.split()
+                row={k:"" for k in field_names}
+                row["product_id"]="demo"
+                if table == "private-provider-research":
+                    old={**row,"kind":"api","status":"documented","checked_date":"2026-12-27","source_url":"https://example.com/api"}
+                    new={**old,"status":"not_confirmed","checked_date":"2026-12-29"}
+                    data[table]=[new,old,{**old,"kind":"mcp"}]
+                elif table == "price-history":
+                    data[table]=[{**row,"observation_id":"price-1"}]
+                else:
+                    data[table]=[row]
+            hashes={}
+            for table,rows in data.items():
+                p=root/(table+".json")
+                p.write_text(json.dumps(rows),encoding="utf-8")
+                hashes[p.name]=hashlib.sha256(p.read_bytes()).hexdigest()
+            (root/"manifest.json").write_text(json.dumps({"snapshot_date":"2026-12-29","files":hashes}),encoding="utf-8")
+            _,tables=load_candidates(root)
+            output=tables["ai-tools-api-mcp"][1]
+            self.assertEqual(len(output),2)
+            self.assertEqual(output[0]["status"],"not_confirmed")
+            self.assertEqual(output[1]["status"],"documented")
+            p=root/"private-provider-research.json"
+            self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),hashes[p.name])
