@@ -1280,6 +1280,96 @@
         36,
         36
       ]
+    },
+    "image-to-video-ai": {
+      "name": "Image to Video AI",
+      "source": "https://imgtovideoai.net/logo/logo.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        100,
+        100
+      ]
+    },
+    "audjust-ai": {
+      "name": "Audjust AI",
+      "source": "https://audjust.ai/icons/audjust-favicon-96.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        96,
+        96
+      ]
+    },
+    "robylon": {
+      "name": "Robylon",
+      "source": "https://www.robylon.ai/assets/brand/favicon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "creatiads": {
+      "name": "CreatiAds",
+      "source": "https://creatiads.com/favicon.ico",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "klarr": {
+      "name": "Klarr",
+      "source": "https://www.klarr.net/icone-192.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        192,
+        192
+      ]
+    },
+    "ki-sichtbarkeitsanalyse": {
+      "name": "KI-Sichtbarkeitsanalyse",
+      "source": "https://ki-sichtbarkeitsanalyse.de/icon.svg?icon.0766ssj4mm9zs.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "fine-structure": {
+      "name": "Fine Structure",
+      "source": "https://finestructure.ai/favicon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "figcel": {
+      "name": "Figcel",
+      "source": "https://figcel.com/icon.svg?icon.0td33jd99lao4.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "imagebranch": {
+      "name": "ImageBranch",
+      "source": "https://imagebranch.com/icon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        100,
+        100
+      ]
     }
   }
 }

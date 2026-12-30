@@ -122,7 +122,10 @@
             "pixzoo",
             "layouta",
             "muse-art-ai",
-            "enhance-my-photo"
+            "enhance-my-photo",
+            "creatiads",
+            "figcel",
+            "imagebranch"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -165,7 +168,8 @@
             "autonomyseo",
             "geordy",
             "go-top-seo",
-            "stickseo"
+            "stickseo",
+            "ki-sichtbarkeitsanalyse"
           ],
           "localePaths": {
             "en": "/tools/seo-ai-tools/",
@@ -266,7 +270,9 @@
             "wm-ai-editor",
             "whisper-ai",
             "seed-audio",
-            "audio-convert"
+            "audio-convert",
+            "image-to-video-ai",
+            "audjust-ai"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",
@@ -340,7 +346,9 @@
             "gorgias",
             "omnibarta",
             "offlico-ai-receptionist",
-            "kasbly"
+            "kasbly",
+            "robylon",
+            "klarr"
           ],
           "localePaths": {
             "en": "/tools/customer-support-ai/",
@@ -397,7 +405,8 @@
             "toolspad",
             "donezo-inbox",
             "floowed",
-            "nyxsynth-mcp"
+            "nyxsynth-mcp",
+            "fine-structure"
           ],
           "localePaths": {
             "en": "/tools/chatbots-and-virtual-agents/",
