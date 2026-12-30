@@ -1370,6 +1370,66 @@
         100,
         100
       ]
+    },
+    "gixmer": {
+      "name": "Gixmer",
+      "source": "https://www.gixmer.com/favicon.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "postisy": {
+      "name": "Postisy",
+      "source": "https://postisy.com/favicon.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "scenemixer": {
+      "name": "SceneMixer",
+      "source": "https://scenemixer.com/favicon.ico",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "interoperia-voiceover-review-studio": {
+      "name": "Interoperia Voiceover Review Studio",
+      "source": "https://interoperia.com/assets/cache/interoperia-seamless.d8e318ea87e7ce9f.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        2112,
+        536
+      ]
+    },
+    "ai-table-desk": {
+      "name": "AI Table Desk by Interoperia",
+      "source": "https://interoperia.com/assets/cache/interoperia-seamless.d8e318ea87e7ce9f.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        2112,
+        536
+      ]
+    },
+    "ai-language-pack": {
+      "name": "AI Language Pack by Interoperia",
+      "source": "https://interoperia.com/assets/cache/interoperia-seamless.d8e318ea87e7ce9f.svg",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        2112,
+        536
+      ]
     }
   }
 }

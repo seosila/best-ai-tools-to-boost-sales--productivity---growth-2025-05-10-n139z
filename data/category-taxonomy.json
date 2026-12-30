@@ -29,7 +29,8 @@
             "shopblips-mcp",
             "startwave",
             "matlack",
-            "promptifi"
+            "promptifi",
+            "gixmer"
           ],
           "localePaths": {
             "en": "/tools/sales-ai-tools/",
@@ -145,7 +146,8 @@
             "overdrive-lab-agent",
             "nolyn-influencer-campaign-report",
             "vailup",
-            "skye-ai-manager"
+            "skye-ai-manager",
+            "postisy"
           ],
           "localePaths": {
             "en": "/tools/social-media-ai-tools/",
@@ -272,7 +274,9 @@
             "seed-audio",
             "audio-convert",
             "image-to-video-ai",
-            "audjust-ai"
+            "audjust-ai",
+            "scenemixer",
+            "interoperia-voiceover-review-studio"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",
@@ -300,7 +304,9 @@
             "ironfeed",
             "liftsignals",
             "quicksinq",
-            "build-my-shop-ai"
+            "build-my-shop-ai",
+            "ai-table-desk",
+            "ai-language-pack"
           ],
           "localePaths": {
             "en": "/tools/ecommerce-ai-tools/",
