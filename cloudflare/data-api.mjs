@@ -73,7 +73,7 @@ export default {
     const ds=await object.json();
     if(!isDataset(ds))return error(503,"Data snapshot unavailable");
     const meta={source_snapshot_date:ds.source_snapshot_date,access:plan==="BASIC"?"sample":"full"};
-    if(u.pathname==="/v1/metadata")return reply({...meta,available_counts:Object.fromEntries(Object.values(routes).map(k=>[k,selectedRows(ds,k,plan).length])),pricing:"Historical observations; dates are not effective dates; quote amounts are null; zero is not proof of ongoing free access.",integrations:"Documented means source-checked, not runtime-tested. Not confirmed does not mean absent."});
+    if(u.pathname==="/v1/metadata")return reply({...meta,available_counts:Object.fromEntries(Object.values(routes).map(k=>[k,selectedRows(ds,k,plan).length])),pricing:"Historical observations; dates are not effective dates; quote_required, not_disclosed and included_in_subscription are non-numeric amount states; not_applicable or not_disclosed currency/billing states are not prices; zero is not proof of ongoing free access.",integrations:"Documented means source-checked, not runtime-tested. Not confirmed does not mean absent."});
     if(match){
       const row=selectedRows(ds,"tools",plan).find(r=>r.product_id===match[1]);
       if(!row)return error(404,"Product not found");
