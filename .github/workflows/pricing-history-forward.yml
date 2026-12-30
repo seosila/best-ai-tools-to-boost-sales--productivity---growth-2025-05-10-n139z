@@ -1,0 +1,50 @@
+name: Private forward pricing history
+on:
+  schedule:
+    - cron: '47 7 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/pricing_history_forward.py'
+      - 'scripts/test_pricing_history_forward.py'
+      - '.github/workflows/pricing-history-forward.yml'
+permissions:
+  contents: read
+concurrency:
+  group: private-forward-pricing-history
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts -p test_pricing_history_forward.py
+  archive:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Read policy and reviewed observations, build private archive
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.DATASET_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.DATASET_R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.DATASET_R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.DATASET_R2_BUCKET }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: 'true'
+        run: |
+          set -euo pipefail
+          [[ "$R2_ENDPOINT" =~ ^https://[a-f0-9]{32}\.r2\.cloudflarestorage\.com$ ]]
+          [[ "$R2_BUCKET" =~ ^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$ ]]
+          prefix=pricing-history-forward/v1
+          aws s3 cp "s3://$R2_BUCKET/$prefix/policy.json" "$RUNNER_TEMP/pricing-policy.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/$prefix/ai-software-pricing/approved-observations.json" "$RUNNER_TEMP/pricing-input.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          python3 scripts/pricing_history_forward.py --dataset ai-software-pricing --policy "$RUNNER_TEMP/pricing-policy.json" --input "$RUNNER_TEMP/pricing-input.json" --output "$RUNNER_TEMP/pricing-result.json"
+          aws s3 cp "$RUNNER_TEMP/pricing-result.json" "s3://$R2_BUCKET/$prefix/ai-software-pricing/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "$RUNNER_TEMP/pricing-result.json" "s3://$R2_BUCKET/$prefix/ai-software-pricing/latest.json" --endpoint-url "$R2_ENDPOINT" --only-show-errors
