@@ -56,6 +56,22 @@ class RightsGate(unittest.TestCase):
         self.assertEqual(classify("ai-software-pricing",projected,{},self.today),"pending")
 
 
+    def test_complete_price_release(self):
+        from release_datasets import complete_price_release
+        row={"observation_id":"id","product_id":"demo","plan_name":"Basic","amount":None,"currency":None,"billing_period":None,"price_kind":"quote_or_contact","source_check_date":"2026-12-19","first_collected_date":"2026-12-27","evidence_type":"provider_documented_price","source_url":"https://example.com/pricing","profile_url":"https://directory.example/demo"}
+        for kind, amount in (("quote_or_contact","quote_required"),("not_disclosed","not_disclosed"),("included_in_subscription","included_in_subscription")):
+            candidate={**row,"price_kind":kind}
+            self.assertTrue(price_release_eligible(candidate,self.today))
+            result=complete_price_release(candidate)
+            self.assertEqual(result["amount"],amount)
+            self.assertTrue(all(result.values()))
+            self.assertIsNone(candidate["amount"])
+        free={**row,"price_kind":"free_or_zero_as_listed","amount":"0"}
+        self.assertEqual(complete_price_release(free)["currency"],"not_applicable")
+        paid={**row,"price_kind":"listed_amount","amount":"0.99","currency":"USD","billing_period":"per_outcome"}
+        self.assertTrue(price_release_eligible(paid,self.today))
+        self.assertEqual(complete_price_release(paid),paid)
+
     def test_public_factual_price_policy(self):
         from release_datasets import price_fact_policy, PRICE_FACT_POLICY
         policy={"id":PRICE_FACT_POLICY,"scope":"commercial_redistribution","enabled":True,"reviewed_on":"2026-12-27","evidence_ref":"private-owner-approval"}

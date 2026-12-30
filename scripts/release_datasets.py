@@ -143,6 +143,21 @@ def enabled_fact_policy(registry,today,key,policy_id):
         raise ValueError("Incomplete fact policy")
     return policy["enabled"]
 
+PRICE_PERIODS = ("month","year","one_time","month_billed_annually","per_interaction","per_outcome","per_100_sessions","per_contact","per_email")
+
+def complete_price_release(row):
+    """Serialize known non-numeric states only after quality and rights approval."""
+    result = dict(row)
+    kind = result["price_kind"]
+    if kind in ("quote_or_contact", "not_disclosed", "included_in_subscription"):
+        result["amount"] = {"quote_or_contact":"quote_required","not_disclosed":"not_disclosed","included_in_subscription":"included_in_subscription"}[kind]
+    for field in ("currency","billing_period"):
+        if result[field] is None:
+            result[field] = "not_applicable" if kind in ("free_or_zero_as_listed","included_in_subscription") else "not_disclosed"
+    if any(value is None or value == "" for value in result.values()):
+        raise ValueError("Incomplete approved price record")
+    return result
+
 def price_release_eligible(row,today):
     try:
         url=urlsplit(row["source_url"])
@@ -160,7 +175,10 @@ def price_release_eligible(row,today):
         # Quotes have no numeric price; zero observations are plan-level facts,
         # not proof of unlimited ongoing free access. Do not invent missing units.
         if kind=="quote_or_contact":
-            return value is None and currency is None and period in (None,"month","year","one_time")
+            return value is None and currency is None and period in (None,*PRICE_PERIODS)
+        if kind in ("not_disclosed","included_in_subscription"):
+            return (row["evidence_type"]=="provider_documented_price" and value is None and currency is None
+                    and period in (None,*PRICE_PERIODS))
         if value is None:
             return False
         amount=Decimal(str(value))
@@ -168,9 +186,9 @@ def price_release_eligible(row,today):
             return False
         if kind=="free_or_zero_as_listed":
             return (amount==0 and (currency is None or bool(re.fullmatch(r"[A-Z]{3}",currency)))
-                    and period in (None,"month","year","one_time"))
+                    and period in (None,*PRICE_PERIODS))
         return (amount>0 and bool(re.fullmatch(r"[A-Z]{3}",currency or ""))
-                and period in ("month","year","one_time")
+                and period in PRICE_PERIODS
                 and kind in ("listed_amount","starting_price"))
     except (InvalidOperation,ValueError,TypeError,KeyError):
         return False
@@ -299,12 +317,13 @@ def run(source,registry_path,output):
                 elif name=="ai-software-pricing":entry["approval_basis"]=PRICE_FACT_POLICY
                 else:entry["approval_basis"]=CATALOG_FACT_POLICY
             review_queue.append(entry)
-            if status=="approved":chosen.append(release_row)
+            if status=="approved":
+                chosen.append(complete_price_release(release_row) if name=="ai-software-pricing" else release_row)
         approved[name]=(release_fields,chosen)
         counts[name]={"candidate":len(rows),"approved":len(chosen),"statuses":count}
     meta={"schema_version":1,"source_commit":manifest["source_commit"],"source_snapshot_date":manifest["snapshot_date"],
           "source_manifest_sha256":digest(manifest),"rights_registry_sha256":digest(registry),
-          "reviewed_as_of":today.isoformat(),"pricing_fact_policy":PRICE_FACT_POLICY if pricing_policy else None,"catalog_fact_policy":CATALOG_FACT_POLICY if catalog_policy else None,"counts":counts,"directory_release_fields":list(DIRECTORY_RELEASE_FIELDS),"marketing_release_fields":list(DIRECTORY_RELEASE_FIELDS),"price_release_fields":list(PRICE_RELEASE_FIELDS),"limitations":["Dates are observations, not effective dates; price observations may overlap.","Zero prices describe the recorded plan, not unlimited or ongoing free access. Quote/contact rows have null amounts. Public factual price policy does not grant rights to vendor text or services; explicit row decisions remain authoritative.","Published catalogue identity and source-checked interface facts may be covered by the owner-scoped policy; automatically released interface rows omit free-form research notes. Documented interfaces are not runtime tested; not_confirmed and needs_review do not imply absence; unavailable is limited to the source scope and date.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
+          "reviewed_as_of":today.isoformat(),"pricing_fact_policy":PRICE_FACT_POLICY if pricing_policy else None,"catalog_fact_policy":CATALOG_FACT_POLICY if catalog_policy else None,"counts":counts,"directory_release_fields":list(DIRECTORY_RELEASE_FIELDS),"marketing_release_fields":list(DIRECTORY_RELEASE_FIELDS),"price_release_fields":list(PRICE_RELEASE_FIELDS),"limitations":["Dates are observations, not effective dates; price observations may overlap.","Zero prices describe the recorded plan, not unlimited or ongoing free access. Quote/contact amounts use quote_required; explicitly undisclosed or included amounts use not_disclosed or included_in_subscription. Missing currency/billing uses not_applicable or not_disclosed, never invented numbers. Public factual price policy does not grant rights to vendor text or services; explicit row decisions remain authoritative.","Published catalogue identity and source-checked interface facts may be covered by the owner-scoped policy; automatically released interface rows omit free-form research notes. Documented interfaces are not runtime tested; not_confirmed and needs_review do not imply absence; unavailable is limited to the source scope and date.","CSV escapes spreadsheet-sensitive prefixes; JSON retains values.","No publication or checkout is performed."]}
     archive(output/"candidate.zip",tables,{**meta,"status":"private_candidate_not_for_distribution"})
     (output/"review-queue.json").write_bytes(canonical(review_queue)+b"\n")
     # Even rights-approved exports remain PRIVATE and require separate go-live approval.
