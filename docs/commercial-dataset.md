@@ -33,3 +33,46 @@ Seed the private R2 bucket using the private seed archive: price-history.json ->
 
 ## Complete approved pricing fields (2026-12-30)
 The commercial pricing export retains its 12 columns. After validation and rights approval, encode quote amounts as `quote_required`, explicitly undisclosed prices as `not_disclosed`, and included pricing as `included_in_subscription`. For currency and billing period, use `not_applicable` for free/included offers without a specified unit and `not_disclosed` where not published. Numeric zero is reserved for verified free/zero offers. Explicit provider-documented billing units include `month_billed_annually` (monthly equivalent with annual commitment), `per_interaction`, `per_outcome`, `per_100_sessions`, `per_contact` and `per_email`. Do not convert currencies or infer unavailable prices. Raw history and rights hashes remain separate from the complete release representation. Consumers must check `price_kind` before numeric arithmetic; all amounts remain strings. Every approved pricing row must have all 12 fields populated; unresolved candidate observations stay private.
+
+## Owner-approved commercial standard: AI Software Pricing v2 (2026-12-30)
+
+This is the target commercial schema, not a declaration that the current v1 release has migrated. The owner approved two customer-facing tables. The existing 12-column v1 export, private R2 research, historical source observations, and rights decisions remain intact until a tested v2 release is available.
+
+### Deliverables
+- **Monthly Snapshot** — `ai-software-pricing-YYYY-MM.csv` (and JSON): latest eligible observation on or before the month cutoff for each comparable product, plan, market/region, currency, pricing model, unit, billing frequency and commitment. Distinct monthly/annual offers, regional prices, usage-based offers and explicitly documented promotions must not be merged. Do not present an observation made on one date as proof of an unchanged price throughout the whole month. Keep the actual verification date, including older evidence if the offer has not been rechecked.
+- **Historical Data** — `ai-software-pricing-history.csv` (and JSON): dated, comparable, approved price observations; preserve legitimate updates, source dates and provenance. Deduplicate repeated evidence of the same offer/date; never erase independent dated observations or replace their original dates with processing dates. Keep internal observation IDs and links to raw evidence in R2.
+- **Data Dictionary** — supporting file, not a third commercial data table: definitions, valid values, units, calculation rules, examples, missing-value meanings, source methodology and known limitations.
+
+### Customer-facing fields (ordered; shared by both tables)
+
+| Field | Definition |
+|---|---|
+| product_id | Stable product identifier |
+| product_name | Human-readable software name |
+| category | Canonical customer-readable category |
+| official_url | Official software website |
+| plan_name | Vendor plan/tier name with material offer distinctions (such as trial, promotion or included access) retained |
+| pricing_model | Subscription, one_time, usage_based, free, included, quote, or not_disclosed |
+| price_status | Published, starting_price, free, quote_required, not_disclosed, or included_in_subscription |
+| currency | Vendor-published ISO 4217 currency or explicit not_applicable/not_disclosed |
+| price_amount | Actual advertised amount as shown for the offer; no invented monetary amount |
+| price_unit | Pricing basis such as account, user, channel, outcome, 100_sessions, 15_second_credit, or other explicit vendor unit |
+| billing_frequency | Charge/billing interval or explicit usage/one_time/not_applicable/not_disclosed status |
+| commitment_period | Actual contract term (e.g. 12_months) or not_applicable/not_disclosed |
+| monthly_equivalent | Comparable monthly monetary equivalent, if mathematically justified |
+| annual_equivalent | Comparable annual monetary equivalent, if mathematically justified |
+| free_plan_available | yes/no/not_confirmed based on explicit evidence; a trial is not an ongoing free plan |
+| free_trial_available | yes/no/not_confirmed based on explicit evidence |
+| trial_duration_days | Verified duration in days, not_applicable or not_disclosed |
+| tax_status | included/excluded/not_disclosed/not_applicable |
+| market_region | Verified pricing market or not_disclosed; do not infer Global merely from absence of a selector |
+| observation_month | YYYY-MM of actual source verification, not export date |
+| verified_date | ISO YYYY-MM-DD source check date |
+| pricing_source_url | Official plan/pricing evidence HTTPS URL |
+
+### Normalization and quality
+- Never confuse an advertised monthly equivalent under an annual commitment with a month-to-month plan or an annual total. Derive comparable equivalents only with a known, recurring unit and period; disclose formulas (monthly times 12, annual divided by 12) and that annual-equivalent arithmetic is not a vendor annual offer. For usage-based, one-time, free and non-numeric offers where equivalent is not meaningful, use not_applicable; use not_disclosed where required facts are missing. Do not extrapolate usage, consumption, taxes or seats.
+- Explicitly distinguish free ongoing access, trials, included-in-subscription access, contact-for-quote and not-disclosed pricing. Zero is reserved for explicitly verified zero-cost offers. Use explicit statuses rather than blanks or fake amounts. Consumers must check status before arithmetic, and CSV and JSON must agree.
+- Apply the approved USD/EUR-first currency rule, capture both actual official offers where available, preserve source market and tax basis; use another original currency only for documented exceptions. No currency conversion substituted for vendor prices.
+- Preserve raw research and rights-gating. For existing data: migrate the existing approved observations, triage quality-held evidence (including supplementary evidence and possible duplicates) and research missing facts. Excluded prices remain private unless their exclusion is explicitly reconsidered. Do not turn uncertain facts into approved records to achieve coverage.
+- Release gates: 22 expected fields, no empty cells (valid explicit states only); stable row identity and no unintended duplicates; all marketed tools covered; official source and actual observation date for each eligible row; correct amounts, price unit, billing and commitment semantics; verified CSV/JSON parity plus integration tests for DatasetPort downloads, API and MCP. Report actual numeric coverage and status counts distinctly from field completeness and tool coverage. Keep v1 operational until v2 is tested and versioned; do not silently change existing customer contracts or activate sales.
