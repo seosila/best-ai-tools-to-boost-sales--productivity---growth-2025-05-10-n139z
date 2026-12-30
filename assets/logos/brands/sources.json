@@ -1190,6 +1190,96 @@
         512,
         512
       ]
+    },
+    "layouta": {
+      "name": "Layouta",
+      "source": "https://layouta.com/_next/image?url=%2Fbrand%2Flayouta-logo.png&w=192&q=75&dpl=dpl_8gfz9dPBqHFacWuwUuJ7AVy5TM18",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        192,
+        192
+      ]
+    },
+    "whisper-ai": {
+      "name": "Whisper AI",
+      "source": "https://whisper-ai.app/logo-40.webp",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        80,
+        80
+      ]
+    },
+    "seed-audio": {
+      "name": "Seed Audio",
+      "source": "https://seed-audio.com/logo.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "muse-art-ai": {
+      "name": "Muse Art AI",
+      "source": "https://www.museartai.com/_next/image?url=%2Fimgs%2Flogo64.ico&w=48&q=75",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "audio-convert": {
+      "name": "Audio Convert",
+      "source": "https://audioconvert.app/logo.png",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "enhance-my-photo": {
+      "name": "Enhance My Photo",
+      "source": "https://enhancemyphoto.net/imgs/optimized/logo-64-34b8e1293a6b.webp",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "stickseo": {
+      "name": "StickSEO",
+      "source": "https://stickseo.com/logo.svg?v=4",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        472,
+        120
+      ]
+    },
+    "geardex": {
+      "name": "GearDex",
+      "source": "https://www.geardex.app/landing/geardex-cheerful-wave-96.webp",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        96,
+        96
+      ]
+    },
+    "craftos": {
+      "name": "CraftOS",
+      "source": "https://craftos.eu/",
+      "method": "Original official website brand mark, local copy",
+      "retrieved": "2026-12-30",
+      "size": [
+        36,
+        36
+      ]
     }
   }
 }

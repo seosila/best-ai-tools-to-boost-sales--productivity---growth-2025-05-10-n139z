@@ -47,7 +47,9 @@
             "technovier-crm",
             "leader-ai-crm",
             "meistercrm",
-            "callsync"
+            "callsync",
+            "geardex",
+            "craftos"
           ],
           "localePaths": {
             "en": "/tools/ai-crms-and-assistants/",
@@ -117,7 +119,10 @@
             "textilegen",
             "banana-pro-ai",
             "skupop",
-            "pixzoo"
+            "pixzoo",
+            "layouta",
+            "muse-art-ai",
+            "enhance-my-photo"
           ],
           "localePaths": {
             "en": "/tools/ad-copy-and-creatives-generators/",
@@ -159,7 +164,8 @@
             "akii",
             "autonomyseo",
             "geordy",
-            "go-top-seo"
+            "go-top-seo",
+            "stickseo"
           ],
           "localePaths": {
             "en": "/tools/seo-ai-tools/",
@@ -257,7 +263,10 @@
             "jinglelark",
             "vertov",
             "talkslice",
-            "wm-ai-editor"
+            "wm-ai-editor",
+            "whisper-ai",
+            "seed-audio",
+            "audio-convert"
           ],
           "localePaths": {
             "en": "/tools/video-ai-tools/",
