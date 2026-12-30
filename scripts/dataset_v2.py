@@ -82,6 +82,7 @@ def normalize_price(raw, billing, context):
     if re.search(r"\bone[- ]time\b", combined, re.I) and not periods:
         period = "one_time"
     if re.fullmatch(r"(?:free|\$0|€0|£0)", raw, re.I):
+        amount = "0"
         kind = "free_or_zero_as_listed"
     elif m:
         kind = "starting_price" if re.search(r"\bfrom\b|\+", combined, re.I) else "listed_amount"
@@ -96,7 +97,16 @@ def normalize_price(raw, billing, context):
 def observation(product_id, plan, price, billing, source_date, today, evidence, source_url, profile_url, revision, context="", currency_override=""):
     amount, currency, period, kind = normalize_price(price, billing, context)
     if currency_override and re.fullmatch(r"\d+(?:\.\d+)?", price):
-        amount, currency, kind = price, currency_override, "listed_amount"
+        amount, currency = price, currency_override
+        kind = "free_or_zero_as_listed" if float(price) == 0 else ("starting_price" if re.search(r"\bfrom\b", billing, re.I) else "listed_amount")
+    if evidence == "provider_documented_price":
+        explicit_period = billing.removesuffix(" from")
+        if explicit_period in ("month_billed_annually", "per_interaction", "per_outcome", "per_100_sessions", "per_contact", "per_email"):
+            period = explicit_period
+        if price == "Not disclosed":
+            amount, currency, kind = "", "", "not_disclosed"
+        elif price == "Included":
+            amount, currency, kind = "", "", "included_in_subscription"
     stable = {"product_id": product_id, "plan_name": plan, "price_as_listed": price,
               "amount": amount, "currency": currency, "billing_label": billing,
               "billing_period": period, "price_kind": kind, "source_check_date": source_date,
