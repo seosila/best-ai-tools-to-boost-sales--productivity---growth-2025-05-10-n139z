@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs><linearGradient id="ib-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A63"/><stop offset="1" stop-color="#E8553C"/></linearGradient></defs>
+  <circle cx="50" cy="50" r="50" fill="url(#ib-coral)"/>
+  <g transform="translate(50 50) scale(.88) translate(-53 -50.5)">
+    <path d="M36 21V65A15 15 0 0 0 51 80H55A15 15 0 0 0 70 65V59A15 15 0 0 0 55 44H36" fill="none" stroke="#F4F1EA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="59" cy="57" r="4.6" fill="#F4F1EA"/>
+  </g>
+</svg>
